@@ -1,0 +1,40 @@
+{
+  "$comment": "Contrast pairs the --x / --x-foreground convention cannot discover. Checked in light and dark mode. min: 4.5 for text, 3 for UI and graphics.",
+  "pairs": [
+    {
+      "foreground": "--forge-foreground",
+      "background": "--forge-background",
+      "min": 4.5
+    },
+    {
+      "foreground": "--forge-muted-foreground",
+      "background": "--forge-background",
+      "min": 4.5
+    },
+    {
+      "foreground": "--forge-muted-foreground",
+      "background": "--forge-card",
+      "min": 4.5
+    },
+    {
+      "foreground": "--forge-ring",
+      "background": "--forge-background",
+      "min": 3
+    },
+    {
+      "foreground": "--forge-destructive",
+      "background": "--forge-background",
+      "min": 3
+    },
+    {
+      "foreground": "--forge-success",
+      "background": "--forge-background",
+      "min": 3
+    },
+    {
+      "foreground": "--forge-warning",
+      "background": "--forge-background",
+      "min": 3
+    }
+  ]
+}

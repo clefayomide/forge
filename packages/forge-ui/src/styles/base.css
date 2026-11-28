@@ -1,0 +1,24 @@
+/*
+ * Document defaults. Kept in the `forge` layer, so any unlayered app CSS
+ * (or a later layer such as Tailwind's `utilities`) overrides them.
+ */
+@layer forge {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--forge-background);
+    color: var(--forge-foreground);
+    font-family: var(--forge-font-sans);
+    font-size: var(--forge-text-base);
+    line-height: var(--forge-leading-normal);
+    letter-spacing: var(--forge-tracking-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
