@@ -1,0 +1,59 @@
+{
+  "name": "@victorolorunfemi/forge-ui",
+  "version": "0.0.1",
+  "description": "Lightweight, AI-aware React design system built on Base UI.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./react": {
+      "@victorolorunfemi/source": "./src/react/index.ts",
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./utils": {
+      "@victorolorunfemi/source": "./src/utils/index.ts",
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!**/*.tsbuildinfo"
+  ],
+  "devDependencies": {
+    "@testing-library/dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "nx": {
+    "name": "forge-ui",
+    "tags": [
+      "scope:forge-ui",
+      "type:ui"
+    ],
+    "targets": {
+      "format": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "prettier --write --log-level=warn {projectRoot}"
+        }
+      },
+      "format-check": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "prettier --check {projectRoot}"
+        }
+      }
+    }
+  }
+}

@@ -3,3 +3,14 @@ packages:
 allowBuilds:
   '@swc/core': true
   nx: true
+  esbuild: false
+  unrs-resolver: false
+
+# One version for dependencies that packages declare themselves (`"name": "catalog:"`).
+catalog:
+  '@testing-library/dom': 10.4.0
+  '@testing-library/react': 16.3.0
+  '@types/react': ^19.0.0
+  '@types/react-dom': ^19.0.0
+  react: ^19.0.0
+  react-dom: ^19.0.0
