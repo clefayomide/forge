@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/vitest",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": ["vitest/globals", "vitest/importMeta", "node"],
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler"
+  },
+  "include": ["vite.config.mts", "src/**/__tests__/**/*", "__tests__/**/*"],
+  "references": [{ "path": "./tsconfig.lib.json" }]
+}

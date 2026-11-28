@@ -1,0 +1,28 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const pkg = JSON.parse(
+  readFileSync(
+    fileURLToPath(new URL('../package.json', import.meta.url)),
+    'utf8',
+  ),
+) as { exports: Record<string, unknown>; type: string };
+
+describe('package entries', () => {
+  it('is ESM-only and exposes the planned subpaths', () => {
+    expect(pkg.type).toBe('module');
+    expect(Object.keys(pkg.exports)).toEqual([
+      './package.json',
+      './react',
+      './utils',
+    ]);
+  });
+
+  it.each(['../src/react/index.ts', '../src/utils/index.ts'])(
+    'loads %s',
+    async (entry) => {
+      await expect(import(entry)).resolves.toBeDefined();
+    },
+  );
+});
