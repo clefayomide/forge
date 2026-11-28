@@ -1,0 +1,63 @@
+{
+  "name": "@victorolorunfemi/forge-ui-skills",
+  "version": "0.0.1",
+  "description": "Agent skills and rules for @victorolorunfemi/forge-ui, with a zero-dependency installer.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "forge-ui-skills": "./dist/cli.js"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!**/*.tsbuildinfo",
+    "!**/__tests__"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "nx": {
+    "name": "forge-ui-skills",
+    "tags": [
+      "scope:forge-ui-skills",
+      "type:tooling"
+    ],
+    "targets": {
+      "build": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build"
+        ],
+        "inputs": [
+          "production",
+          "^production"
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ],
+        "cache": true,
+        "options": {
+          "command": "tsc --build tsconfig.lib.json",
+          "cwd": "{projectRoot}"
+        }
+      },
+      "format": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "prettier --write --log-level=warn {projectRoot}"
+        }
+      },
+      "format-check": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "prettier --check {projectRoot}"
+        }
+      }
+    }
+  }
+}
