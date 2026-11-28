@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Introduction" />
+
+# Forge UI
+
+Forge UI is a lightweight React design system built on [Base UI](https://base-ui.com). Its styles are plain CSS inside one cascade layer. It ships no styling JavaScript, no icon library and no font files.
+
+## Install
+
+```sh
+pnpm add @victorolorunfemi/forge-ui
+```
+
+## Load the styles once
+
+```css
+/* Declare the layer order first, so your own CSS always wins. */
+@layer forge; /* plain CSS */
+/* @layer theme, base, forge, components, utilities;   Tailwind v4 */
+
+@import '@victorolorunfemi/forge-ui/styles.css';
+```
+
+All Forge rules live in the `forge` layer. CSS outside any layer beats CSS inside a layer, so a `className` you pass in, or a rule of your own, overrides Forge without `!important`.
+
+## Imports
+
+| Path                                    | Contents                     |
+| --------------------------------------- | ---------------------------- |
+| `@victorolorunfemi/forge-ui/react`      | Components and hooks         |
+| `@victorolorunfemi/forge-ui/utils`      | Pure utilities, such as `cn` |
+| `@victorolorunfemi/forge-ui/styles.css` | Tokens and component styles  |
+
+## Dark mode
+
+Add the `dark` class to `<html>`, or to any element whose subtree should render in dark mode. Every colour token is redefined under `.dark`.
+
+## Tokens
+
+- Components only use tokens (`var(--forge-…)`), never raw values.
+- To change a token for your app, redefine it in unlayered CSS, for example `:root { --forge-radius: 0.25rem; }`.
+- New tokens go in `tokens.css`, in both `:root` and `.dark`, with a name that describes their purpose.
+- The token tests check four things:
+  - every colour token exists in both modes;
+  - contrast;
+  - no raw colours appear outside `tokens.css`;
+  - every `var(--forge-…)` that's used is defined.

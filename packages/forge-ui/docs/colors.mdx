@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import tokensCss from '../src/styles/tokens.css?raw';
+import pairsJson from '../src/styles/contrast-pairs.json?raw';
+import {
+  ColorTokens,
+  ContrastTable,
+} from './components/color-tokens/index.tsx';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Every colour is a semantic token named for its purpose, not its appearance, such as `--forge-muted-foreground` rather than `--forge-gray-500`. Each one is defined twice in `src/styles/tokens.css`: on `:root` for light mode and on `.dark` for dark mode.
+
+This page is generated from that file, so a new token appears here as soon as it's added. Use the toolbar's theme switch to see the page itself in either mode.
+
+<ColorTokens tokensCss={tokensCss} />
+
+## Contrast
+
+These are the ratios the token tests enforce, worked out the same way:
+
+- Colours are converted from oklch to sRGB.
+- Translucent colours are composited over the page background.
+- Where browsers differ on out-of-gamut colours (CSS Color 4 gamut mapping versus clipping), the lower of the two results is used.
+
+The pairs checked:
+
+- **Text:** every `--forge-x` / `--forge-x-foreground` pair, which the tests find automatically. Must reach 4.5:1.
+- **Declared pairs:** text pairs listed in `contrast-pairs.json`, also 4.5:1.
+- **UI colours:** `ring`, `destructive`, `success` and `warning` against the background. Must reach 3:1.
+
+<ContrastTable tokensCss={tokensCss} pairsJson={pairsJson} />
+
+### Adjusted from the starting palette
+
+- **Light `--forge-warning`:** oklch L 0.78 → 0.665. That's the smallest change that reaches 3:1 against the background; the original was 1.98:1. At chroma 0.15 the new value is outside sRGB, and it passes whether the browser gamut-maps or clips it.
