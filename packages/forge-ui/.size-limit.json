@@ -1,0 +1,13 @@
+[
+  {
+    "name": "utils (cn)",
+    "path": "dist/utils/index.js",
+    "import": "{ cn }",
+    "gzip": true
+  },
+  {
+    "name": "styles.css",
+    "path": "dist/styles.css",
+    "gzip": true
+  }
+]

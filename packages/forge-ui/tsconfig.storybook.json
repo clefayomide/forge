@@ -1,0 +1,25 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/storybook",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": ["vite/client"],
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler"
+  },
+  "include": [
+    ".storybook/*.ts",
+    ".storybook/*.mts",
+    "docs/**/*.ts",
+    "docs/**/*.tsx",
+    "tooling/**/*.ts",
+    "src/**/*.stories.tsx"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    }
+  ],
+  "exclude": ["docs/**/__tests__/**"]
+}
