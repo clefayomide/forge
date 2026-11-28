@@ -5,6 +5,9 @@ dist
 tmp
 out-tsc
 
+# test and coverage reports
+test-output
+
 # dependencies
 node_modules
 
@@ -46,3 +49,7 @@ Thumbs.db
 .nx/migrate-runs
 # Local planning docs (not committed)
 /plan
+
+vite.config.*.timestamp*
+vitest.config.*.timestamp*
+.vitest
