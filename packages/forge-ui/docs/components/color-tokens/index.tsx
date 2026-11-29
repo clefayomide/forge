@@ -1,6 +1,7 @@
 // Colours foundations page: generated from tokens.css, so new tokens appear
 // automatically. Uses the same parser and contrast maths as the token tests.
 import type { CSSProperties } from 'react';
+
 import {
   inSrgbGamut,
   isColor,
@@ -12,6 +13,7 @@ import {
   resolveMode,
 } from '../../../tooling/tokens/index.js';
 import type { ContrastPair } from '../../../tooling/tokens/types.js';
+
 import type { TokenSourceProps } from './types.js';
 
 const modes = ['light', 'dark'] as const;
@@ -22,6 +24,7 @@ const cell: CSSProperties = {
   textAlign: 'left',
   verticalAlign: 'middle',
 };
+
 const mono: CSSProperties = {
   fontFamily: 'var(--forge-font-mono)',
   fontSize: 'var(--forge-text-xs)',
@@ -59,6 +62,7 @@ export function ColorTokens({
   const light = resolveMode(sheet, 'light');
   const dark = resolveMode(sheet, 'dark');
   const names = [...light].filter(([, v]) => isColor(v)).map(([n]) => n);
+
   return (
     <table style={{ borderCollapse: 'collapse', width: '100%' }}>
       <thead>
@@ -91,15 +95,19 @@ export function ColorTokens({
 export function ContrastTable({ tokensCss, pairsJson }: TokenSourceProps) {
   const sheet = parseTokenSheet(tokensCss);
   const manifest = (JSON.parse(pairsJson) as { pairs: ContrastPair[] }).pairs;
+
   const rows = modes.flatMap((mode) => {
     const tokens = resolveMode(sheet, mode);
     const page = tokens.get('--forge-background') ?? '';
+
     return [...discoverPairs(tokens), ...manifest].map((pair) => {
       const fg = tokens.get(pair.foreground) ?? '';
       const bg = tokens.get(pair.background) ?? '';
+
       return { mode, pair, fg, bg, ratio: worstContrast(fg, bg, page) };
     });
   });
+
   return (
     <table style={{ borderCollapse: 'collapse', width: '100%' }}>
       <thead>

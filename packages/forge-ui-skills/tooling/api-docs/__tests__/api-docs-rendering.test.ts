@@ -1,7 +1,9 @@
 import { join } from 'node:path';
+
 import { createApiSource } from '../index.ts';
 
 const fixture = join(import.meta.dirname, 'fixture');
+
 const source = createApiSource({
   tsconfigPath: join(fixture, 'tsconfig.json'),
   entry: join(fixture, 'src/index.ts'),
@@ -14,6 +16,7 @@ describe('API reference rendering', () => {
 
   it('renders a props table for a component', () => {
     const md = source.render(['Badge']);
+
     expect(md).toContain('### `Badge`');
     expect(md).toContain('A short status label.');
     expect(md).toContain(
@@ -31,6 +34,7 @@ describe('API reference rendering', () => {
     const order = ['`className`', '`label`', '`variant`'].map((p) =>
       md.indexOf(p),
     );
+
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 

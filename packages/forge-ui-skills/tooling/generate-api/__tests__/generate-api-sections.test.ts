@@ -7,7 +7,9 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import type { ApiSource } from '../../api-docs/types.ts';
+
 import { generate } from '../index.ts';
 
 const source: ApiSource = {
@@ -40,6 +42,7 @@ afterEach(() => rmSync(skillsDir, { recursive: true, force: true }));
 describe('API section generation', () => {
   it('writes the API sections and reports what changed', () => {
     const result = generate({ skillsDir, source, check: false });
+
     expect(result.changed).toEqual([
       skillPath('forge-badge'),
       skillPath('forge-dialog'),
@@ -52,6 +55,7 @@ describe('API section generation', () => {
 
   it('only reports drift in check mode', () => {
     const before = readFileSync(skillPath('forge-badge'), 'utf8');
+
     expect(generate({ skillsDir, source, check: true }).changed).toHaveLength(
       2,
     );
@@ -75,6 +79,7 @@ describe('API section generation', () => {
         throw new Error('Missing is not exported');
       },
     };
+
     expect(() => generate({ skillsDir, source: failing, check: true })).toThrow(
       `${skillPath('forge-badge')}: Missing is not exported`,
     );
@@ -82,6 +87,7 @@ describe('API section generation', () => {
 
   it('names the skill file when a marker is malformed', () => {
     writeSkill('forge-broken', '<!-- forge:api:start Broken -->\nno end\n');
+
     expect(() => generate({ skillsDir, source, check: true })).toThrow(
       `${skillPath('forge-broken')}: an API start marker has no end`,
     );

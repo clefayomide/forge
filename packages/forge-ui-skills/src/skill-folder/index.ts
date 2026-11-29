@@ -10,6 +10,7 @@ import {
   writeFile,
 } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
+
 import type {
   FileTree,
   FolderMarker,
@@ -23,10 +24,12 @@ export const MARKER_FILE = '.forge-ui-skills';
 export async function readTree(dir: string): Promise<Map<string, Buffer>> {
   const entries = await readdir(dir, { recursive: true, withFileTypes: true });
   const files = new Map<string, Buffer>();
+
   for (const entry of entries.filter((e) => e.isFile())) {
     const path = join(entry.parentPath, entry.name);
     files.set(relative(dir, path).split(sep).join('/'), await readFile(path));
   }
+
   return new Map([...files].sort(([a], [b]) => a.localeCompare(b)));
 }
 
@@ -36,10 +39,12 @@ function sha256(contents: Buffer): string {
 
 function sameTree(a: FileTree, b: FileTree): boolean {
   if (a.size !== b.size) return false;
+
   for (const [path, contents] of a) {
     const other = b.get(path);
     if (!other?.equals(contents)) return false;
   }
+
   return true;
 }
 
@@ -60,6 +65,7 @@ function parseMarker(contents: Buffer | undefined): FolderMarker | undefined {
 /** True when the folder still holds exactly the files the marker recorded. */
 function matchesMarker(files: FileTree, marker: FolderMarker): boolean {
   const recorded = Object.entries(marker.files);
+
   return (
     recorded.length === files.size &&
     recorded.every(([path, hash]) => {
@@ -89,12 +95,15 @@ async function write(
       [...source].map(([path, contents]) => [path, sha256(contents)]),
     ),
   };
+
   await rm(target, { recursive: true, force: true });
+
   for (const [path, contents] of source) {
     const file = join(target, path);
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, contents);
   }
+
   await writeFile(
     join(target, MARKER_FILE),
     `${JSON.stringify(marker, null, 2)}\n`,
@@ -112,10 +121,13 @@ export async function syncSkill(
   options: SyncOptions,
 ): Promise<SyncResult> {
   const kind = await kindOf(target);
+
   if (kind === 'missing') {
     if (!options.dryRun) await write(target, source, options);
+
     return { kind: 'created' };
   }
+
   if (kind === 'other') {
     return { kind: 'skipped', reason: 'a file with this name already exists' };
   }
@@ -145,5 +157,6 @@ export async function syncSkill(
     return { kind: 'unchanged' };
   }
   if (!options.dryRun) await write(target, source, options);
+
   return { kind: 'updated' };
 }

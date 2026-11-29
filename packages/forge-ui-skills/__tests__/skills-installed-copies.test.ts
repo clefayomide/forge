@@ -2,7 +2,9 @@
 //   node packages/forge-ui-skills/dist/cli.js --contributor
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+
 import { PACKAGE_DIR } from '../tooling/generate-api/index.ts';
+
 import { skills } from './skills.mock.ts';
 
 describe('skills installed in this repo', () => {
@@ -13,6 +15,7 @@ describe('skills installed in this repo', () => {
       folder,
       'SKILL.md',
     );
+
     expect(existsSync(installed), `${folder} is not installed`).toBe(true);
     expect(readFileSync(installed, 'utf8')).toBe(readFileSync(file, 'utf8'));
   });

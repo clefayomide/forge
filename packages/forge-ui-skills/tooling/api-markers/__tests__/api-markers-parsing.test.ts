@@ -11,6 +11,7 @@ describe('API marker parsing', () => {
   it('accepts comma-separated names', () => {
     const text =
       '<!-- forge:api:start ThemeProvider, useTheme -->\n<!-- forge:api:end -->';
+
     expect(findBlocks(text)[0]?.names).toEqual(['ThemeProvider', 'useTheme']);
   });
 

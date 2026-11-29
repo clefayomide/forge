@@ -4,6 +4,7 @@ import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+
 import { install } from './install/index.js';
 import type { Action, InstallReport } from './install/types.js';
 
@@ -38,22 +39,28 @@ export function formatReport(
   const lines = [
     `forge-ui-skills: ${dryRun ? 'dry run in' : 'installing into'} ${dir}`,
   ];
+
   const width = Math.max(
     ...report.actions.map((a) => LABELS[a.kind][dryRun ? 1 : 0].length),
   );
+
   for (const action of report.actions) {
     const label = LABELS[action.kind][dryRun ? 1 : 0].padEnd(width);
     const reason = action.reason === undefined ? '' : `  (${action.reason})`;
     lines.push(`  ${label}  ${action.path}${reason}`);
   }
+
   const counts = (['created', 'updated', 'unchanged', 'skipped'] as const)
     .map((kind) => {
       const n = report.actions.filter((a) => a.kind === kind).length;
       return `${n} ${kind}`;
     })
     .join(', ');
+
   lines.push('', `${dryRun ? 'Nothing was written. ' : ''}${counts}.`);
+
   for (const hint of report.hints) lines.push(`Hint: ${hint}`);
+
   return `${lines.join('\n')}\n`;
 }
 
@@ -108,6 +115,7 @@ export function isEntryPoint(
   entryPath: string | undefined,
 ): boolean {
   if (entryPath === undefined) return false;
+
   let resolved = entryPath;
   try {
     // npm links `bin` entries as symlinks, so compare against the real file.
@@ -115,6 +123,7 @@ export function isEntryPoint(
   } catch {
     // A missing path can't be this module; fall through to the plain comparison.
   }
+
   return moduleUrl === pathToFileURL(resolved).href;
 }
 

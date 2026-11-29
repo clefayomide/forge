@@ -1,4 +1,4 @@
-// Types for the token parser in tokens.ts.
+// Types for the token parser in index.ts.
 
 export type TokenMap = ReadonlyMap<string, string>;
 

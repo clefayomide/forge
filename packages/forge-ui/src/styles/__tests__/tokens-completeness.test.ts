@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { rawColorsInValue } from '../../../tooling/raw-colors/index.js';
+
 import { css, sheet } from './tokens.mock.js';
 
 describe('tokens.css completeness', () => {
@@ -14,6 +15,7 @@ describe('tokens.css completeness', () => {
 
   it('only redefines tokens that exist in :root', () => {
     const orphans = [...sheet.dark.keys()].filter((k) => !sheet.root.has(k));
+
     expect(orphans).toEqual([]);
   });
 
@@ -22,6 +24,7 @@ describe('tokens.css completeness', () => {
       .filter(([, value]) => rawColorsInValue(value).length > 0)
       .map(([name]) => name)
       .filter((name) => !sheet.dark.has(name));
+
     expect(missing).toEqual([]);
   });
 });

@@ -13,11 +13,13 @@ export function stripComments(css: string): string {
 
 function declarations(body: string): Map<string, string> {
   const out = new Map<string, string>();
+
   for (const [, name, value] of body.matchAll(DECLARATION)) {
     if (name !== undefined && value !== undefined) {
       out.set(name, value.replace(/\s+/g, ' ').trim());
     }
   }
+
   return out;
 }
 
@@ -25,6 +27,7 @@ function declarations(body: string): Map<string, string> {
 export function parseTokenSheet(css: string): TokenSheet {
   const root = new Map<string, string>();
   const dark = new Map<string, string>();
+
   for (const [, selector, body] of stripComments(css).matchAll(RULE)) {
     const target =
       selector?.trim() === ':root'
@@ -32,9 +35,12 @@ export function parseTokenSheet(css: string): TokenSheet {
         : selector?.trim() === '.dark'
           ? dark
           : undefined;
+
     if (target === undefined || body === undefined) continue;
+
     for (const [name, value] of declarations(body)) target.set(name, value);
   }
+
   return { root, dark };
 }
 
@@ -51,13 +57,17 @@ export function resolveMode(
 /** Every `--forge-x` / `--forge-x-foreground` pair, required to reach 4.5:1. */
 export function discoverPairs(tokens: TokenMap): ContrastPair[] {
   const pairs: ContrastPair[] = [];
+
   for (const name of tokens.keys()) {
     if (!name.endsWith('-foreground')) continue;
+
     const background = name.slice(0, -'-foreground'.length);
+
     if (tokens.has(background)) {
       pairs.push({ foreground: name, background, min: 4.5 });
     }
   }
+
   return pairs;
 }
 
@@ -69,8 +79,10 @@ export function definedProperties(css: string): Set<string> {
 /** Custom properties referenced through `var(--forge-…)`. */
 export function usedProperties(source: string): Set<string> {
   const out = new Set<string>();
+
   for (const [, name] of stripComments(source).matchAll(USAGE)) {
     if (name !== undefined) out.add(name);
   }
+
   return out;
 }

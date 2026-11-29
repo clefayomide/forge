@@ -1,5 +1,6 @@
 // Finds raw colour values, which belong only in tokens.css.
 import { colorsNamed } from 'culori';
+
 import { stripComments } from '../tokens/index.js';
 
 const HEX = /(?<![\w&])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/gi;
@@ -19,23 +20,29 @@ export function rawColorsInValue(value: string): string[] {
 /** Raw colours in CSS declaration values, including named colours such as `red`. */
 export function rawColorsInCss(css: string): string[] {
   const found: string[] = [];
+
   for (const segment of stripComments(css).split(/[{}]/)) {
     for (const [, , value] of segment.matchAll(DECLARATION)) {
       if (value === undefined) continue;
+
       found.push(...rawColorsInValue(value));
+
       for (const word of value.toLowerCase().split(/[^a-z]+/)) {
         if (NAMED.has(word)) found.push(word);
       }
     }
   }
+
   return found;
 }
 
 /** Raw colours inside string and template literals of TS/TSX source. */
 export function rawColorsInScript(source: string): string[] {
   const found: string[] = [];
+
   for (const [, , text] of source.matchAll(STRING_LITERAL)) {
     if (text !== undefined) found.push(...rawColorsInValue(text));
   }
+
   return found;
 }

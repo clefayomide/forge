@@ -9,8 +9,10 @@ import type { ClassValue } from './types.js';
  */
 export function cn(...classes: readonly ClassValue[]): string {
   let out = '';
+
   for (const value of classes) {
     if (value) out = out ? `${out} ${value}` : value;
   }
+
   return out;
 }

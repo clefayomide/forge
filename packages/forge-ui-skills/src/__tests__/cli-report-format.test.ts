@@ -13,6 +13,7 @@ describe('cli report format', () => {
       '/app',
       false,
     );
+
     expect(text).toBe(
       [
         'forge-ui-skills: installing into /app',
@@ -32,6 +33,7 @@ describe('cli report format', () => {
       '/app',
       true,
     );
+
     expect(text).toContain('forge-ui-skills: dry run in /app');
     expect(text).toContain('  would create  CLAUDE.md');
     expect(text).toContain('Nothing was written. 1 created');

@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+
 import { run } from '../cli.js';
 import { useCapturedOutput, useTempDir } from './cli.mock.js';
 
@@ -25,6 +26,7 @@ describe('cli install run', () => {
 
   it('exits 1 without creating anything when --dir does not exist', async () => {
     const missing = join(dir.path, 'my-ap');
+
     expect(await run(['--dir', missing])).toBe(1);
     expect(io.stderr()).toBe(`forge-ui-skills: ${missing} does not exist\n`);
     expect(existsSync(missing)).toBe(false);
@@ -33,6 +35,7 @@ describe('cli install run', () => {
   it('exits 1 when --dir is a file', async () => {
     const file = join(dir.path, 'AGENTS.md');
     writeFileSync(file, '');
+
     expect(await run(['--dir', file])).toBe(1);
     expect(io.stderr()).toBe(`forge-ui-skills: ${file} is not a directory\n`);
   });

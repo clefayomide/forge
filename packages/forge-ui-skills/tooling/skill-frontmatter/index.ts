@@ -19,11 +19,14 @@ export const MAX_LINES = 150;
 export function parseFrontmatter(text: string): Frontmatter | undefined {
   const match = /^---\n([\s\S]*?)\n---\n?/.exec(text);
   if (match === null) return undefined;
+
   const fields = new Map<string, string>();
+
   for (const line of (match[1] ?? '').split('\n')) {
     const field = /^([a-z][a-z-]*):\s*(.*)$/.exec(line);
     if (field?.[1] !== undefined) fields.set(field[1], (field[2] ?? '').trim());
   }
+
   return { fields, body: text.slice(match[0].length) };
 }
 
@@ -31,6 +34,7 @@ export function parseFrontmatter(text: string): Frontmatter | undefined {
 export function validateSkill(folder: string, text: string): string[] {
   const frontmatter = parseFrontmatter(text);
   if (frontmatter === undefined) return ['missing YAML frontmatter'];
+
   const problems: string[] = [];
   const name = frontmatter.fields.get('name') ?? '';
   const description = frontmatter.fields.get('description') ?? '';
@@ -40,22 +44,29 @@ export function validateSkill(folder: string, text: string): string[] {
       `name "${name}" must be 1-64 lowercase letters, digits and single hyphens`,
     );
   }
+
   if (name !== folder) {
     problems.push(`name "${name}" must match its folder "${folder}"`);
   }
+
   if (description === '' || description.length > 1024) {
     problems.push('description must be 1-1024 characters');
   }
+
   if (!description.startsWith('Use when')) {
     problems.push('description must be a trigger starting with "Use when"');
   }
+
   for (const key of frontmatter.fields.keys()) {
     if (!KNOWN_FIELDS.has(key))
       problems.push(`unknown frontmatter field "${key}"`);
   }
+
   const lines = text.trimEnd().split('\n').length;
+
   if (lines > MAX_LINES) {
     problems.push(`${lines} lines; keep skills under ${MAX_LINES}`);
   }
+
   return problems;
 }
