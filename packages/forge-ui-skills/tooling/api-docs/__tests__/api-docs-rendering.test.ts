@@ -1,0 +1,51 @@
+import { join } from 'node:path';
+import { createApiSource } from '../index.ts';
+
+const fixture = join(import.meta.dirname, 'fixture');
+const source = createApiSource({
+  tsconfigPath: join(fixture, 'tsconfig.json'),
+  entry: join(fixture, 'src/index.ts'),
+});
+
+describe('API reference rendering', () => {
+  it('lists runtime exports only, not types', () => {
+    expect(source.exportNames).toEqual(['Badge', 'Panel', 'useCounter']);
+  });
+
+  it('renders a props table for a component', () => {
+    const md = source.render(['Badge']);
+    expect(md).toContain('### `Badge`');
+    expect(md).toContain('A short status label.');
+    expect(md).toContain(
+      '| `variant` | `"solid" \\| "outline"` | `solid` | Visual style. |',
+    );
+    expect(md).toContain(
+      '| `label` (required) | `string` |  | Text shown in the badge. |',
+    );
+    // Pipes in descriptions are escaped so the table keeps its columns.
+    expect(md).toContain('Extra class names \\| merged with the badge class.');
+  });
+
+  it('sorts props by name so output is stable', () => {
+    const md = source.render(['Badge']);
+    const order = ['`className`', '`label`', '`variant`'].map((p) =>
+      md.indexOf(p),
+    );
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
+  it('renders a signature for hooks', () => {
+    expect(source.render(['useCounter'])).toContain(
+      'useCounter: (start: number) => { count: number; increment(): void; }',
+    );
+  });
+
+  it('resolves compound parts through their namespace', () => {
+    expect(source.render(['Panel.Root'])).toContain('Panel.Root: (props:');
+  });
+
+  it('fails on a name the entry does not export', () => {
+    expect(() => source.render(['Missing'])).toThrow(/Missing is not exported/);
+    expect(() => source.render(['Panel.Missing'])).toThrow(/not exported/);
+  });
+});
