@@ -21,10 +21,12 @@ export default defineConfig(() => ({
     outDir: './dist',
     emptyOutDir: true,
     reportCompressedSize: true,
+    cssCodeSplit: true,
     lib: {
       entry: {
         'react/index': 'src/react/index.ts',
         'utils/index': 'src/utils/index.ts',
+        styles: 'src/styles/index.css',
       },
       formats: ['es' as const],
     },
@@ -47,6 +49,7 @@ export default defineConfig(() => ({
     include: [
       'src/**/__tests__/**/*.test.{ts,tsx}',
       '__tests__/**/*.test.{ts,tsx}',
+      'docs/**/__tests__/**/*.test.{ts,tsx}',
     ],
     reporters: ['default'],
     coverage: {

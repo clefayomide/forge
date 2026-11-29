@@ -57,6 +57,21 @@
         "options": {
           "command": "prettier --check {projectRoot}"
         }
+      },
+      "check-package": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "cache": true,
+        "inputs": [
+          "production",
+          "^production"
+        ],
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "publint --strict"
+        }
       }
     }
   }

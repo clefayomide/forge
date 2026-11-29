@@ -10,6 +10,7 @@ const eslintConfig = [
       '**/dist',
       '**/out-tsc',
       '**/test-output',
+      '**/storybook-static',
       '**/vite.config.*.timestamp*',
       '**/vitest.config.*.timestamp*',
       '.claude/**',

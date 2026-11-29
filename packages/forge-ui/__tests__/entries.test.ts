@@ -16,6 +16,7 @@ describe('package entries', () => {
       './package.json',
       './react',
       './utils',
+      './styles.css',
     ]);
   });
 

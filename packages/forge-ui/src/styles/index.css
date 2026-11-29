@@ -1,0 +1,14 @@
+/*
+ * Entry for `@victorolorunfemi/forge-ui/styles.css`.
+ *
+ * Everything sits in the `forge` cascade layer. Declare the layer order once
+ * in the app, before this import, so app styles always win:
+ *   @layer forge;                                       (plain CSS)
+ *   @layer theme, base, forge, components, utilities;   (Tailwind v4)
+ *
+ * Component styles are appended below as components are added.
+ */
+@layer forge;
+
+@import './tokens.css';
+@import './base.css';
