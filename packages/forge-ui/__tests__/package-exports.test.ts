@@ -9,7 +9,7 @@ const pkg = JSON.parse(
   ),
 ) as { exports: Record<string, unknown>; type: string };
 
-describe('package entries', () => {
+describe('package exports', () => {
   it('is ESM-only and exposes the planned subpaths', () => {
     expect(pkg.type).toBe('module');
     expect(Object.keys(pkg.exports)).toEqual([
