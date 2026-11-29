@@ -1,0 +1,127 @@
+---
+name: forge-add-component
+description: Use when adding a new component to Forge UI (packages/forge-ui) or making a substantial change to an existing one, end to end - tier, Base UI primitive or useRender, API, tokens, styles, tests, stories, its component skill, exports, size and the human review gate.
+---
+
+# Adding a Forge UI component
+
+This skill covers what is specific to Forge. For general standards, follow the shared skills and don't restate them: `frontend-accessibility`, `frontend-testing`, `frontend-linting`, `frontend-architecture`, `frontend-code-review` and `git-commit`.
+
+## The review gate (never skip)
+
+- **One component per review unit.** `ThemeProvider` and `useTheme` are one unit. Nothing else is grouped unless the human says so.
+- Build the whole unit, run the checks, commit it, then **stop and post a review packet** (see the end of this skill).
+- **Don't start, scaffold or pre-write anything for the next component** while waiting.
+- On requested changes: apply them, rerun the checks, commit, post an updated packet. Repeat until approved.
+- Only after approval: set the status to `approved` in the review log of `plan/FORGE-DESIGN-SYSTEM.md` (date, component, the feedback in one line), commit, then move on.
+- If the work would change an approved component or an existing token's value, stop and ask first, and state the impact.
+
+## 1. Confirm it's planned
+
+Build only components in the inventory in `plan/FORGE-DESIGN-SYSTEM.md`, in its order. Set the status to `in progress`.
+
+## 2. Choose the tier
+
+- **Simple:** one element, no meaningful parts. Usage is just `<Badge>New</Badge>`: no `.Root`, no required children.
+- **Compound:** real parts. Use Base UI's part names as a namespace (`Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`). Never invent another hierarchy or collapse parts into props (`<Dialog title="…" />`). Overlay `Popup` parts bundle Portal, Positioner and Backdrop, with escape hatches (`portal={false}`, `container`, `backdrop={false}`, `positionerProps`).
+- For a simple component that also needs composable parts, export an `XParts` namespace beside it (`CheckboxParts.Root`). Never attach static properties to the function, because that breaks tree-shaking.
+
+## 3. Build on Base UI
+
+- Use the Base UI primitive when one exists. Don't reimplement behaviour it provides.
+- Otherwise use `useRender` (`@base-ui/react/use-render`) with `mergeProps` (`@base-ui/react/merge-props`). Pass `state` so it becomes `data-*` attributes.
+- Check the installed Base UI version's API before relying on a prop.
+
+## 4. Design the API
+
+Every component:
+
+- accepts `className` as a string or `(state) => string`, merged with its `forge-<name>` class;
+- forwards its ref and spreads the remaining props onto the element;
+- supports `render` for polymorphism (never `asChild`);
+- exposes state as Base UI `data-*` attributes, and variants as `data-variant`, `data-size` and so on;
+- exports `<Name>Props` (and each part's props for compound components);
+- takes an optional `animation` prop typed from an `as const` tuple, rendered as `data-animation`. Omitted or `'none'` means no motion. Compound components put it on `Root`, or on `Popup` for portalled overlays.
+
+## 5. Files
+
+One folder per component under `packages/forge-ui/src/react/<name>/`:
+
+```
+index.ts           public exports only
+<name>.tsx         implementation, starting with 'use client' if it uses hooks or events
+types.ts           exported props, state and animation types
+<name>.css         styles, in @layer forge
+<name>.stories.tsx
+__tests__/<name>-<behavior>.test.tsx   one file per behaviour
+__tests__/<name>.mock.tsx             shared setup, if any
+```
+
+Import types with `import type`, re-export them with `export type`, and write full specifiers (`./types.js`). Use `types.ts`, never a hand-written `.d.ts`.
+
+## 6. Tokens
+
+- Use existing tokens. Add one only when none expresses the intent.
+- Mode-dependent tokens go in `src/styles/tokens.css`, in both `:root` and `.dark`, with a semantic name (purpose, not appearance).
+- Text pairs follow `--forge-x` / `--forge-x-foreground` so the contrast test finds them; any other pair goes in `contrast-pairs.json`.
+- Component-scoped tokens (`--forge-<name>-height-sm`) go at the top of `<name>.css`, referencing semantic tokens.
+- Log every new or changed token in the plan file. The Colors page picks up new colour tokens automatically.
+- Never use one-off raw colours, sizes or durations. Make a token first.
+
+## 7. Styles
+
+- Wrap everything in `@layer forge`. Select on `.forge-<name>` and `data-*` attributes.
+- Hairline 1px borders, not heavy shadows. Hover shifts lightness, not hue. Use the brand colour sparingly.
+- Focus ring: `--forge-ring-width` of `--forge-ring` with `--forge-ring-offset`. Never remove it.
+- Transitions use `--forge-duration-base` and `--forge-ease-out`. Under `prefers-reduced-motion: reduce`, motion becomes an opacity fade or nothing.
+- Add `@import '../react/<name>/<name>.css';` to `src/styles/index.css`. Components never import CSS themselves.
+- Check light and dark mode.
+
+## 8. Tests
+
+Follow `frontend-testing`: one behaviour per file with one top-level `describe`, named `<name>-<behavior>.test.tsx` (for example `button-variants`, `button-keyboard`, `button-accessibility`), never a bare `<name>.test.tsx`. Shared setup goes in `<name>.mock.tsx` in the same `__tests__` folder. Together the files cover: defaults; every variant, size and tone attribute; `className` (string and function) and ref forwarding; `render`; keyboard and pointer interaction; disabled and invalid states; controlled and uncontrolled use; every `animation` value; and one axe check with zero violations. Compound components also test part wiring (ARIA relationships, focus, open and close). Import the component module directly, not the barrel. Coverage stays at 80% or more.
+
+## 9. Stories
+
+Autodocs, typed controls, one story per variant, size and state, an `Animations` story, and `play` functions for interactions. Add short usage notes: when to use it, accessibility, and one do and one don't. Check the a11y panel in both modes.
+
+## 10. Component skill
+
+Create `packages/forge-ui-skills/skills/forge-<name>/SKILL.md` from [the template](references/component-skill.md), then run `pnpm nx run forge-ui-skills:generate-api` to fill the API section. Never edit between the API markers by hand. Keep the skill under about 150 lines.
+
+## 11. Exports and size
+
+- Export it from `src/react/index.ts` (values and types).
+- Add a `.size-limit.json` entry importing only this component from `dist/react/index.js`, and keep it within its budget once budgets exist.
+- Justify any new dependency's gzipped cost in the review packet.
+
+## 12. Checks and commit
+
+```sh
+pnpm nx run-many -t lint typecheck test build check-package size check-api
+pnpm nx format:check
+```
+
+Fix every failure; never weaken a rule, threshold or budget. Make one commit for the component, including the plan file update (status `in review`, tokens and decisions).
+
+## Review packet
+
+Post this, then stop:
+
+1. **What was built:** tier, Base UI primitive or `useRender`, the API, and usage snippets.
+2. **How to review:** the exact Storybook stories to open, and the states to check in light and dark mode.
+3. **Checks:** tests, axe, coverage, and size against its budget (raw size before budgets exist).
+4. **Tokens** added or changed.
+5. **Skill path:** `packages/forge-ui-skills/skills/forge-<name>/SKILL.md`.
+6. **Decisions** made and open questions.
+
+## Definition of done
+
+- [ ] Tier, primitive and API follow sections 2–4
+- [ ] Files follow section 5, styles section 7, tokens section 6
+- [ ] Tests cover section 8 with zero axe violations
+- [ ] Stories cover every variant, size, state and animation
+- [ ] Component skill written, API generated, `check-api` passes
+- [ ] Exported from `/react`, with a size entry
+- [ ] All checks pass, one commit, plan file updated
+- [ ] Review packet posted, and nothing started on the next component
