@@ -8,7 +8,11 @@ export default defineConfig(() => ({
     watch: false,
     globals: true,
     environment: 'node',
-    include: ['src/**/__tests__/**/*.test.ts'],
+    include: [
+      '__tests__/**/*.test.ts',
+      'src/**/__tests__/**/*.test.ts',
+      'tooling/**/__tests__/**/*.test.ts',
+    ],
     reporters: ['default'],
     coverage: {
       reportsDirectory: './test-output/vitest/coverage',
