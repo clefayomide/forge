@@ -5,7 +5,7 @@ description: Use when adding a new component to Forge UI (packages/forge-ui) or 
 
 # Adding a Forge UI component
 
-This skill covers what is specific to Forge. For general standards, follow the shared skills and don't restate them: `frontend-accessibility`, `frontend-testing`, `frontend-linting`, `frontend-architecture`, `frontend-code-review` and `git-commit`.
+This skill covers what is specific to Forge. For general standards, follow the shared skills and don't restate them: `frontend-accessibility`, `frontend-testing`, `frontend-linting`, `frontend-architecture`, `frontend-code-organisation`, `frontend-code-review` and `git-commit`.
 
 ## The review gate (never skip)
 
@@ -57,7 +57,7 @@ __tests__/<name>-<behavior>.test.tsx   one file per behaviour
 __tests__/<name>.mock.tsx             shared setup, if any
 ```
 
-Import types with `import type`, re-export them with `export type`, and write full specifiers (`./types.js`). Use `types.ts`, never a hand-written `.d.ts`.
+Import types with `import type`, re-export them with `export type`, and write full specifiers (`./types.js`). Use `types.ts`, never a hand-written `.d.ts`. Group imports as `frontend-code-organisation` describes: styles, external packages, other workspace modules, then the component's own files.
 
 ## 6. Tokens
 
@@ -79,7 +79,7 @@ Import types with `import type`, re-export them with `export type`, and write fu
 
 ## 8. Tests
 
-Follow `frontend-testing`: one behaviour per file with one top-level `describe`, named `<name>-<behavior>.test.tsx` (for example `button-variants`, `button-keyboard`, `button-accessibility`), never a bare `<name>.test.tsx`. Shared setup goes in `<name>.mock.tsx` in the same `__tests__` folder. Together the files cover: defaults; every variant, size and tone attribute; `className` (string and function) and ref forwarding; `render`; keyboard and pointer interaction; disabled and invalid states; controlled and uncontrolled use; every `animation` value; and one axe check with zero violations. Compound components also test part wiring (ARIA relationships, focus, open and close). Import the component module directly, not the barrel. Coverage stays at 80% or more.
+Follow `frontend-testing`: one behaviour per file with exactly one `describe` block (no nesting, no `describe.each`), named `<name>-<behavior>.test.tsx` (for example `button-variants`, `button-keyboard`, `button-accessibility`), never a bare `<name>.test.tsx`. Shared setup goes in `<name>.mock.tsx` in the same `__tests__` folder. Together the files cover: defaults; every variant, size and tone attribute; `className` (string and function) and ref forwarding; `render`; keyboard and pointer interaction; disabled and invalid states; controlled and uncontrolled use; every `animation` value; and one axe check with zero violations. Compound components also test part wiring (ARIA relationships, focus, open and close). Import the component module directly, not the barrel. Coverage stays at 80% or more.
 
 ## 9. Stories
 

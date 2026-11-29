@@ -1,12 +1,12 @@
-import type { Preview, ReactRenderer } from '@storybook/react-vite';
-import { withThemeByClassName } from '@storybook/addon-themes';
-
+import '../src/styles/index.css';
 // Geist is loaded by Storybook only. The library ships no font files.
+import '@fontsource/geist-mono/400.css';
 import '@fontsource/geist/400.css';
 import '@fontsource/geist/500.css';
 import '@fontsource/geist/600.css';
-import '@fontsource/geist-mono/400.css';
-import '../src/styles/index.css';
+
+import { withThemeByClassName } from '@storybook/addon-themes';
+import type { Preview, ReactRenderer } from '@storybook/react-vite';
 
 const preview: Preview = {
   decorators: [

@@ -7,6 +7,7 @@ describe('cn class joining', () => {
 
   it('skips falsy values', () => {
     const active = false;
+
     expect(cn('a', active && 'b', null, undefined, '', 'c')).toBe('a c');
   });
 

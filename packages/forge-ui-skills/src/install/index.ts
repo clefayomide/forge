@@ -2,8 +2,10 @@
 // the shared skills package (or the user) already put there.
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+
 import { mergeSection } from '../managed-section/index.js';
 import { readTree, syncSkill } from '../skill-folder/index.js';
+
 import type { Action, InstallOptions, InstallReport } from './types.js';
 
 /** Same layout as @victorolorunfemi/shared-frontend-skills. */
@@ -21,6 +23,7 @@ async function readOptional(path: string): Promise<string | undefined> {
 
 async function listSkills(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true });
+
   return entries
     .filter((e) => e.isDirectory())
     .map((e) => e.name)
@@ -33,15 +36,19 @@ async function packageInfo(
   const json = JSON.parse(
     await readFile(join(sourceDir, 'package.json'), 'utf8'),
   ) as { name: string; version: string };
+
   return { name: json.name, version: json.version };
 }
 
 /** The folders whose skills get installed: skills/, plus contributor/ on request. */
 async function sourceRoots(options: InstallOptions): Promise<string[]> {
   const roots = [join(options.sourceDir, 'skills')];
+
   if (!options.contributor) return roots;
+
   // contributor/ is not in the published package's `files`.
   const contributorDir = join(options.sourceDir, 'contributor');
+
   try {
     await readdir(contributorDir);
   } catch {
@@ -49,6 +56,7 @@ async function sourceRoots(options: InstallOptions): Promise<string[]> {
       '--contributor is only available when running from the Forge monorepo',
     );
   }
+
   return [...roots, contributorDir];
 }
 
@@ -62,7 +70,9 @@ async function installSkills(
     packageName: info.name,
     version: info.version,
   };
+
   const actions: Action[] = [];
+
   for (const root of await sourceRoots(options)) {
     for (const name of await listSkills(root)) {
       const result = await syncSkill(
@@ -70,9 +80,11 @@ async function installSkills(
         join(options.dir, SKILLS_DIR, name),
         syncOptions,
       );
+
       actions.push({ ...result, path: `${SKILLS_DIR}/${name}/` });
     }
   }
+
   return actions;
 }
 
@@ -82,13 +94,17 @@ async function installRules(options: InstallOptions): Promise<Action> {
     join(options.sourceDir, 'rules', 'AGENTS.md'),
     'utf8',
   );
+
   const result = mergeSection(await readOptional(path), body);
+
   if (result.kind === 'skipped') {
     return { kind: 'skipped', path: 'AGENTS.md', reason: result.reason };
   }
+
   if (result.kind !== 'unchanged' && !options.dryRun) {
     await writeFile(path, result.text);
   }
+
   return { kind: result.kind, path: 'AGENTS.md' };
 }
 
@@ -97,13 +113,17 @@ async function installClaudeImport(
 ): Promise<{ action: Action; hint?: string }> {
   const path = join(options.dir, 'CLAUDE.md');
   const existing = await readOptional(path);
+
   if (existing === undefined) {
     if (!options.dryRun) await writeFile(path, `${CLAUDE_IMPORT}\n`);
+
     return { action: { kind: 'created', path: 'CLAUDE.md' } };
   }
+
   if (existing.split(/\r?\n/).some((line) => line.trim() === CLAUDE_IMPORT)) {
     return { action: { kind: 'unchanged', path: 'CLAUDE.md' } };
   }
+
   return {
     action: {
       kind: 'skipped',
@@ -122,6 +142,7 @@ async function assertProjectDir(dir: string): Promise<void> {
   } catch {
     throw new Error(`${dir} does not exist`);
   }
+
   if (kind === 'other') throw new Error(`${dir} is not a directory`);
 }
 
@@ -129,12 +150,15 @@ async function assertProjectDir(dir: string): Promise<void> {
 export async function install(options: InstallOptions): Promise<InstallReport> {
   await assertProjectDir(options.dir);
   const info = await packageInfo(options.sourceDir);
+
   if (!options.dryRun) {
     await mkdir(join(options.dir, SKILLS_DIR), { recursive: true });
   }
+
   const skills = await installSkills(options, info);
   const rules = await installRules(options);
   const claude = await installClaudeImport(options);
+
   return {
     actions: [...skills, rules, claude.action],
     hints: claude.hint === undefined ? [] : [claude.hint],

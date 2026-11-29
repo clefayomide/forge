@@ -2,6 +2,7 @@
 // shipped (skills/) and contributor-only (contributor/).
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
+
 import { PACKAGE_DIR } from '../tooling/generate-api/index.ts';
 
 export interface SkillEntry {

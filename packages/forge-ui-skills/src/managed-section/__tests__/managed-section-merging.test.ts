@@ -19,6 +19,7 @@ describe('managed section merging', () => {
   it('appends after existing content and keeps it byte for byte', () => {
     const own = '# My rules\n\n- Use tabs.\n';
     const result = mergeSection(own, body);
+
     expect(result).toEqual({
       kind: 'updated',
       text: `# My rules\n\n- Use tabs.\n\n${section}\n`,
@@ -28,6 +29,7 @@ describe('managed section merging', () => {
   it('replaces only the managed section', () => {
     const file = `# Mine\n\n${SECTION_START}\nold\n${SECTION_END}\n\n## Also mine\n`;
     const result = mergeSection(file, body);
+
     expect(result).toEqual({
       kind: 'updated',
       text: `# Mine\n\n${section}\n\n## Also mine\n`,
@@ -36,7 +38,9 @@ describe('managed section merging', () => {
 
   it('is idempotent', () => {
     const first = mergeSection('# Mine\n', body);
+
     if (first.kind === 'skipped') throw new Error('unexpected skip');
+
     expect(mergeSection(first.text, body)).toEqual({
       kind: 'unchanged',
       text: first.text,
@@ -46,11 +50,14 @@ describe('managed section merging', () => {
   it('keeps CRLF line endings in a CRLF file', () => {
     const crlf = (text: string) => text.replace(/\n/g, '\r\n');
     const appended = mergeSection(crlf('# Mine\n'), body);
+
     expect(appended).toEqual({
       kind: 'updated',
       text: crlf(`# Mine\n\n${section}\n`),
     });
+
     if (appended.kind === 'skipped') throw new Error('unexpected skip');
+
     expect(mergeSection(appended.text, body)).toEqual({
       kind: 'unchanged',
       text: appended.text,

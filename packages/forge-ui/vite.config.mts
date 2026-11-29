@@ -1,8 +1,8 @@
 /// <reference types='vitest' />
-import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import dts from 'vite-plugin-dts';
 import * as path from 'node:path';
+import { defineConfig } from 'vite';
+import dts from 'vite-plugin-dts';
 
 // Bare specifiers that must never be bundled into Forge (peers and their subpaths).
 const external = [/^react($|\/)/, /^react-dom($|\/)/, /^@base-ui\/react($|\/)/];

@@ -1,6 +1,7 @@
 import { symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
 import { isEntryPoint } from '../cli.js';
 import { useTempDir } from './cli.mock.js';
 
@@ -22,6 +23,7 @@ describe('cli entry point detection', () => {
     const link = join(dir.path, 'forge-ui-skills');
     writeFileSync(target, '');
     symlinkSync(target, link);
+
     expect(isEntryPoint(pathToFileURL(target).href, link)).toBe(true);
   });
 });

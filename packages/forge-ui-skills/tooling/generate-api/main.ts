@@ -1,6 +1,7 @@
 // Entry for the `generate-api` and `check-api` Nx targets:
 //   node tooling/generate-api/main.ts [--check]
 import { relative } from 'node:path';
+
 import { defaultOptions, generate, PACKAGE_DIR } from './index.ts';
 
 const check = process.argv.includes('--check');

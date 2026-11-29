@@ -7,6 +7,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import { install } from '../index.js';
 import { PACKAGE_DIR, skill, useTempProject } from './install.mock.js';
 
@@ -26,9 +27,12 @@ afterEach(() => rmSync(source, { recursive: true, force: true }));
 describe('install upgrades and contributor skills', () => {
   it('updates installed skills and the managed section from a newer package', async () => {
     await install({ ...project.options, sourceDir: source });
+
     writeFileSync(join(source, 'skills/use-forge-ui/SKILL.md'), 'v2\n');
     writeFileSync(join(source, 'rules/AGENTS.md'), '# Forge v2\n');
+
     const report = await install({ ...project.options, sourceDir: source });
+
     expect(report.actions).toContainEqual({
       kind: 'updated',
       path: skill('use-forge-ui'),
@@ -46,6 +50,7 @@ describe('install upgrades and contributor skills', () => {
       sourceDir: source,
       contributor: true,
     });
+
     expect(report.actions).toContainEqual({
       kind: 'created',
       path: skill('forge-add-component'),
@@ -63,6 +68,7 @@ describe('install upgrades and contributor skills', () => {
 
   it('refuses --contributor when the package has no contributor skills (as published)', async () => {
     rmSync(join(source, 'contributor'), { recursive: true });
+
     await expect(
       install({ ...project.options, sourceDir: source, contributor: true }),
     ).rejects.toThrow(/only available when running from the Forge monorepo/);

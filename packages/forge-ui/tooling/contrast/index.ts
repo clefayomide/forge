@@ -8,6 +8,7 @@ import {
   wcagContrast,
   type Rgb,
 } from 'culori';
+
 import type { GamutMethod } from './types.js';
 
 const toRgb = converter('rgb');
@@ -31,14 +32,18 @@ export function inSrgbGamut(value: string): boolean {
 
 function toSrgb(value: string, method: GamutMethod): Rgb {
   const color = parse(value);
+
   if (color === undefined) throw new Error(`Not a colour: ${value}`);
+
   const rgb = method === 'map' ? mapToSrgb(color) : clampRgb(toRgb(color));
+
   return { ...rgb, mode: 'rgb' };
 }
 
 /** Alpha-composites `top` over an opaque `bottom`. */
 function composite(top: Rgb, bottom: Rgb): Rgb {
   const a = top.alpha ?? 1;
+
   return {
     mode: 'rgb',
     r: top.r * a + bottom.r * (1 - a),
@@ -60,6 +65,7 @@ export function contrastRatio(
   const page = { ...toSrgb(backdrop, method), alpha: 1 };
   const surface = composite(toSrgb(background, method), page);
   const text = composite(toSrgb(foreground, method), surface);
+
   return wcagContrast(text, surface);
 }
 

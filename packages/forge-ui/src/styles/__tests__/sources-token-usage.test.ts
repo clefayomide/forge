@@ -2,8 +2,9 @@
 // Source-wide token rules: no raw colours outside tokens.css, and every
 // var(--forge-…) a component uses must be defined somewhere.
 import { readdirSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import {
   rawColorsInCss,
   rawColorsInScript,
@@ -43,6 +44,7 @@ describe('source token usage', () => {
           : rawColorsInScript(f.text)
         ).map((c) => `${f.path}: ${c}`),
       );
+
     expect(offenders, offenders.join('\n')).toEqual([]);
   });
 
@@ -55,6 +57,7 @@ describe('source token usage', () => {
         .filter((name) => !defined.has(name))
         .map((name) => `${f.path}: ${name}`),
     );
+
     expect(undefinedRefs, undefinedRefs.join('\n')).toEqual([]);
   });
 });

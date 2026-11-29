@@ -31,6 +31,7 @@ export function mergeSection(
   if (existing === undefined) {
     return { kind: 'created', text: `${renderSection(body)}\n` };
   }
+
   // Keep the file's own line endings, so a CRLF file doesn't end up mixed.
   const eol = existing.includes('\r\n') ? '\r\n' : '\n';
   const section = renderSection(body.replace(/\r?\n/g, '\n')).replace(
@@ -40,16 +41,19 @@ export function mergeSection(
 
   const starts = count(existing, SECTION_START);
   const ends = count(existing, SECTION_END);
+
   if (starts === 0 && ends === 0) {
     const before = existing.trimEnd();
     const text = before
       ? `${before}${eol}${eol}${section}${eol}`
       : `${section}${eol}`;
+
     return { kind: 'updated', text };
   }
 
   const start = existing.indexOf(SECTION_START);
   const end = existing.indexOf(SECTION_END);
+
   if (starts !== 1 || ends !== 1 || end < start) {
     return {
       kind: 'skipped',
@@ -61,6 +65,7 @@ export function mergeSection(
     existing.slice(0, start) +
     section +
     existing.slice(end + SECTION_END.length);
+
   return text === existing
     ? { kind: 'unchanged', text }
     : { kind: 'updated', text };

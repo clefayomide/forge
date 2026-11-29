@@ -10,6 +10,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import { SKILLS_DIR } from '../index.js';
 import type { InstallOptions } from '../types.js';
 
@@ -58,13 +59,16 @@ export function useTempProject(): TempProject {
       })
         .filter((e) => e.isFile())
         .map((e) => join(e.parentPath, e.name));
+
       return Object.fromEntries(files.map((f) => [f, readFileSync(f, 'utf8')]));
     },
   };
+
   beforeEach(() => {
     project.dir = mkdtempSync(join(tmpdir(), 'forge-install-'));
     project.options = { ...project.options, dir: project.dir };
   });
   afterEach(() => rmSync(project.dir, { recursive: true, force: true }));
+
   return project;
 }

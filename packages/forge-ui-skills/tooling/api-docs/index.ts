@@ -3,6 +3,7 @@
 import { dirname } from 'node:path';
 import docgen from 'react-docgen-typescript';
 import ts from 'typescript';
+
 import type { ApiSource, ApiSourceOptions } from './types.ts';
 
 type ComponentDoc = ReturnType<typeof docgen.parse>[number];
@@ -25,9 +26,11 @@ function code(text: string): string {
 
 function typeOf(prop: PropItem): string {
   const { name, value } = prop.type as { name: string; value?: unknown };
+
   if (name === 'enum' && Array.isArray(value)) {
     return (value as { value: string }[]).map((v) => v.value).join(' | ');
   }
+
   return name;
 }
 
@@ -35,25 +38,31 @@ function renderComponent(doc: ComponentDoc): string {
   const props = Object.values(doc.props)
     .filter(isOwnProp)
     .sort((a, b) => a.name.localeCompare(b.name));
+
   const lines = [`### \`${doc.displayName}\``, ''];
   if (doc.description) lines.push(doc.description.trim(), '');
+
   if (props.length === 0) {
     lines.push('No props beyond the element’s own attributes.');
     return lines.join('\n');
   }
+
   lines.push(
     '| Prop | Type | Default | Description |',
     '| --- | --- | --- | --- |',
   );
+
   for (const prop of props) {
     const name = `${code(prop.name)}${prop.required ? ' (required)' : ''}`;
     const fallback = (prop.defaultValue as { value?: unknown } | null)?.value;
     const defaultValue = fallback === undefined ? '' : code(String(fallback));
     const description = prop.description.replace(/\s*\n\s*/g, ' ').trim();
+
     lines.push(
       `| ${name} | ${code(typeOf(prop))} | ${defaultValue} | ${description.replace(/\|/g, '\\|')} |`,
     );
   }
+
   return lines.join('\n');
 }
 
@@ -68,7 +77,9 @@ function loadProgram(tsconfigPath: string): ts.Program {
       },
     },
   );
+
   if (config === undefined) throw new Error(`cannot read ${tsconfigPath}`);
+
   return ts.createProgram({
     rootNames: config.fileNames,
     options: { ...config.options, noEmit: true },
@@ -80,9 +91,11 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
   const program = loadProgram(options.tsconfigPath);
   const checker = program.getTypeChecker();
   const entry = program.getSourceFile(options.entry);
+
   if (entry === undefined) {
     throw new Error(`${options.entry} is not part of ${options.tsconfigPath}`);
   }
+
   const moduleSymbol = checker.getSymbolAtLocation(entry);
   const exports = moduleSymbol ? checker.getExportsOfModule(moduleSymbol) : [];
   const resolve = (symbol: ts.Symbol) =>
@@ -125,14 +138,18 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
   function lookup(name: string): ts.Symbol | undefined {
     const [head = '', ...rest] = name.split('.');
     let symbol = values.get(head);
+
     for (const part of rest) {
       if (symbol === undefined) return undefined;
+
       const decl = symbol.valueDeclaration ?? symbol.declarations?.[0];
       if (decl === undefined) return undefined;
+
       symbol = checker
         .getTypeOfSymbolAtLocation(symbol, decl)
         .getProperty(part);
     }
+
     return symbol;
   }
 
@@ -145,6 +162,7 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
           ts.TypeFormatFlags.NoTruncation,
         )
       : 'unknown';
+
     return [`### \`${name}\``, '', '```ts', `${name}: ${type}`, '```'].join(
       '\n',
     );
@@ -158,13 +176,17 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
           // docgen treats any one-argument function as a component; only
           // PascalCase names are (hooks such as `useTheme` get a signature).
           const doc = /^[A-Z]/.test(name) ? docsByName.get(name) : undefined;
+
           if (doc) return renderComponent(doc);
+
           const symbol = lookup(name);
+
           if (symbol === undefined) {
             throw new Error(
               `${name} is not exported from ${options.entry.slice(dirname(options.tsconfigPath).length + 1)}`,
             );
           }
+
           return renderSignature(name, symbol);
         })
         .join('\n\n');

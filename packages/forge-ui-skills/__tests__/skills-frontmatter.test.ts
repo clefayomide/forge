@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+
 import { findBlocks } from '../tooling/api-markers/index.ts';
 import { PACKAGE_DIR, skillFiles } from '../tooling/generate-api/index.ts';
 import { validateSkill } from '../tooling/skill-frontmatter/index.ts';
+
 import { skills } from './skills.mock.ts';
 
 describe('skills frontmatter', () => {
@@ -30,6 +32,7 @@ describe('skills frontmatter', () => {
     'ships $folder only if it is use-forge-ui or a component skill',
     ({ folder, file }) => {
       if (folder === 'use-forge-ui') return;
+
       expect(folder.startsWith('forge-'), 'named forge-<component>').toBe(true);
       expect(
         findBlocks(readFileSync(file, 'utf8')),
