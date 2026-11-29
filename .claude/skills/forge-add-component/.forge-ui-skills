@@ -1,0 +1,8 @@
+{
+  "package": "@victorolorunfemi/forge-ui-skills",
+  "version": "0.0.1",
+  "files": {
+    "references/component-skill.md": "e7a93a99a2fa56ba88399d246e089ca05500883baf108b379832d7e3325dde09",
+    "SKILL.md": "d879e24d1eff019f8c13f5af28a0efbff1c6ace94708e464e35874db4351b6b2"
+  }
+}

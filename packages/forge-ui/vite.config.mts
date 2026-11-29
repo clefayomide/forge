@@ -50,6 +50,7 @@ export default defineConfig(() => ({
       'src/**/__tests__/**/*.test.{ts,tsx}',
       '__tests__/**/*.test.{ts,tsx}',
       'docs/**/__tests__/**/*.test.{ts,tsx}',
+      'tooling/**/__tests__/**/*.test.ts',
     ],
     reporters: ['default'],
     coverage: {

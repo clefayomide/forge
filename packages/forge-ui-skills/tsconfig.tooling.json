@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/tooling",
+    "tsBuildInfoFile": "./out-tsc/tooling/tsconfig.tooling.tsbuildinfo",
+    // Tooling runs directly with Node's type stripping (`node tooling/…/main.ts`),
+    // so it imports `.ts` files and uses only erasable syntax.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node", "vitest/globals"],
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["tooling/**/*.ts", "__tests__/**/*.ts"]
+}

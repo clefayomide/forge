@@ -12,11 +12,16 @@
   },
   "files": [
     "dist",
+    "skills",
+    "rules",
     "!**/*.tsbuildinfo",
     "!**/__tests__"
   ],
   "engines": {
     "node": ">=20.19"
+  },
+  "devDependencies": {
+    "react-docgen-typescript": "catalog:"
   },
   "publishConfig": {
     "access": "public"
@@ -26,6 +31,9 @@
     "tags": [
       "scope:forge-ui-skills",
       "type:tooling"
+    ],
+    "implicitDependencies": [
+      "forge-ui"
     ],
     "targets": {
       "build": {
@@ -72,6 +80,60 @@
           "cwd": "{projectRoot}",
           "command": "publint --strict"
         }
+      },
+      "generate-api": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "node tooling/generate-api/main.ts"
+        }
+      },
+      "check-api": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "inputs": [
+          "{projectRoot}/skills/**/*",
+          "{projectRoot}/tooling/**/*",
+          "{workspaceRoot}/packages/forge-ui/src/**/*",
+          "{workspaceRoot}/packages/forge-ui/tsconfig.lib.json",
+          "{workspaceRoot}/tsconfig.base.json",
+          {
+            "externalDependencies": [
+              "react-docgen-typescript",
+              "typescript"
+            ]
+          }
+        ],
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "node tooling/generate-api/main.ts --check"
+        }
+      },
+      "test": {
+        "inputs": [
+          "default",
+          "^production",
+          {
+            "json": "{workspaceRoot}/tsconfig.json",
+            "fields": [
+              "compilerOptions"
+            ]
+          },
+          "{workspaceRoot}/tsconfig.base.json",
+          "{workspaceRoot}/.claude/skills/**/*",
+          {
+            "externalDependencies": [
+              "vitest"
+            ]
+          },
+          {
+            "env": "CI"
+          },
+          {
+            "dependentTasksOutputFiles": "**/*.js",
+            "transitive": true
+          }
+        ]
       }
     }
   }

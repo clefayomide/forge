@@ -1,6 +1,6 @@
 import { cn } from '../index.js';
 
-describe('cn', () => {
+describe('cn class joining', () => {
   it('joins class names with single spaces', () => {
     expect(cn('a', 'b', 'c')).toBe('a b c');
   });

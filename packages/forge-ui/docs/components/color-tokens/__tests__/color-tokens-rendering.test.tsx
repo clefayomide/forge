@@ -1,18 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
-import {
-  ColorTokens,
-  ContrastTable,
-} from '../components/color-tokens/index.js';
+import { ColorTokens, ContrastTable } from '../index.js';
 
 // Read from disk: Vitest runs with `css: false`, which empties `?raw` CSS imports.
 const read = (file: string) =>
-  readFileSync(join(import.meta.dirname, '../../src/styles', file), 'utf8');
+  readFileSync(
+    join(import.meta.dirname, '../../../../src/styles', file),
+    'utf8',
+  );
 const tokensCss = read('tokens.css');
 const pairsJson = read('contrast-pairs.json');
 
-describe('Colors foundations page', () => {
+describe('Colors foundations page rendering', () => {
   it('lists every colour token, generated from tokens.css', () => {
     render(<ColorTokens tokensCss={tokensCss} />);
     const rows = within(screen.getByRole('table')).getAllByRole('row');

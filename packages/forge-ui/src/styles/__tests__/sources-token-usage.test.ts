@@ -26,7 +26,7 @@ const files = readdirSync(srcDir, { recursive: true, encoding: 'utf8' })
 const cssFiles = files.filter((f) => f.path.endsWith('.css'));
 const isTokenFile = (path: string) => path === 'styles/tokens.css';
 
-describe('source scan', () => {
+describe('source token usage', () => {
   it('covers the stylesheets and modules under src', () => {
     expect(cssFiles.map((f) => f.path)).toEqual(
       expect.arrayContaining(['styles/tokens.css', 'styles/base.css']),
@@ -56,39 +56,5 @@ describe('source scan', () => {
         .map((name) => `${f.path}: ${name}`),
     );
     expect(undefinedRefs, undefinedRefs.join('\n')).toEqual([]);
-  });
-});
-
-describe('detectors', () => {
-  it('flags raw colours in CSS declarations', () => {
-    expect(
-      rawColorsInCss(
-        '.a { color: #fff; background: rgb(0 0 0); border-color: red; --x: oklch(1 0 0); }',
-      ),
-    ).toEqual(['#fff', 'rgb(', 'red', 'oklch(']);
-  });
-
-  it('allows tokens and colour keywords', () => {
-    expect(
-      rawColorsInCss(
-        '/* #fff red */ .a:hover { color: var(--forge-foreground); fill: currentColor; background: transparent; }',
-      ),
-    ).toEqual([]);
-  });
-
-  it('flags raw colours inside script string literals only', () => {
-    expect(
-      rawColorsInScript(
-        "const s = { color: '#ff0000' }; class A { #add = 1 }; const c = `hsl(0 0% 0%)`;",
-      ),
-    ).toEqual(['#ff0000', 'hsl(']);
-  });
-
-  it('reports a misspelt token as undefined', () => {
-    const defined = definedProperties(':root { --forge-primary: red; }');
-    const used = usedProperties('.a { color: var(--forge-primry); }');
-    expect([...used].filter((n) => !defined.has(n))).toEqual([
-      '--forge-primry',
-    ]);
   });
 });
