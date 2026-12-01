@@ -26,6 +26,7 @@
     "!**/*.tsbuildinfo"
   ],
   "devDependencies": {
+    "@base-ui/react": "catalog:",
     "@fontsource/geist": "catalog:",
     "@fontsource/geist-mono": "catalog:",
     "@size-limit/esbuild": "catalog:",
@@ -36,14 +37,20 @@
     "@storybook/react-vite": "catalog:",
     "@testing-library/dom": "catalog:",
     "@testing-library/react": "catalog:",
+    "@testing-library/user-event": "catalog:",
     "@types/culori": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "axe-core": "catalog:",
     "culori": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "size-limit": "catalog:",
     "storybook": "catalog:"
+  },
+  "peerDependencies": {
+    "@base-ui/react": "^1.9.0",
+    "react": "^18.2.0 || ^19.0.0"
   },
   "publishConfig": {
     "access": "public"
