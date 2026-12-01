@@ -26,7 +26,18 @@ catalog:
   axe-core: 4.14.1
   culori: 4.0.2
   react: ^19.0.0
+  # React 18 under another name, only for the test-react18 run.
+  react-18: npm:react@18.3.1
   react-docgen-typescript: 2.4.0
   react-dom: ^19.0.0
+  react-dom-18: npm:react-dom@18.3.1
   size-limit: 14.3.0
   storybook: 10.6.9
+
+# React DOM 18 is installed only as `react-dom-18`, for the test-react18 run.
+# pnpm pairs it with the workspace's React 19; that run redirects it to React 18
+# (packages/forge-ui/tooling/react18/setup.ts) and fails if it isn't, so this
+# one pairing is allowed. Every other React peer is still checked.
+peerDependencyRules:
+  allowedVersions:
+    react-dom@18.3.1>react: '19'
