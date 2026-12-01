@@ -30,4 +30,4 @@ jobs:
       - uses: nrwl/nx-set-shas@v4
 
       - run: pnpm exec nx format:check
-      - run: pnpm exec nx affected -t lint typecheck test build check-package size
+      - run: pnpm exec nx affected -t lint typecheck test test-react18 build check-package size
