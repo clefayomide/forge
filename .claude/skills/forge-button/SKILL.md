@@ -72,21 +72,23 @@ A form submit button that stays focusable while the request is pending:
 An icon-only button needs an accessible name:
 
 ```tsx
+import { XIcon } from '@victorolorunfemi/forge-ui/icons';
+
 <Button variant="ghost" aria-label="Close">
-  <CloseIcon aria-hidden="true" />
-</Button>
+  <XIcon />
+</Button>;
 ```
 
 ## Composition
 
-- Icons go inside as children, before or after the label. They are sized to `1em` and inherit the text colour.
+- Icons go inside as children, before or after the label. Use Forge icons from `@victorolorunfemi/forge-ui/icons` (`<PlusIcon />`); they are `1em`, inherit the text colour and are decorative by default.
 - To render a non-`<button>` element, pass it to `render` and set `nativeButton={false}`; Base UI then adds `role="button"`, `tabIndex` and keyboard handling: `<Button nativeButton={false} render={<span />}>Save</Button>`.
 - Style by state with `data-disabled`, by variant with `data-variant`, or with a `className` function: `className={(state) => (state.disabled ? 'is-off' : '')}`.
 
 ## Accessibility
 
 - Handled: native button semantics, Enter and Space activation, focus ring on keyboard focus, `aria-disabled` with `focusableWhenDisabled`.
-- The consumer provides: a visible label or `aria-label` for icon-only buttons, and `aria-hidden="true"` on decorative icons.
+- The consumer provides: a visible label or `aria-label` for icon-only buttons, and `aria-hidden="true"` on decorative icons that don't come from Forge (Forge icons are hidden by default).
 - `disabled` removes the button from the tab order. Use `focusableWhenDisabled` when a focused button becomes disabled (a pending submit), so keyboard focus isn't lost.
 
 ## Animations
