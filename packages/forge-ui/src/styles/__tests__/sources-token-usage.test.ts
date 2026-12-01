@@ -1,10 +1,12 @@
 // @vitest-environment node
-// Source-wide token rules: no raw colours outside tokens.css, and every
-// var(--forge-…) a component uses must be defined somewhere.
+// Source-wide token rules: no raw colours outside tokens.css, durations and
+// easings only through motion tokens, and every var(--forge-…) a component
+// uses must be defined somewhere.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { rawMotionValues } from '../../../tooling/motion/index.ts';
 import {
   rawColorsInCss,
   rawColorsInScript,
@@ -44,6 +46,14 @@ describe('source token usage', () => {
           : rawColorsInScript(f.text)
         ).map((c) => `${f.path}: ${c}`),
       );
+
+    expect(offenders, offenders.join('\n')).toEqual([]);
+  });
+
+  it('uses motion tokens for every duration and easing outside tokens.css', () => {
+    const offenders = cssFiles
+      .filter((f) => !isTokenFile(f.path))
+      .flatMap((f) => rawMotionValues(f.text).map((v) => `${f.path}: ${v}`));
 
     expect(offenders, offenders.join('\n')).toEqual([]);
   });
