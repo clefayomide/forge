@@ -6,6 +6,9 @@ const START = /<!-- forge:api:start ([^>]*?) -->/g;
 const END = '<!-- forge:api:end -->';
 const NOTICE =
   '<!-- Generated from the component types by `pnpm nx run forge-ui-skills:generate-api`. Do not edit. -->';
+// Prettier would pad the generated tables, so the generated text opts out of formatting.
+const FORMAT_OFF = '<!-- prettier-ignore-start -->';
+const FORMAT_ON = '<!-- prettier-ignore-end -->';
 
 /** Returns every API block, or throws if a marker is malformed. */
 export function findBlocks(text: string): ApiBlock[] {
@@ -50,7 +53,16 @@ export function replaceBlocks(
 
   for (const block of findBlocks(text)) {
     out += text.slice(last, block.start);
-    out += `<!-- forge:api:start ${block.names.join(' ')} -->\n${NOTICE}\n\n${render(block.names).trim()}\n\n${END}`;
+    out += [
+      `<!-- forge:api:start ${block.names.join(' ')} -->`,
+      NOTICE,
+      FORMAT_OFF,
+      '',
+      render(block.names).trim(),
+      '',
+      FORMAT_ON,
+      END,
+    ].join('\n');
     last = block.end;
   }
 
