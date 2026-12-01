@@ -6,6 +6,18 @@
     "gzip": true
   },
   {
+    "name": "PlusIcon",
+    "path": "dist/icons/index.js",
+    "import": "{ PlusIcon }",
+    "gzip": true
+  },
+  {
+    "name": "All icons",
+    "path": "dist/icons/index.js",
+    "import": "*",
+    "gzip": true
+  },
+  {
     "name": "Button",
     "path": "dist/react/index.js",
     "import": "{ Button }",

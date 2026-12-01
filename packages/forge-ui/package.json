@@ -18,6 +18,11 @@
       "types": "./dist/react/*/index.d.ts",
       "import": "./dist/react/*/index.js"
     },
+    "./icons": {
+      "@victorolorunfemi/source": "./src/icons/index.ts",
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons/index.js"
+    },
     "./utils": {
       "@victorolorunfemi/source": "./src/utils/index.ts",
       "types": "./dist/utils/index.d.ts",

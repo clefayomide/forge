@@ -41,6 +41,7 @@ export default defineConfig(() => ({
       entry: {
         'react/index': 'src/react/index.ts',
         ...componentEntries,
+        'icons/index': 'src/icons/index.ts',
         'utils/index': 'src/utils/index.ts',
         styles: 'src/styles/index.css',
       },
