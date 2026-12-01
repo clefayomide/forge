@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { install, SKILLS_DIR } from '../index.ts';
-import { skill, useTempProject } from './install.mock.ts';
+import { actionFor, skill, useTempProject } from './install.mock.ts';
 
 const project = useTempProject();
 
@@ -12,7 +12,7 @@ describe('install conflicts', () => {
 
     const report = await install(project.options);
 
-    expect(report.actions[0]).toMatchObject({
+    expect(actionFor(report, 'use-forge-ui')).toMatchObject({
       kind: 'skipped',
       reason: expect.stringContaining('not installed by forge-ui-skills'),
     });
@@ -22,7 +22,7 @@ describe('install conflicts', () => {
 
     const forced = await install({ ...project.options, force: true });
 
-    expect(forced.actions[0]).toEqual({
+    expect(actionFor(forced, 'use-forge-ui')).toEqual({
       kind: 'updated',
       path: skill('use-forge-ui'),
     });
@@ -37,7 +37,7 @@ describe('install conflicts', () => {
 
     const report = await install(project.options);
 
-    expect(report.actions[0]).toMatchObject({
+    expect(actionFor(report, 'use-forge-ui')).toMatchObject({
       kind: 'skipped',
       reason: expect.stringContaining('changed since it was installed'),
     });
@@ -54,7 +54,9 @@ describe('install conflicts', () => {
 
     const report = await install({ ...project.options, force: true });
 
-    expect(report.actions[0]).toMatchObject({ kind: 'skipped' });
+    expect(actionFor(report, 'use-forge-ui')).toMatchObject({
+      kind: 'skipped',
+    });
     expect(project.read(`${SKILLS_DIR}/use-forge-ui`)).toBe('a file\n');
   });
 });
