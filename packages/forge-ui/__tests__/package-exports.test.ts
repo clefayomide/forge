@@ -15,6 +15,7 @@ describe('package exports', () => {
     expect(Object.keys(pkg.exports)).toEqual([
       './package.json',
       './react',
+      './react/*',
       './utils',
       './styles.css',
     ]);
