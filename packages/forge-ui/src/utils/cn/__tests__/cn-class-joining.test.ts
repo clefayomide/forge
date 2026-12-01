@@ -1,4 +1,4 @@
-import { cn } from '../index.js';
+import { cn } from '../index.ts';
 
 describe('cn class joining', () => {
   it('joins class names with single spaces', () => {

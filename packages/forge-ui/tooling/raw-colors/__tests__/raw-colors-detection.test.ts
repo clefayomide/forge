@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { rawColorsInCss, rawColorsInScript } from '../index.js';
+import { rawColorsInCss, rawColorsInScript } from '../index.ts';
 
 describe('raw colour detection', () => {
   it('flags raw colours in CSS declarations', () => {

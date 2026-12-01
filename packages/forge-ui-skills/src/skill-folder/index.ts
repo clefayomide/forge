@@ -16,7 +16,7 @@ import type {
   FolderMarker,
   SyncOptions,
   SyncResult,
-} from './types.js';
+} from './types.ts';
 
 export const MARKER_FILE = '.forge-ui-skills';
 

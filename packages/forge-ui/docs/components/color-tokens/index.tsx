@@ -6,15 +6,15 @@ import {
   inSrgbGamut,
   isColor,
   worstContrast,
-} from '../../../tooling/contrast/index.js';
+} from '../../../tooling/contrast/index.ts';
 import {
   discoverPairs,
   parseTokenSheet,
   resolveMode,
-} from '../../../tooling/tokens/index.js';
-import type { ContrastPair } from '../../../tooling/tokens/types.js';
+} from '../../../tooling/tokens/index.ts';
+import type { ContrastPair } from '../../../tooling/tokens/types.ts';
 
-import type { TokenSourceProps } from './types.js';
+import type { TokenSourceProps } from './types.ts';
 
 const modes = ['light', 'dark'] as const;
 

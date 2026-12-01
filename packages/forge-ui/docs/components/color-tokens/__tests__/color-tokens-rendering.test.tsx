@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ColorTokens, ContrastTable } from '../index.js';
+import { ColorTokens, ContrastTable } from '../index.tsx';
 
 // Read from disk: Vitest runs with `css: false`, which empties `?raw` CSS imports.
 const read = (file: string) =>

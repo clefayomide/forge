@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { worstContrast } from '../../../tooling/contrast/index.js';
-import { discoverPairs, resolveMode } from '../../../tooling/tokens/index.js';
+import { worstContrast } from '../../../tooling/contrast/index.ts';
+import { discoverPairs, resolveMode } from '../../../tooling/tokens/index.ts';
 
-import { manifest, modes, sheet } from './tokens.mock.js';
+import { manifest, modes, sheet } from './tokens.mock.ts';
 
 // One case per pair and mode, so the file needs only one describe block.
 const cases = modes.flatMap((mode) => {

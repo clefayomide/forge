@@ -1,6 +1,6 @@
 // Merges Forge's rules into a rules file (AGENTS.md) without touching
 // anything outside the marked section.
-import type { SectionResult } from './types.js';
+import type { SectionResult } from './types.ts';
 
 export const SECTION_START = '<!-- forge-ui-skills:start -->';
 export const SECTION_END = '<!-- forge-ui-skills:end -->';

@@ -9,7 +9,7 @@ import {
   type Rgb,
 } from 'culori';
 
-import type { GamutMethod } from './types.js';
+import type { GamutMethod } from './types.ts';
 
 const toRgb = converter('rgb');
 const mapToSrgb = toGamut('rgb', 'oklch');

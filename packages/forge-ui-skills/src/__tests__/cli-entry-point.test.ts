@@ -2,8 +2,8 @@ import { symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { isEntryPoint } from '../cli.js';
-import { useTempDir } from './cli.mock.js';
+import { isEntryPoint } from '../cli.ts';
+import { useTempDir } from './cli.mock.ts';
 
 const dir = useTempDir();
 

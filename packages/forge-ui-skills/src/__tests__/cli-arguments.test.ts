@@ -1,5 +1,5 @@
-import { run, USAGE } from '../cli.js';
-import { useCapturedOutput } from './cli.mock.js';
+import { run, USAGE } from '../cli.ts';
+import { useCapturedOutput } from './cli.mock.ts';
 
 const io = useCapturedOutput();
 

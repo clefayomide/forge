@@ -1,8 +1,8 @@
 // Shared by the tokens-*.test.ts files: the real tokens.css and pairs manifest.
 import { readFileSync } from 'node:fs';
 
-import { parseTokenSheet } from '../../../tooling/tokens/index.js';
-import type { ContrastPair } from '../../../tooling/tokens/types.js';
+import { parseTokenSheet } from '../../../tooling/tokens/index.ts';
+import type { ContrastPair } from '../../../tooling/tokens/types.ts';
 
 const read = (file: string) =>
   readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
