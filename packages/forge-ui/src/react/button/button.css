@@ -1,0 +1,186 @@
+/*
+ * Button. Variants, sizes and animations are selected by data attributes
+ * (`data-variant`, `data-size`, `data-animation`); Base UI sets
+ * `data-disabled`. Component tokens are mode-independent and can be
+ * overridden on `:root`.
+ */
+@layer forge {
+  :root {
+    --forge-button-height-sm: 2rem;
+    --forge-button-height-md: 2.25rem;
+    --forge-button-height-lg: 2.5rem;
+    --forge-button-padding-sm: 0.75rem;
+    --forge-button-padding-md: 1rem;
+    --forge-button-padding-lg: 1.25rem;
+    --forge-button-gap: 0.5rem;
+    --forge-button-font-weight: 500;
+    /* How far hover moves the fill towards the background or foreground */
+    --forge-button-hover-mix: 10%;
+    --forge-button-press-scale: 0.97;
+    --forge-button-lift-offset: -1px;
+    --forge-button-shine-strength: 20%;
+  }
+
+  .forge-button {
+    /* Set per variant below; hover mixes the fill in oklab, so only lightness changes. */
+    --forge-button-fill: transparent;
+    --forge-button-text: var(--forge-foreground);
+    --forge-button-hover-fill: var(--forge-accent);
+    --forge-button-hover-text: var(--forge-accent-foreground);
+    --forge-button-edge: transparent;
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--forge-button-gap);
+    block-size: var(--forge-button-height-md);
+    padding-inline: var(--forge-button-padding-md);
+    border: 1px solid var(--forge-button-edge);
+    border-radius: var(--forge-radius);
+    background-color: var(--forge-button-fill);
+    color: var(--forge-button-text);
+    font-family: inherit;
+    font-size: var(--forge-text-base);
+    font-weight: var(--forge-button-font-weight);
+    line-height: 1;
+    letter-spacing: var(--forge-tracking-normal);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition-property:
+      background-color, color, border-color, box-shadow, transform;
+    transition-duration: var(--forge-duration-fast);
+    transition-timing-function: var(--forge-ease-out);
+
+    &:hover:not([data-disabled]) {
+      background-color: var(--forge-button-hover-fill);
+      color: var(--forge-button-hover-text);
+    }
+
+    &:focus-visible {
+      outline: var(--forge-ring-width) solid var(--forge-ring);
+      outline-offset: var(--forge-ring-offset);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: var(--forge-opacity-disabled);
+    }
+
+    & svg {
+      flex-shrink: 0;
+      inline-size: 1em;
+      block-size: 1em;
+      pointer-events: none;
+    }
+  }
+
+  /* Variants */
+  .forge-button[data-variant='primary'] {
+    --forge-button-fill: var(--forge-primary);
+    --forge-button-text: var(--forge-primary-foreground);
+    --forge-button-hover-fill: color-mix(
+      in oklab,
+      var(--forge-primary),
+      var(--forge-background) var(--forge-button-hover-mix)
+    );
+    --forge-button-hover-text: var(--forge-primary-foreground);
+  }
+
+  .forge-button[data-variant='secondary'] {
+    --forge-button-fill: var(--forge-secondary);
+    --forge-button-text: var(--forge-secondary-foreground);
+    --forge-button-hover-fill: color-mix(
+      in oklab,
+      var(--forge-secondary),
+      var(--forge-foreground) var(--forge-button-hover-mix)
+    );
+    --forge-button-hover-text: var(--forge-secondary-foreground);
+  }
+
+  .forge-button[data-variant='outline'] {
+    --forge-button-edge: var(--forge-border);
+    --forge-button-fill: var(--forge-background);
+  }
+
+  .forge-button[data-variant='destructive'] {
+    --forge-button-fill: var(--forge-destructive);
+    --forge-button-text: var(--forge-destructive-foreground);
+    --forge-button-hover-fill: color-mix(
+      in oklab,
+      var(--forge-destructive),
+      var(--forge-foreground) var(--forge-button-hover-mix)
+    );
+    --forge-button-hover-text: var(--forge-destructive-foreground);
+  }
+
+  /* Sizes (md is the default above) */
+  .forge-button[data-size='sm'] {
+    block-size: var(--forge-button-height-sm);
+    padding-inline: var(--forge-button-padding-sm);
+    font-size: var(--forge-text-sm);
+  }
+
+  .forge-button[data-size='lg'] {
+    block-size: var(--forge-button-height-lg);
+    padding-inline: var(--forge-button-padding-lg);
+  }
+
+  /* Animations (opt-in through the `animation` prop) */
+  .forge-button[data-animation='press']:active:not([data-disabled]) {
+    transform: scale(var(--forge-button-press-scale));
+  }
+
+  .forge-button[data-animation='lift']:hover:not([data-disabled]) {
+    box-shadow: var(--forge-shadow-sm);
+    transform: translateY(var(--forge-button-lift-offset));
+  }
+
+  .forge-button[data-animation='shine'] {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    &::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image: linear-gradient(
+        110deg,
+        transparent 30%,
+        color-mix(
+            in oklab,
+            currentColor var(--forge-button-shine-strength),
+            transparent
+          )
+          50%,
+        transparent 70%
+      );
+      content: '';
+      pointer-events: none;
+      transform: translateX(-100%);
+    }
+
+    &:hover:not([data-disabled])::after {
+      transform: translateX(100%);
+      transition: transform var(--forge-duration-slow) var(--forge-ease-out);
+    }
+  }
+
+  /* Reduced motion: keep the colour and shadow feedback, drop the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .forge-button[data-animation='press']:active:not([data-disabled]) {
+      transform: none;
+    }
+
+    .forge-button[data-animation='lift']:hover:not([data-disabled]) {
+      transform: none;
+    }
+
+    .forge-button[data-animation='shine']::after {
+      display: none;
+    }
+  }
+}
