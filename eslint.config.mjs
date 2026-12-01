@@ -48,6 +48,21 @@ const eslintConfig = [
       ],
       '@typescript-eslint/no-import-type-side-effects': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
+      // Relative imports name the source file (`./button.tsx`), never the
+      // compiled `.js` or no extension, so every consumer resolves the types.
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex:
+                '^\\.{1,2}/(?!.*\\.(?:ts|tsx|mts|css|json|mjs)(?:\\?.*)?$)',
+              message:
+                'Import the source file with its extension (./button.tsx, ./types.ts).',
+            },
+          ],
+        },
+      ],
     },
   },
   // Must stay last: turns off stylistic rules that conflict with Prettier.
