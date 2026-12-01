@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { PlusIcon } from '../../icons/index.ts';
+
 import { Button } from './button.tsx';
 import {
   BUTTON_ANIMATIONS,
@@ -93,14 +95,7 @@ export const WithIcon: Story = {
     variant: 'outline',
     children: (
       <>
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-          <path
-            d="M8 3v10M3 8h10"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <PlusIcon />
         New project
       </>
     ),
@@ -111,16 +106,7 @@ export const IconOnly: Story = {
   args: {
     variant: 'ghost',
     'aria-label': 'Add',
-    children: (
-      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-        <path
-          d="M8 3v10M3 8h10"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
+    children: <PlusIcon />,
   },
 };
 
