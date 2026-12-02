@@ -13,6 +13,14 @@ describe('API section replacement', () => {
     ).toBe(true);
   });
 
+  it('keeps formatters out of the generated section', () => {
+    const out = replaceBlocks(skill, () => '| Prop | Type |');
+
+    expect(out).toContain(
+      '<!-- prettier-ignore-start -->\n\n| Prop | Type |\n\n<!-- prettier-ignore-end -->\n<!-- forge:api:end -->',
+    );
+  });
+
   it('is stable when run twice', () => {
     const render = () => '| Prop | Type |';
     const once = replaceBlocks(skill, render);

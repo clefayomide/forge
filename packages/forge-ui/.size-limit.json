@@ -6,6 +6,18 @@
     "gzip": true
   },
   {
+    "name": "Button",
+    "path": "dist/react/index.js",
+    "import": "{ Button }",
+    "gzip": true
+  },
+  {
+    "name": "Base UI Button (peer, for reference)",
+    "path": "node_modules/@base-ui/react/button/index.mjs",
+    "import": "{ Button }",
+    "gzip": true
+  },
+  {
     "name": "styles.css",
     "path": "dist/styles.css",
     "gzip": true

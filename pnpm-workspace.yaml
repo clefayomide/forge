@@ -8,6 +8,7 @@ allowBuilds:
 
 # One version for dependencies that packages declare themselves (`"name": "catalog:"`).
 catalog:
+  '@base-ui/react': 1.9.0
   '@fontsource/geist': 5.3.0
   '@fontsource/geist-mono': 5.3.0
   '@size-limit/esbuild': 14.3.0
@@ -18,9 +19,11 @@ catalog:
   '@storybook/react-vite': 10.6.9
   '@testing-library/dom': 10.4.0
   '@testing-library/react': 16.3.0
+  '@testing-library/user-event': 14.6.12
   '@types/culori': 4.0.1
   '@types/react': ^19.0.0
   '@types/react-dom': ^19.0.0
+  axe-core: 4.14.1
   culori: 4.0.2
   react: ^19.0.0
   react-docgen-typescript: 2.4.0

@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { SKILLS_DIR } from '../index.ts';
-import type { InstallOptions } from '../types.ts';
+import type { InstallOptions, InstallReport } from '../types.ts';
 
 export const PACKAGE_DIR = join(import.meta.dirname, '../../..');
 export const SHIPPED = readdirSync(join(PACKAGE_DIR, 'skills')).sort();
@@ -26,6 +26,10 @@ export const SHARED = {
 
 /** Report path of an installed skill folder. */
 export const skill = (name: string) => `${SKILLS_DIR}/${name}/`;
+
+/** The report's action for one skill folder, whatever order the skills install in. */
+export const actionFor = (report: InstallReport, name: string) =>
+  report.actions.find((action) => action.path === skill(name));
 
 export interface TempProject {
   dir: string;

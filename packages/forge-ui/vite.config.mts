@@ -1,11 +1,26 @@
 /// <reference types='vitest' />
 import react from '@vitejs/plugin-react';
+import { existsSync, readdirSync } from 'node:fs';
 import * as path from 'node:path';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
 // Bare specifiers that must never be bundled into Forge (peers and their subpaths).
 const external = [/^react($|\/)/, /^react-dom($|\/)/, /^@base-ui\/react($|\/)/];
+
+// One entry per component folder, so every `./react/<name>` subpath has its
+// own index.js (preserveModules alone drops re-export-only modules). Only
+// folders with an index.ts are components; other folders are left alone.
+const reactDir = path.join(import.meta.dirname, 'src/react');
+const componentEntries = Object.fromEntries(
+  readdirSync(reactDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .filter((entry) => existsSync(path.join(reactDir, entry.name, 'index.ts')))
+    .map((entry) => [
+      `react/${entry.name}/index`,
+      `src/react/${entry.name}/index.ts`,
+    ]),
+);
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
@@ -25,6 +40,7 @@ export default defineConfig(() => ({
     lib: {
       entry: {
         'react/index': 'src/react/index.ts',
+        ...componentEntries,
         'utils/index': 'src/utils/index.ts',
         styles: 'src/styles/index.css',
       },

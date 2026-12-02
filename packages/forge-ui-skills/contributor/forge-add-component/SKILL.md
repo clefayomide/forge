@@ -36,7 +36,7 @@ Build only components in the inventory in `plan/FORGE-DESIGN-SYSTEM.md`, in its 
 
 Every component:
 
-- accepts `className` as a string or `(state) => string`, merged with its `forge-<name>` class;
+- accepts `className` as a string or `(state) => string`, merged with its `forge-<name>` class by `withForgeClass` (`src/internal/class-name`);
 - forwards its ref and spreads the remaining props onto the element;
 - supports `render` for polymorphism (never `asChild`);
 - exposes state as Base UI `data-*` attributes, and variants as `data-variant`, `data-size` and so on;
@@ -50,7 +50,8 @@ One folder per component under `packages/forge-ui/src/react/<name>/`:
 ```
 index.ts           public exports only
 <name>.tsx         implementation, starting with 'use client' if it uses hooks or events
-types.ts           exported props, state and animation types
+constants.ts       `as const` tuples of variant, size and animation values
+types.ts           exported props and state, with unions derived from constants.ts
 <name>.css         styles, in @layer forge
 <name>.stories.tsx
 __tests__/<name>-<behavior>.test.tsx   one file per behaviour
@@ -79,7 +80,7 @@ Import types with `import type`, re-export them with `export type`, and import t
 
 ## 8. Tests
 
-Follow `frontend-testing`: one behaviour per file with exactly one `describe` block (no nesting, no `describe.each`), named `<name>-<behavior>.test.tsx` (for example `button-variants`, `button-keyboard`, `button-accessibility`), never a bare `<name>.test.tsx`. Shared setup goes in `<name>.mock.tsx` in the same `__tests__` folder. Together the files cover: defaults; every variant, size and tone attribute; `className` (string and function) and ref forwarding; `render`; keyboard and pointer interaction; disabled and invalid states; controlled and uncontrolled use; every `animation` value; and one axe check with zero violations. Compound components also test part wiring (ARIA relationships, focus, open and close). Import the component module directly, not the barrel. Coverage stays at 80% or more.
+Follow `frontend-testing`: one behaviour per file with exactly one `describe` block (no nesting, no `describe.each`), named `<name>-<behavior>.test.tsx` (for example `button-variants`, `button-keyboard`, `button-accessibility`), never a bare `<name>.test.tsx`. Shared setup goes in `<name>.mock.tsx` in the same `__tests__` folder. Together the files cover: defaults; every variant, size and tone attribute; `className` (string and function) and ref forwarding; `render`; keyboard and pointer interaction through `userEvent` (`user.tab()`, `user.keyboard('{Enter}')`), never `fireEvent`, which does not run the browser's default actions, and always checked positively first (Enter fires) before negatively (disabled ignores it); disabled and invalid states; controlled and uncontrolled use; every `animation` value, plus the CSS contract from `animationRules` (`tooling/motion`: every value styled, each with a reduced-motion rule that stops the movement); and one axe check with zero violations, through `axeViolations` (`tooling/axe`). Compound components also test part wiring (ARIA relationships, focus, open and close). Import the component module directly, not the barrel. Coverage stays at 80% or more.
 
 ## 9. Stories
 
@@ -92,7 +93,8 @@ Create `packages/forge-ui-skills/skills/forge-<name>/SKILL.md` from [the templat
 ## 11. Exports and size
 
 - Export it from `src/react/index.ts` (values and types).
-- Add a `.size-limit.json` entry importing only this component from `dist/react/index.js`, and keep it within its budget once budgets exist.
+- Add a `.size-limit.json` entry importing only this component from `dist/react/index.js`, and keep it within its budget once budgets exist. size-limit always leaves peers out, so when the component wraps a Base UI part, add a reference entry for that part from `node_modules/@base-ui/react/<part>/index.mjs` and report both figures.
+- The `./react/<name>` subpath needs nothing extra: the build adds one entry per folder in `src/react/`.
 - Justify any new dependency's gzipped cost in the review packet.
 
 ## 12. Checks and commit

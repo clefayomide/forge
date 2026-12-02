@@ -3,7 +3,7 @@
  *
  * Colour and elevation tokens are mode-dependent: each one is defined in
  * both `:root` (light) and `.dark`. Scale tokens (radius, type, motion,
- * focus ring) are mode-independent and live only in `:root`.
+ * focus ring, state) are mode-independent and live only in `:root`.
  *
  * Text pairs follow the `--forge-x` / `--forge-x-foreground` convention so
  * the contrast test finds them automatically. Other pairs that must meet
@@ -35,6 +35,9 @@
     /* Focus ring: never removed, only restyled */
     --forge-ring-width: 2px;
     --forge-ring-offset: 2px;
+
+    /* State */
+    --forge-opacity-disabled: 0.5;
 
     /* Motion */
     --forge-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
