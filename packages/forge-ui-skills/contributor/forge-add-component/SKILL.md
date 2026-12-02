@@ -58,7 +58,7 @@ __tests__/<name>-<behavior>.test.tsx   one file per behaviour
 __tests__/<name>.mock.tsx             shared setup, if any
 ```
 
-Import types with `import type`, re-export them with `export type`, and import the source file with its extension (`./types.ts`, `./button.tsx`), never `.js` or no extension; lint enforces this. Use `types.ts`, never a hand-written `.d.ts`. Icons come from `src/icons` (`import { XIcon } from '../../icons/index.ts'`), never an inline `<svg>` in a component, story, doc or test (a test enforces this). If an icon is missing, add it as `src/icons/<name>-icon.tsx` with `createIcon` (16×16 grid, drawn as strokes), export it from `src/icons/index.ts`, and it appears in the Icons story automatically. Group imports as `frontend-code-organisation` describes: styles, external packages, other workspace modules, then the component's own files.
+Import types with `import type`, re-export them with `export type`, and import the source file with its extension (`./types.ts`, `./button.tsx`), never `.js` or no extension; lint enforces this. Use `types.ts`, never a hand-written `.d.ts`. Icons come from `src/icons` (`import { XIcon } from '../../icons/index.ts'`), never an inline `<svg>` in a component, story, doc or test (a test enforces this). If an icon is missing, add it as `src/icons/<name>-icon.tsx` with `createIcon` (16×16 grid, drawn as strokes), export it from `src/icons/index.ts`, and it appears in the Icons story automatically. Group imports as `frontend-code-organisation` describes: external packages, other modules (`../name/index.ts`), then the component's own files (including `../<name>.tsx` from `__tests__`); lint (`import-x/order`) enforces the groups and their order, and `--fix` sorts them.
 
 ## 6. Tokens
 
