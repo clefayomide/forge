@@ -84,7 +84,7 @@ Follow `frontend-testing`: one behaviour per file with exactly one `describe` bl
 
 ## 9. Stories
 
-Autodocs, typed controls, one story per variant, size and state, an `Animations` story, and `play` functions for interactions. Add short usage notes: when to use it, accessibility, and one do and one don't. Check the a11y panel in both modes.
+Autodocs, typed controls, one story per variant, size and state, an `Animations` story, and `play` functions for interactions. Add short usage notes: when to use it, accessibility, and one do and one don't. Check the a11y panel in both modes. The `test` target (and CI) runs every story with its `play` function and an axe check (`__tests__/storybook-play-functions.test.tsx`, happy-dom, no CSS), so a play function must not depend on layout or styles.
 
 ## 10. Component skill
 
