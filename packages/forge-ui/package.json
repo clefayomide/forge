@@ -53,7 +53,9 @@
     "axe-core": "catalog:",
     "culori": "catalog:",
     "react": "catalog:",
+    "react-18": "catalog:",
     "react-dom": "catalog:",
+    "react-dom-18": "catalog:",
     "size-limit": "catalog:",
     "storybook": "catalog:"
   },
@@ -81,6 +83,18 @@
         "executor": "nx:run-commands",
         "options": {
           "command": "prettier --check {projectRoot}"
+        }
+      },
+      "test-react18": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "inputs": [
+          "default",
+          "^production"
+        ],
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "vitest run --config vitest.react18.config.mts"
         }
       },
       "check-package": {

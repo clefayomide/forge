@@ -10,6 +10,7 @@
   },
   "include": [
     "vite.config.mts",
+    "vitest.react18.config.mts",
     "src/**/__tests__/**/*",
     "__tests__/**/*",
     "tooling/**/*.ts",

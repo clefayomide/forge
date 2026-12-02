@@ -37,7 +37,7 @@ Build only components in the inventory in `plan/FORGE-DESIGN-SYSTEM.md`, in its 
 Every component:
 
 - accepts `className` as a string or `(state) => string`, merged with its `forge-<name>` class by `withForgeClass` (`src/internal/class-name`);
-- forwards its ref and spreads the remaining props onto the element;
+- forwards its ref with `forwardRef` (the peer range includes React 18, where `ref` is not a prop) and spreads the remaining props onto the element;
 - supports `render` for polymorphism (never `asChild`);
 - exposes state as Base UI `data-*` attributes, and variants as `data-variant`, `data-size` and so on;
 - exports `<Name>Props` (and each part's props for compound components);
@@ -80,7 +80,7 @@ Import types with `import type`, re-export them with `export type`, and import t
 
 ## 8. Tests
 
-Follow `frontend-testing`: one behaviour per file with exactly one `describe` block (no nesting, no `describe.each`), named `<name>-<behavior>.test.tsx` (for example `button-variants`, `button-keyboard`, `button-accessibility`), never a bare `<name>.test.tsx`. Shared setup goes in `<name>.mock.tsx` in the same `__tests__` folder. Together the files cover: defaults; every variant, size and tone attribute; `className` (string and function) and ref forwarding; `render`; keyboard and pointer interaction through `userEvent` (`user.tab()`, `user.keyboard('{Enter}')`), never `fireEvent`, which does not run the browser's default actions, and always checked positively first (Enter fires) before negatively (disabled ignores it); disabled and invalid states; controlled and uncontrolled use; every `animation` value, plus the CSS contract from `animationRules` (`tooling/motion`: every value styled, each with a reduced-motion rule that stops the movement); and one axe check with zero violations, through `axeViolations` (`tooling/axe`). Compound components also test part wiring (ARIA relationships, focus, open and close). Import the component module directly, not the barrel. Coverage stays at 80% or more.
+Follow `frontend-testing`: one behaviour per file with exactly one `describe` block (no nesting, no `describe.each`), named `<name>-<behavior>.test.tsx` (for example `button-variants`, `button-keyboard`, `button-accessibility`), never a bare `<name>.test.tsx`. Shared setup goes in `<name>.mock.tsx` in the same `__tests__` folder. Together the files cover: defaults; every variant, size and tone attribute; `className` (string and function) and ref forwarding; `render`; keyboard and pointer interaction through `userEvent` (`user.tab()`, `user.keyboard('{Enter}')`), never `fireEvent`, which does not run the browser's default actions, and always checked positively first (Enter fires) before negatively (disabled ignores it); disabled and invalid states; controlled and uncontrolled use; every `animation` value, plus the CSS contract from `animationRules` (`tooling/motion`: every value styled, each with a reduced-motion rule that stops the movement); and one axe check with zero violations, through `axeViolations` (`tooling/axe`). Compound components also test part wiring (ARIA relationships, focus, open and close). Import the component module directly, not the barrel. Coverage stays at 80% or more. `test-react18` runs the same component tests against React 18.
 
 ## 9. Stories
 
@@ -100,7 +100,7 @@ Create `packages/forge-ui-skills/skills/forge-<name>/SKILL.md` from [the templat
 ## 12. Checks and commit
 
 ```sh
-pnpm nx run-many -t lint typecheck test build check-package size check-api
+pnpm nx run-many -t lint typecheck test test-react18 build check-package size check-api
 pnpm nx format:check
 ```
 
