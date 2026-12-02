@@ -1,7 +1,7 @@
 // Finds raw colour values, which belong only in tokens.css.
 import { colorsNamed } from 'culori';
 
-import { stripComments } from '../tokens/index.js';
+import { stripComments } from '../tokens/index.ts';
 
 const HEX = /(?<![\w&])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/gi;
 const COLOR_FUNCTION = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/gi;

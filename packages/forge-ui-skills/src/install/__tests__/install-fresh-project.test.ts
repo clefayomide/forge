@@ -1,17 +1,17 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { renderSection } from '../../managed-section/index.js';
-import { MARKER_FILE } from '../../skill-folder/index.js';
+import { renderSection } from '../../managed-section/index.ts';
+import { MARKER_FILE } from '../../skill-folder/index.ts';
 
-import { install } from '../index.js';
+import { install } from '../index.ts';
 import {
   PACKAGE_DIR,
   RULES,
   SHIPPED,
   skill,
   useTempProject,
-} from './install.mock.js';
+} from './install.mock.ts';
 
 const project = useTempProject();
 

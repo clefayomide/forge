@@ -1,4 +1,4 @@
-import { formatReport } from '../cli.js';
+import { formatReport } from '../cli.ts';
 
 describe('cli report format', () => {
   it('aligns labels and shows skip reasons, counts and hints', () => {

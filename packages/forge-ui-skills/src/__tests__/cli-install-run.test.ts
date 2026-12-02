@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { run } from '../cli.js';
-import { useCapturedOutput, useTempDir } from './cli.mock.js';
+import { run } from '../cli.ts';
+import { useCapturedOutput, useTempDir } from './cli.mock.ts';
 
 const io = useCapturedOutput();
 const dir = useTempDir();

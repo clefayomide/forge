@@ -11,8 +11,8 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { SKILLS_DIR } from '../index.js';
-import type { InstallOptions } from '../types.js';
+import { SKILLS_DIR } from '../index.ts';
+import type { InstallOptions } from '../types.ts';
 
 export const PACKAGE_DIR = join(import.meta.dirname, '../../..');
 export const SHIPPED = readdirSync(join(PACKAGE_DIR, 'skills')).sort();

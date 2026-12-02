@@ -57,7 +57,7 @@ __tests__/<name>-<behavior>.test.tsx   one file per behaviour
 __tests__/<name>.mock.tsx             shared setup, if any
 ```
 
-Import types with `import type`, re-export them with `export type`, and write full specifiers (`./types.js`). Use `types.ts`, never a hand-written `.d.ts`. Group imports as `frontend-code-organisation` describes: styles, external packages, other workspace modules, then the component's own files.
+Import types with `import type`, re-export them with `export type`, and import the source file with its extension (`./types.ts`, `./button.tsx`), never `.js` or no extension; lint enforces this. Use `types.ts`, never a hand-written `.d.ts`. Group imports as `frontend-code-organisation` describes: styles, external packages, other workspace modules, then the component's own files.
 
 ## 6. Tokens
 

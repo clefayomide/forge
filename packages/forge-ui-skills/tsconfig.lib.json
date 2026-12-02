@@ -5,6 +5,8 @@
     "outDir": "dist",
     "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
     "emitDeclarationOnly": false,
+    // The CLI runs as plain Node ESM, so emitted JS needs `.js` specifiers.
+    "rewriteRelativeImportExtensions": true,
     "importHelpers": false,
     "forceConsistentCasingInFileNames": true,
     "types": ["node"]

@@ -8,11 +8,11 @@ import { fileURLToPath } from 'node:url';
 import {
   rawColorsInCss,
   rawColorsInScript,
-} from '../../../tooling/raw-colors/index.js';
+} from '../../../tooling/raw-colors/index.ts';
 import {
   definedProperties,
   usedProperties,
-} from '../../../tooling/tokens/index.js';
+} from '../../../tooling/tokens/index.ts';
 
 const srcDir = fileURLToPath(new URL('../../', import.meta.url));
 

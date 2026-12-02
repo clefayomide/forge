@@ -1,4 +1,4 @@
-import type { ClassValue } from './types.js';
+import type { ClassValue } from './types.ts';
 
 /**
  * Joins class names, skipping falsy values, so conditional classes stay

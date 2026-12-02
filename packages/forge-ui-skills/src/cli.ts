@@ -5,8 +5,8 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-import { install } from './install/index.js';
-import type { Action, InstallReport } from './install/types.js';
+import { install } from './install/index.ts';
+import type { Action, InstallReport } from './install/types.ts';
 
 export const USAGE = `Usage: forge-ui-skills [options]
 

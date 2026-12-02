@@ -3,7 +3,7 @@ import {
   renderSection,
   SECTION_END,
   SECTION_START,
-} from '../index.js';
+} from '../index.ts';
 
 const body = '# Forge UI\n\n- Prefer Forge components.';
 const section = renderSection(body);

@@ -1,7 +1,7 @@
 // Token parsing shared by the token tests and the Storybook foundations pages.
 // Browser-safe: callers pass CSS text in; nothing here touches the file system.
 
-import type { ContrastPair, TokenMap, TokenSheet } from './types.js';
+import type { ContrastPair, TokenMap, TokenSheet } from './types.ts';
 
 const DECLARATION = /(--forge-[a-z0-9-]+)\s*:\s*([^;]+);/g;
 const RULE = /([^{}]+)\{([^{}]*)\}/g;

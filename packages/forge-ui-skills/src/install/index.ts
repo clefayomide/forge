@@ -3,10 +3,10 @@
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { mergeSection } from '../managed-section/index.js';
-import { readTree, syncSkill } from '../skill-folder/index.js';
+import { mergeSection } from '../managed-section/index.ts';
+import { readTree, syncSkill } from '../skill-folder/index.ts';
 
-import type { Action, InstallOptions, InstallReport } from './types.js';
+import type { Action, InstallOptions, InstallReport } from './types.ts';
 
 /** Same layout as @victorolorunfemi/shared-frontend-skills. */
 export const SKILLS_DIR = '.claude/skills';

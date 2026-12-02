@@ -8,8 +8,8 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { install } from '../index.js';
-import { PACKAGE_DIR, skill, useTempProject } from './install.mock.js';
+import { install } from '../index.ts';
+import { PACKAGE_DIR, skill, useTempProject } from './install.mock.ts';
 
 const project = useTempProject();
 let source: string;

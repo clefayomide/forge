@@ -1,7 +1,7 @@
-import { renderSection } from '../../managed-section/index.js';
+import { renderSection } from '../../managed-section/index.ts';
 
-import { install, SKILLS_DIR } from '../index.js';
-import { RULES, SHARED, useTempProject } from './install.mock.js';
+import { install, SKILLS_DIR } from '../index.ts';
+import { RULES, SHARED, useTempProject } from './install.mock.ts';
 
 const project = useTempProject();
 

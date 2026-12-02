@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { install, SKILLS_DIR } from '../index.js';
-import { skill, useTempProject } from './install.mock.js';
+import { install, SKILLS_DIR } from '../index.ts';
+import { skill, useTempProject } from './install.mock.ts';
 
 const project = useTempProject();
 

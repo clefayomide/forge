@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { rawColorsInValue } from '../../../tooling/raw-colors/index.js';
+import { rawColorsInValue } from '../../../tooling/raw-colors/index.ts';
 
-import { css, sheet } from './tokens.mock.js';
+import { css, sheet } from './tokens.mock.ts';
 
 describe('tokens.css completeness', () => {
   it('declares tokens in both blocks', () => {
