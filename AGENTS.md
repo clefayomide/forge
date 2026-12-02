@@ -14,3 +14,10 @@ This project uses Forge UI (`@victorolorunfemi/forge-ui`). Read the `use-forge-u
 - Don't add dependencies to the design system without justifying their bundle cost.
 
 <!-- forge-ui-skills:end -->
+
+## Working in this repository
+
+These rules are for contributors to Forge itself; the section above is what the installer writes into every project that uses Forge.
+
+- **Module layout:** one folder per module, with `index.ts` (or `index.tsx`) as its public surface, `types.ts` for its exported types, and tests in `__tests__/<module>-<behavior>.test.ts`. Components follow the full layout in the `forge-add-component` skill. Never hand-write a `.d.ts`.
+- **Imports:** name the source file with its extension (`./types.ts`), and keep the groups in order: external packages, then other modules (`../name/index.ts`), then the module's own files. Lint enforces both.
