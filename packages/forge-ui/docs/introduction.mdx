@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Forge UI
 
-Forge UI is a lightweight React design system built on [Base UI](https://base-ui.com). Its styles are plain CSS inside one cascade layer. It ships no styling JavaScript, no icon library and no font files.
+Forge UI is a lightweight React design system built on [Base UI](https://base-ui.com). Its styles are plain CSS inside one cascade layer. It ships no styling JavaScript, no icon library dependency and no font files; the icons its components need are in `/icons`.
 
 ## Install
 
@@ -30,6 +30,7 @@ All Forge rules live in the `forge` layer. CSS outside any layer beats CSS insid
 | ----------------------------------------- | ------------------------------------- |
 | `@victorolorunfemi/forge-ui/react`        | Components and hooks                  |
 | `@victorolorunfemi/forge-ui/react/<name>` | One component, such as `react/button` |
+| `@victorolorunfemi/forge-ui/icons`        | Icons, such as `PlusIcon`             |
 | `@victorolorunfemi/forge-ui/utils`        | Pure utilities, such as `cn`          |
 | `@victorolorunfemi/forge-ui/styles.css`   | Tokens and component styles           |
 

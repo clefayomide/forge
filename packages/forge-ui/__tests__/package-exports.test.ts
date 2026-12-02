@@ -16,6 +16,7 @@ describe('package exports', () => {
       './package.json',
       './react',
       './react/*',
+      './icons',
       './utils',
       './styles.css',
     ]);
@@ -24,6 +25,7 @@ describe('package exports', () => {
   it.each([
     '../src/react/index.ts',
     '../src/react/button/index.ts',
+    '../src/icons/index.ts',
     '../src/utils/index.ts',
   ])('loads %s', async (entry) => {
     await expect(import(entry)).resolves.toBeDefined();

@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 
 import { axeViolations } from '../../../../tooling/axe/index.ts';
+import { XIcon } from '../../../icons/index.ts';
 
 import { Button } from '../button.tsx';
 import { BUTTON_VARIANTS } from '../constants.ts';
@@ -22,7 +23,7 @@ describe('button accessibility', () => {
           Non-native
         </Button>
         <Button aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 16 16" />
+          <XIcon />
         </Button>
       </main>,
     );

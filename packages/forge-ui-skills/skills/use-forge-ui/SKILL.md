@@ -1,6 +1,6 @@
 ---
 name: use-forge-ui
-description: Use when installing or setting up Forge UI (@victorolorunfemi/forge-ui), loading its styles, configuring dark mode or CSS layer order, importing Forge components or utilities, overriding Forge styles or tokens, or writing tests for code that renders Forge components.
+description: Use when installing or setting up Forge UI (@victorolorunfemi/forge-ui), loading its styles, configuring dark mode or CSS layer order, importing Forge components, icons or utilities, adding an icon to the UI, overriding Forge styles or tokens, or writing tests for code that renders Forge components.
 ---
 
 # Using Forge UI
@@ -42,6 +42,7 @@ CSS outside any layer beats CSS inside a layer, so a `className` or an app rule 
 | Path                                    | Contents                                                     |
 | --------------------------------------- | ------------------------------------------------------------ |
 | `@victorolorunfemi/forge-ui/react`      | Components and hooks (client modules, marked `'use client'`) |
+| `@victorolorunfemi/forge-ui/icons`      | Icons such as `PlusIcon` and `XIcon`, safe in server code    |
 | `@victorolorunfemi/forge-ui/utils`      | Pure utilities such as `cn`, safe in server code             |
 | `@victorolorunfemi/forge-ui/styles.css` | Tokens and every component's styles                          |
 
@@ -54,6 +55,10 @@ import { cn } from '@victorolorunfemi/forge-ui/utils';
 
 <div className={cn('toolbar', isActive && 'toolbar-active', className)} />;
 ```
+
+## Icons
+
+Import icons from `/icons` rather than writing your own `<svg>`: `import { PlusIcon, XIcon } from '@victorolorunfemi/forge-ui/icons'`. Each icon is `1em` square and uses `currentColor`, so it follows the surrounding font size and text colour; pass `width`/`height` or a `className` to change that. Icons are decorative (`aria-hidden`) unless you give one `aria-label`, which you only need when the icon alone carries meaning, not inside a labelled button. The Icons page in Storybook lists every icon.
 
 ## Simple and compound components
 
