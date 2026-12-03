@@ -151,9 +151,14 @@ export async function syncSkill(
     }
   }
 
-  // A forced folder without a marker is rewritten even if its files match,
-  // so the marker gets written and later runs can tell the folder is Forge's.
-  if (marker !== undefined && sameTree(current, source)) {
+  // A forced folder is rewritten even if its files match when its marker is
+  // missing or stale (a merge can keep the other branch's marker), so later
+  // runs can tell the folder is Forge's and unedited.
+  if (
+    marker !== undefined &&
+    matchesMarker(current, marker) &&
+    sameTree(current, source)
+  ) {
     return { kind: 'unchanged' };
   }
   if (!options.dryRun) await write(target, source, options);
