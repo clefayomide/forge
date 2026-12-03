@@ -1,4 +1,5 @@
 import type { Button as BaseButton } from '@base-ui/react/button';
+import type { ReactNode } from 'react';
 
 import type {
   BUTTON_ANIMATIONS,
@@ -34,4 +35,16 @@ export interface ButtonProps extends Omit<BaseButton.Props, 'ref'> {
    * @default 'none'
    */
   animation?: ButtonAnimation | undefined;
+  /**
+   * Icon before the label, such as `<AddIcon />`. Button sets the spacing
+   * and tightens the padding on that side. The icon is decorative: the
+   * label names the button.
+   */
+  startIcon?: ReactNode;
+  /**
+   * Icon after the label, such as `<NextIcon />`. Button sets the spacing
+   * and tightens the padding on that side. The icon is decorative: the
+   * label names the button.
+   */
+  endIcon?: ReactNode;
 }

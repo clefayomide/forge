@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
-import { AddIcon } from '../../icons/index.ts';
+import { AddIcon, NextIcon } from '../../icons/index.ts';
 
 import { Button } from './button.tsx';
 import {
@@ -14,7 +14,7 @@ const usage = `
 Triggers an action, such as submitting a form or opening a dialog. Built on Base UI's \`Button\`.
 
 - **When to use:** one \`primary\` button for the main action of a view; \`secondary\`, \`outline\` or \`ghost\` for the rest; \`destructive\` only for actions that delete data or cannot be undone.
-- **Accessibility:** renders a native \`<button type="button">\`. An icon-only button needs an \`aria-label\`. Use \`focusableWhenDisabled\` for a button that becomes disabled while it has focus (a pending submit), so focus isn't lost.
+- **Accessibility:** renders a native \`<button type="button">\`. Icons passed to \`startIcon\` or \`endIcon\` are decorative; for a button with only an icon, use \`ButtonIcon\`. Use \`focusableWhenDisabled\` for a button that becomes disabled while it has focus (a pending submit), so focus isn't lost.
 - **Do** keep the label a short verb ("Save", "Delete project"). Labels stay on one line, so a long label widens the button instead of wrapping.
 - **Don't** use a Button to navigate to another page; use a link.
 `;
@@ -90,23 +90,29 @@ export const FocusableWhenDisabled: Story = {
   },
 };
 
-export const WithIcon: Story = {
-  args: {
-    variant: 'outline',
-    children: (
-      <>
-        <AddIcon />
-        New project
-      </>
-    ),
+/** `startIcon` goes before the label; the padding on that side is tightened. */
+export const StartIcon: Story = {
+  args: { variant: 'outline', startIcon: <AddIcon />, children: 'New project' },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', {
+      name: 'New project',
+    });
+
+    await expect(button).toHaveAttribute('data-start-icon');
+    await expect(button.firstElementChild?.tagName).toBe('svg');
   },
 };
 
-export const IconOnly: Story = {
-  args: {
-    variant: 'ghost',
-    'aria-label': 'Add',
-    children: <AddIcon />,
+/** `endIcon` goes after the label. */
+export const EndIcon: Story = {
+  args: { endIcon: <NextIcon />, children: 'Continue' },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', {
+      name: 'Continue',
+    });
+
+    await expect(button).toHaveAttribute('data-end-icon');
+    await expect(button.lastElementChild?.tagName).toBe('svg');
   },
 };
 
