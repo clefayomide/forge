@@ -3,6 +3,7 @@ export { Button } from './button/index.ts';
 export { ButtonIcon } from './button-icon/index.ts';
 export { ButtonLink } from './button-link/index.ts';
 export { Heading } from './heading/index.ts';
+export { Text } from './text/index.ts';
 export type {
   ButtonAnimation,
   ButtonProps,
@@ -19,3 +20,10 @@ export type {
   HeadingSize,
   HeadingState,
 } from './heading/index.ts';
+export type {
+  TextAnimation,
+  TextProps,
+  TextSize,
+  TextState,
+  TextTone,
+} from './text/index.ts';
