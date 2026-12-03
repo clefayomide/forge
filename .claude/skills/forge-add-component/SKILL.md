@@ -99,11 +99,12 @@ Create `packages/forge-ui-skills/skills/forge-<name>/SKILL.md` from [the templat
 - The new CSS and export also grow `styles.css` and `Whole barrel`. Raise those limits the same way, never by more than the growth needs, and state each raise and its reason in the review packet.
 - The `./react/<name>` subpath needs nothing extra: the build adds one entry per folder in `src/react/`.
 - Justify any new dependency's gzipped cost in the review packet.
+- Declare what it may bring into an app's bundle in `COMPONENT_CONTENTS` (`packages/forge-ui/__tests__/build-output.mock.ts`): the other Forge components it uses and the Base UI parts it is built on. `test-build` bundles the built package and fails when a component brings in anything else, when the barrel and its subpath bundle differently, or when its module loses `'use client'`.
 
 ## 12. Checks and commit
 
 ```sh
-pnpm nx run-many -t lint typecheck test test-react18 build check-package size check-api
+pnpm nx run-many -t lint typecheck test test-react18 test-build build check-package size check-api
 pnpm nx format:check
 ```
 

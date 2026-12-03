@@ -1,0 +1,21 @@
+import type { ExpectedContents } from '../tooling/bundle/types.ts';
+
+/**
+ * What each component may bring into an app's bundle: the other Forge
+ * components it is built from, and the Base UI parts it is built on. A new
+ * component needs an entry here, so its cost is a deliberate choice.
+ */
+export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
+  Button: { uses: [], baseUiParts: ['button'] },
+  ButtonIcon: { uses: ['button'], baseUiParts: ['button'] },
+  ButtonLink: { uses: [], baseUiParts: ['use-render'] },
+  Flex: { uses: [], baseUiParts: ['use-render'] },
+  Grid: { uses: [], baseUiParts: ['use-render'] },
+  Heading: { uses: [], baseUiParts: ['use-render'] },
+  Text: { uses: [], baseUiParts: ['use-render'] },
+};
+
+/** `AddIcon` → `add-icon`, the icon's file name. */
+export function iconFileName(name: string): string {
+  return name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+}

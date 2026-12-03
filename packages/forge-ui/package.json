@@ -52,6 +52,7 @@
     "@types/react-dom": "catalog:",
     "axe-core": "catalog:",
     "culori": "catalog:",
+    "esbuild": "catalog:",
     "react": "catalog:",
     "react-18": "catalog:",
     "react-dom": "catalog:",
@@ -95,6 +96,24 @@
         "options": {
           "cwd": "{projectRoot}",
           "command": "vitest run --config vitest.react18.config.mts"
+        }
+      },
+      "test-build": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "cache": true,
+        "inputs": [
+          "production",
+          "^production",
+          "{projectRoot}/__tests__/build-output*",
+          "{projectRoot}/tooling/bundle/**/*",
+          "{projectRoot}/vitest.build.config.mts"
+        ],
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "vitest run --config vitest.build.config.mts"
         }
       },
       "check-package": {
