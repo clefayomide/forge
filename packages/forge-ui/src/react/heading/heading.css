@@ -1,14 +1,9 @@
 /*
  * Heading. The size is selected by `data-size` (set from the level when the
  * `size` prop is absent) and the entrance motion by `data-animation`.
- * Component tokens are mode-independent and can be overridden on `:root`.
+ * The entrance keyframes are shared (`styles/motion.css`).
  */
 @layer forge {
-  :root {
-    --forge-heading-slide-offset: 0.5rem;
-    --forge-heading-blur: 0.25rem;
-  }
-
   .forge-heading {
     margin: 0;
     color: var(--forge-foreground);
@@ -43,38 +38,18 @@
 
   /* Entrance animations (opt-in through the `animation` prop), played once on mount */
   .forge-heading[data-animation='fade-in'] {
-    animation: forge-heading-fade-in var(--forge-duration-slow)
-      var(--forge-ease-out) both;
+    animation: forge-fade-in var(--forge-duration-slow) var(--forge-ease-out)
+      both;
   }
 
   .forge-heading[data-animation='slide-up'] {
-    animation: forge-heading-slide-up var(--forge-duration-slow)
-      var(--forge-ease-out) both;
+    animation: forge-slide-up var(--forge-duration-slow) var(--forge-ease-out)
+      both;
   }
 
   .forge-heading[data-animation='blur-in'] {
-    animation: forge-heading-blur-in var(--forge-duration-slow)
-      var(--forge-ease-out) both;
-  }
-
-  @keyframes forge-heading-fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes forge-heading-slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(var(--forge-heading-slide-offset));
-    }
-  }
-
-  @keyframes forge-heading-blur-in {
-    from {
-      opacity: 0;
-      filter: blur(var(--forge-heading-blur));
-    }
+    animation: forge-blur-in var(--forge-duration-slow) var(--forge-ease-out)
+      both;
   }
 
   /* Reduced motion: the heading is simply there. */

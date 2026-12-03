@@ -45,6 +45,9 @@
     --forge-duration-fast: 120ms;
     --forge-duration-base: 200ms;
     --forge-duration-slow: 320ms;
+    /* Entrance animations (fade-in, slide-up, blur-in) start this far away and this blurred */
+    --forge-entrance-offset: 0.5rem;
+    --forge-entrance-blur: 0.25rem;
 
     /* Colour (light) */
     --forge-background: oklch(0.99 0.002 260);
