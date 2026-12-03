@@ -30,6 +30,30 @@
     "gzip": true
   },
   {
+    "name": "ButtonLink",
+    "path": "dist/react/index.js",
+    "import": "{ ButtonLink }",
+    "gzip": true
+  },
+  {
+    "name": "Heading",
+    "path": "dist/react/index.js",
+    "import": "{ Heading }",
+    "gzip": true
+  },
+  {
+    "name": "Text",
+    "path": "dist/react/index.js",
+    "import": "{ Text }",
+    "gzip": true
+  },
+  {
+    "name": "Base UI useRender (peer, for reference)",
+    "path": "node_modules/@base-ui/react/use-render/index.mjs",
+    "import": "{ useRender }",
+    "gzip": true
+  },
+  {
     "name": "Base UI Button (peer, for reference)",
     "path": "node_modules/@base-ui/react/button/index.mjs",
     "import": "{ Button }",

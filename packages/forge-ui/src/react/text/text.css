@@ -1,0 +1,69 @@
+/*
+ * Text. Size, tone and numerals are selected by data attributes
+ * (`data-size`, `data-tone`, `data-tabular`) and the entrance motion by
+ * `data-animation`. The entrance keyframes are shared (`styles/motion.css`).
+ */
+@layer forge {
+  .forge-text {
+    margin: 0;
+    color: var(--forge-foreground);
+    font-family: inherit;
+    font-size: var(--forge-text-base);
+    line-height: var(--forge-leading-normal);
+    letter-spacing: var(--forge-tracking-normal);
+    text-wrap: pretty;
+  }
+
+  /* Sizes (md is the default above) */
+  .forge-text[data-size='xs'] {
+    font-size: var(--forge-text-xs);
+  }
+
+  .forge-text[data-size='sm'] {
+    font-size: var(--forge-text-sm);
+  }
+
+  .forge-text[data-size='lg'] {
+    font-size: var(--forge-text-lg);
+  }
+
+  /* Tones (default is the foreground above) */
+  .forge-text[data-tone='muted'] {
+    color: var(--forge-muted-foreground);
+  }
+
+  .forge-text[data-tabular] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Entrance animations (opt-in through the `animation` prop), played once on mount */
+  .forge-text[data-animation='fade-in'] {
+    animation: forge-fade-in var(--forge-duration-slow) var(--forge-ease-out)
+      both;
+  }
+
+  .forge-text[data-animation='slide-up'] {
+    animation: forge-slide-up var(--forge-duration-slow) var(--forge-ease-out)
+      both;
+  }
+
+  .forge-text[data-animation='blur-in'] {
+    animation: forge-blur-in var(--forge-duration-slow) var(--forge-ease-out)
+      both;
+  }
+
+  /* Reduced motion: the text is simply there. */
+  @media (prefers-reduced-motion: reduce) {
+    .forge-text[data-animation='fade-in'] {
+      animation: none;
+    }
+
+    .forge-text[data-animation='slide-up'] {
+      animation: none;
+    }
+
+    .forge-text[data-animation='blur-in'] {
+      animation: none;
+    }
+  }
+}

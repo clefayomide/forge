@@ -1,6 +1,9 @@
 // Public entry for components and hooks. Components are added one review unit at a time.
 export { Button } from './button/index.ts';
 export { ButtonIcon } from './button-icon/index.ts';
+export { ButtonLink } from './button-link/index.ts';
+export { Heading } from './heading/index.ts';
+export { Text } from './text/index.ts';
 export type {
   ButtonAnimation,
   ButtonProps,
@@ -9,3 +12,18 @@ export type {
   ButtonVariant,
 } from './button/index.ts';
 export type { ButtonIconProps, ButtonIconState } from './button-icon/index.ts';
+export type { ButtonLinkProps, ButtonLinkState } from './button-link/index.ts';
+export type {
+  HeadingAnimation,
+  HeadingLevel,
+  HeadingProps,
+  HeadingSize,
+  HeadingState,
+} from './heading/index.ts';
+export type {
+  TextAnimation,
+  TextProps,
+  TextSize,
+  TextState,
+  TextTone,
+} from './text/index.ts';

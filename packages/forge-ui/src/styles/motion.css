@@ -1,0 +1,27 @@
+/*
+ * Shared entrance keyframes, used by every component with a `fade-in`,
+ * `slide-up` or `blur-in` animation (Heading, Text). Each component applies
+ * them with its own `data-animation` rules and removes them under
+ * `prefers-reduced-motion`. The distance and blur are tokens.
+ */
+@layer forge {
+  @keyframes forge-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes forge-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(var(--forge-entrance-offset));
+    }
+  }
+
+  @keyframes forge-blur-in {
+    from {
+      opacity: 0;
+      filter: blur(var(--forge-entrance-blur));
+    }
+  }
+}

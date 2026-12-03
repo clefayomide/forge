@@ -11,7 +11,7 @@ A square button that shows only an icon. It is a Forge `Button` (Base UI's `Butt
 
 - Use it for compact, familiar actions in toolbars, headers and dialogs: close, menu, search, more actions.
 - Use `Button` with `startIcon` and a label instead when the icon alone isn't instantly clear, or when there is room for text.
-- Use a link instead when the click navigates to another page.
+- Use `ButtonLink` or a text link instead when the click navigates to another page.
 
 ## Tier
 

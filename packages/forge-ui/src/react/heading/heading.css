@@ -1,0 +1,69 @@
+/*
+ * Heading. The size is selected by `data-size` (set from the level when the
+ * `size` prop is absent) and the entrance motion by `data-animation`.
+ * The entrance keyframes are shared (`styles/motion.css`).
+ */
+@layer forge {
+  .forge-heading {
+    margin: 0;
+    color: var(--forge-foreground);
+    font-family: inherit;
+    font-size: var(--forge-text-2xl);
+    font-weight: var(--forge-font-weight-heading);
+    line-height: var(--forge-leading-heading);
+    letter-spacing: var(--forge-tracking-heading);
+    text-wrap: balance;
+  }
+
+  /* Sizes */
+  .forge-heading[data-size='sm'] {
+    font-size: var(--forge-text-lg);
+  }
+
+  .forge-heading[data-size='md'] {
+    font-size: var(--forge-text-xl);
+  }
+
+  .forge-heading[data-size='lg'] {
+    font-size: var(--forge-text-2xl);
+  }
+
+  .forge-heading[data-size='xl'] {
+    font-size: var(--forge-text-3xl);
+  }
+
+  .forge-heading[data-size='2xl'] {
+    font-size: var(--forge-text-4xl);
+  }
+
+  /* Entrance animations (opt-in through the `animation` prop), played once on mount */
+  .forge-heading[data-animation='fade-in'] {
+    animation: forge-fade-in var(--forge-duration-slow) var(--forge-ease-out)
+      both;
+  }
+
+  .forge-heading[data-animation='slide-up'] {
+    animation: forge-slide-up var(--forge-duration-slow) var(--forge-ease-out)
+      both;
+  }
+
+  .forge-heading[data-animation='blur-in'] {
+    animation: forge-blur-in var(--forge-duration-slow) var(--forge-ease-out)
+      both;
+  }
+
+  /* Reduced motion: the heading is simply there. */
+  @media (prefers-reduced-motion: reduce) {
+    .forge-heading[data-animation='fade-in'] {
+      animation: none;
+    }
+
+    .forge-heading[data-animation='slide-up'] {
+      animation: none;
+    }
+
+    .forge-heading[data-animation='blur-in'] {
+      animation: none;
+    }
+  }
+}

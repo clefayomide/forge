@@ -1,6 +1,9 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { SOURCE_ENTRIES, SRC_DIR } from './package-exports.mock.ts';
 
 const pkg = JSON.parse(
   readFileSync(
@@ -22,13 +25,17 @@ describe('package exports', () => {
     ]);
   });
 
-  it.each([
-    '../src/react/index.ts',
-    '../src/react/button/index.ts',
-    '../src/react/button-icon/index.ts',
-    '../src/icons/index.ts',
-    '../src/utils/index.ts',
-  ])('loads %s', async (entry) => {
-    await expect(import(entry)).resolves.toBeDefined();
+  it('finds every component entry', () => {
+    expect(SOURCE_ENTRIES).toEqual(
+      expect.arrayContaining([
+        'react/button/index.ts',
+        'react/button-icon/index.ts',
+        'react/button-link/index.ts',
+      ]),
+    );
+  });
+
+  it.each(SOURCE_ENTRIES)('loads %s', async (entry) => {
+    await expect(import(join(SRC_DIR, entry))).resolves.toBeDefined();
   });
 });

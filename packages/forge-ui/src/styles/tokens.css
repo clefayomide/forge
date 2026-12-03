@@ -28,6 +28,7 @@
     --forge-text-3xl: 2rem;
     --forge-text-4xl: 3rem;
     --forge-leading-normal: 1.5;
+    --forge-leading-heading: 1.2;
     --forge-tracking-normal: -0.006em;
     --forge-tracking-heading: -0.02em;
     --forge-font-weight-heading: 600;
@@ -54,6 +55,9 @@
     --forge-duration-fast: 120ms;
     --forge-duration-base: 200ms;
     --forge-duration-slow: 320ms;
+    /* Entrance animations (fade-in, slide-up, blur-in) start this far away and this blurred */
+    --forge-entrance-offset: 0.5rem;
+    --forge-entrance-blur: 0.25rem;
 
     /* Colour (light) */
     --forge-background: oklch(0.99 0.002 260);

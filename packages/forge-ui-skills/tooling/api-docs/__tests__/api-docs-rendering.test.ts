@@ -25,15 +25,27 @@ describe('API reference rendering', () => {
     expect(md).toContain(
       '| `label` (required) | `string` |  | Text shown in the badge. |',
     );
+    // A union from an `as const` tuple follows the tuple; other number unions are sorted.
+    expect(md).toContain(
+      '| `size` | `"xs" \\| "sm" \\| "md"` |  | Size, in the order BADGE_SIZES lists it. |',
+    );
+    expect(md).toContain(
+      '| `level` | `1 \\| 2 \\| 3` |  | Emphasis, written out of order. |',
+    );
     // Pipes in descriptions are escaped so the table keeps its columns.
     expect(md).toContain('Extra class names \\| merged with the badge class.');
   });
 
   it('sorts props by name so output is stable', () => {
     const md = source.render(['Badge']);
-    const order = ['`className`', '`label`', '`variant`'].map((p) =>
-      md.indexOf(p),
-    );
+    const order = [
+      '`className`',
+      '`density`',
+      '`label`',
+      '`level`',
+      '`size`',
+      '`variant`',
+    ].map((p) => md.indexOf(p));
 
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });

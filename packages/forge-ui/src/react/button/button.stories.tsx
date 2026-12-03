@@ -16,7 +16,7 @@ Triggers an action, such as submitting a form or opening a dialog. Built on Base
 - **When to use:** one \`primary\` button for the main action of a view; \`secondary\`, \`outline\` or \`ghost\` for the rest; \`destructive\` only for actions that delete data or cannot be undone.
 - **Accessibility:** renders a native \`<button type="button">\`. Icons passed to \`startIcon\` or \`endIcon\` are decorative; for a button with only an icon, use \`ButtonIcon\`. Use \`focusableWhenDisabled\` for a button that becomes disabled while it has focus (a pending submit), so focus isn't lost.
 - **Do** keep the label a short verb ("Save", "Delete project"). Labels stay on one line, so a long label widens the button instead of wrapping.
-- **Don't** use a Button to navigate to another page; use a link.
+- **Don't** use a Button to navigate to another page; use \`ButtonLink\`.
 `;
 
 const meta = {
