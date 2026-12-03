@@ -1,0 +1,98 @@
+/*
+ * Flex. Direction, gap, alignment and wrapping are selected by data
+ * attributes (`data-direction`, `data-gap`, `data-align`, `data-justify`,
+ * `data-wrap`); with none of them it is a plain row. Gaps are named sizes
+ * of the spacing scale.
+ */
+@layer forge {
+  .forge-flex {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  /* As a list (render={<ul />}), the layout replaces bullets and indent. */
+  .forge-flex:is(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .forge-flex[data-direction='column'] {
+    flex-direction: column;
+  }
+
+  .forge-flex[data-direction='row-reverse'] {
+    flex-direction: row-reverse;
+  }
+
+  .forge-flex[data-direction='column-reverse'] {
+    flex-direction: column-reverse;
+  }
+
+  .forge-flex[data-wrap] {
+    flex-wrap: wrap;
+  }
+
+  /* Gap: one rule per named size of the spacing scale */
+  .forge-flex[data-gap='2xs'] {
+    gap: var(--forge-space-1);
+  }
+
+  .forge-flex[data-gap='xs'] {
+    gap: var(--forge-space-2);
+  }
+
+  .forge-flex[data-gap='sm'] {
+    gap: var(--forge-space-3);
+  }
+
+  .forge-flex[data-gap='md'] {
+    gap: var(--forge-space-4);
+  }
+
+  .forge-flex[data-gap='lg'] {
+    gap: var(--forge-space-5);
+  }
+
+  .forge-flex[data-gap='xl'] {
+    gap: var(--forge-space-6);
+  }
+
+  .forge-flex[data-gap='2xl'] {
+    gap: var(--forge-space-7);
+  }
+
+  .forge-flex[data-gap='3xl'] {
+    gap: var(--forge-space-8);
+  }
+
+  /* Cross-axis alignment (stretch is the default) */
+  .forge-flex[data-align='start'] {
+    align-items: flex-start;
+  }
+
+  .forge-flex[data-align='center'] {
+    align-items: center;
+  }
+
+  .forge-flex[data-align='end'] {
+    align-items: flex-end;
+  }
+
+  .forge-flex[data-align='baseline'] {
+    align-items: baseline;
+  }
+
+  /* Main-axis distribution (start is the default) */
+  .forge-flex[data-justify='center'] {
+    justify-content: center;
+  }
+
+  .forge-flex[data-justify='end'] {
+    justify-content: flex-end;
+  }
+
+  .forge-flex[data-justify='between'] {
+    justify-content: space-between;
+  }
+}

@@ -15,5 +15,6 @@
 @import './motion.css';
 @import '../react/button/button.css';
 @import '../react/button-icon/button-icon.css';
+@import '../react/flex/flex.css';
 @import '../react/heading/heading.css';
 @import '../react/text/text.css';
