@@ -3,61 +3,78 @@
     "name": "utils (cn)",
     "path": "dist/utils/index.js",
     "import": "{ cn }",
-    "gzip": true
+    "gzip": true,
+    "limit": "75 B"
   },
   {
     "name": "AddIcon",
     "path": "dist/icons/index.js",
     "import": "{ AddIcon }",
-    "gzip": true
+    "gzip": true,
+    "limit": "450 B"
   },
   {
     "name": "All icons",
     "path": "dist/icons/index.js",
     "import": "*",
-    "gzip": true
+    "gzip": true,
+    "limit": "1250 B"
   },
   {
     "name": "Button",
     "path": "dist/react/index.js",
     "import": "{ Button }",
-    "gzip": true
+    "gzip": true,
+    "limit": "375 B"
   },
   {
     "name": "ButtonIcon",
     "path": "dist/react/index.js",
     "import": "{ ButtonIcon }",
-    "gzip": true
+    "gzip": true,
+    "limit": "450 B"
   },
   {
     "name": "ButtonLink",
     "path": "dist/react/index.js",
     "import": "{ ButtonLink }",
-    "gzip": true
+    "gzip": true,
+    "limit": "475 B"
   },
   {
     "name": "Flex",
     "path": "dist/react/index.js",
     "import": "{ Flex }",
-    "gzip": true
+    "gzip": true,
+    "limit": "400 B"
   },
   {
     "name": "Grid",
     "path": "dist/react/index.js",
     "import": "{ Grid }",
-    "gzip": true
+    "gzip": true,
+    "limit": "375 B"
   },
   {
     "name": "Heading",
     "path": "dist/react/index.js",
     "import": "{ Heading }",
-    "gzip": true
+    "gzip": true,
+    "limit": "375 B"
   },
   {
     "name": "Text",
     "path": "dist/react/index.js",
     "import": "{ Text }",
-    "gzip": true
+    "gzip": true,
+    "limit": "375 B"
+  },
+  {
+    "name": "Whole barrel",
+    "path": "dist/react/index.js",
+    "import": "*",
+    "gzip": true,
+    "limit": "1300 B"
   },
   {
     "name": "Base UI useRender (peer, for reference)",
@@ -74,6 +91,7 @@
   {
     "name": "styles.css",
     "path": "dist/styles.css",
-    "gzip": true
+    "gzip": true,
+    "limit": "3025 B"
   }
 ]

@@ -95,7 +95,8 @@ Create `packages/forge-ui-skills/skills/forge-<name>/SKILL.md` from [the templat
 ## 11. Exports and size
 
 - Export it from `src/react/index.ts` (values and types).
-- Add a `.size-limit.json` entry importing only this component from `dist/react/index.js`, and keep it within its budget once budgets exist. size-limit always leaves peers out, so when the component wraps a Base UI part, add a reference entry for that part from `node_modules/@base-ui/react/<part>/index.mjs` and report both figures.
+- Add a `.size-limit.json` entry importing only this component from `dist/react/index.js`, with a `limit` about 10% above its measured size, rounded up to the next 25 B. size-limit always leaves peers out, so when the component wraps a Base UI part, add a reference entry for that part from `node_modules/@base-ui/react/<part>/index.mjs` (no limit) and report both figures.
+- The new CSS and export also grow `styles.css` and `Whole barrel`. Raise those limits the same way, never by more than the growth needs, and state each raise and its reason in the review packet.
 - The `./react/<name>` subpath needs nothing extra: the build adds one entry per folder in `src/react/`.
 - Justify any new dependency's gzipped cost in the review packet.
 
@@ -114,7 +115,7 @@ Post this, then stop:
 
 1. **What was built:** tier, Base UI primitive or `useRender`, the API, and usage snippets.
 2. **How to review:** the exact Storybook stories to open, and the states to check in light and dark mode.
-3. **Checks:** tests, axe, coverage, and size against its budget (raw size before budgets exist).
+3. **Checks:** tests, axe, coverage, and size against its budget, with every budget raised (old → new and why).
 4. **Tokens** added or changed.
 5. **Skill path:** `packages/forge-ui-skills/skills/forge-<name>/SKILL.md`.
 6. **Decisions** made and open questions.
@@ -126,6 +127,6 @@ Post this, then stop:
 - [ ] Tests cover section 8 with zero axe violations
 - [ ] Stories cover every variant, size, state and animation
 - [ ] Component skill written, API generated, `check-api` passes
-- [ ] Exported from `/react`, with a size entry
+- [ ] Exported from `/react`, with a size entry and limit
 - [ ] All checks pass, one commit, plan file updated
 - [ ] Review packet posted, and nothing started on the next component
