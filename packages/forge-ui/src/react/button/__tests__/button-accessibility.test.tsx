@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 
 import { axeViolations } from '../../../../tooling/axe/index.ts';
-import { CloseIcon } from '../../../icons/index.ts';
+import { AddIcon, NextIcon } from '../../../icons/index.ts';
 
 import { Button } from '../button.tsx';
 import { BUTTON_VARIANTS } from '../constants.ts';
@@ -22,9 +22,8 @@ describe('button accessibility', () => {
         <Button nativeButton={false} render={<span />}>
           Non-native
         </Button>
-        <Button aria-label="Close">
-          <CloseIcon />
-        </Button>
+        <Button startIcon={<AddIcon />}>New project</Button>
+        <Button endIcon={<NextIcon />}>Continue</Button>
       </main>,
     );
 

@@ -1,6 +1,7 @@
 /*
  * Button. Variants, sizes and animations are selected by data attributes
- * (`data-variant`, `data-size`, `data-animation`); Base UI sets
+ * (`data-variant`, `data-size`, `data-animation`, `data-start-icon`,
+ * `data-end-icon`); Base UI sets
  * `data-disabled`. Component tokens are mode-independent and can be
  * overridden on `:root`.
  */
@@ -13,6 +14,8 @@
     --forge-button-padding-md: 1rem;
     --forge-button-padding-lg: 1.25rem;
     --forge-button-gap: 0.5rem;
+    /* How much less padding the side with a start or end icon gets */
+    --forge-button-icon-inset: 0.25rem;
     --forge-button-font-weight: 500;
     /* How far hover moves the fill towards the background or foreground */
     --forge-button-hover-mix: 10%;
@@ -28,6 +31,7 @@
     --forge-button-hover-fill: var(--forge-accent);
     --forge-button-hover-text: var(--forge-accent-foreground);
     --forge-button-edge: transparent;
+    --forge-button-padding: var(--forge-button-padding-md);
 
     display: inline-flex;
     flex-shrink: 0;
@@ -35,7 +39,7 @@
     justify-content: center;
     gap: var(--forge-button-gap);
     block-size: var(--forge-button-height-md);
-    padding-inline: var(--forge-button-padding-md);
+    padding-inline: var(--forge-button-padding);
     border: 1px solid var(--forge-button-edge);
     border-radius: var(--forge-radius);
     background-color: var(--forge-button-fill);
@@ -118,14 +122,29 @@
 
   /* Sizes (md is the default above) */
   .forge-button[data-size='sm'] {
+    --forge-button-padding: var(--forge-button-padding-sm);
+
     block-size: var(--forge-button-height-sm);
-    padding-inline: var(--forge-button-padding-sm);
     font-size: var(--forge-text-sm);
   }
 
   .forge-button[data-size='lg'] {
+    --forge-button-padding: var(--forge-button-padding-lg);
+
     block-size: var(--forge-button-height-lg);
-    padding-inline: var(--forge-button-padding-lg);
+  }
+
+  /* An icon looks lighter than text, so its side gets less padding to look even. */
+  .forge-button[data-start-icon] {
+    padding-inline-start: calc(
+      var(--forge-button-padding) - var(--forge-button-icon-inset)
+    );
+  }
+
+  .forge-button[data-end-icon] {
+    padding-inline-end: calc(
+      var(--forge-button-padding) - var(--forge-button-icon-inset)
+    );
   }
 
   /* Animations (opt-in through the `animation` prop) */
