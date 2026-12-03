@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
-import { PlusIcon } from '../../icons/index.ts';
+import { AddIcon } from '../../icons/index.ts';
 
 import { Button } from './button.tsx';
 import {
@@ -95,7 +95,7 @@ export const WithIcon: Story = {
     variant: 'outline',
     children: (
       <>
-        <PlusIcon />
+        <AddIcon />
         New project
       </>
     ),
@@ -106,7 +106,7 @@ export const IconOnly: Story = {
   args: {
     variant: 'ghost',
     'aria-label': 'Add',
-    children: <PlusIcon />,
+    children: <AddIcon />,
   },
 };
 

@@ -72,16 +72,16 @@ A form submit button that stays focusable while the request is pending:
 An icon-only button needs an accessible name:
 
 ```tsx
-import { XIcon } from '@victorolorunfemi/forge-ui/icons';
+import { CloseIcon } from '@victorolorunfemi/forge-ui/icons';
 
 <Button variant="ghost" aria-label="Close">
-  <XIcon />
+  <CloseIcon />
 </Button>;
 ```
 
 ## Composition
 
-- Icons go inside as children, before or after the label. Use Forge icons from `@victorolorunfemi/forge-ui/icons` (`<PlusIcon />`); they are `1em`, inherit the text colour and are decorative by default.
+- Icons go inside as children, before or after the label. Use Forge icons from `@victorolorunfemi/forge-ui/icons` (`<AddIcon />`); they are `1em`, inherit the text colour and are decorative by default.
 - To render a non-`<button>` element, pass it to `render` and set `nativeButton={false}`; Base UI then adds `role="button"`, `tabIndex` and keyboard handling: `<Button nativeButton={false} render={<span />}>Save</Button>`.
 - Style by state with `data-disabled`, by variant with `data-variant`, or with a `className` function: `className={(state) => (state.disabled ? 'is-off' : '')}`.
 

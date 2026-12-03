@@ -15,9 +15,9 @@ const allIcons = Object.entries(icons);
 
 const meta = {
   title: 'Foundations/Icons',
-  component: icons.PlusIcon,
+  component: icons.AddIcon,
   parameters: { docs: { description: { component: usage } } },
-} satisfies Meta<typeof icons.PlusIcon>;
+} satisfies Meta<typeof icons.AddIcon>;
 
 export default meta;
 
@@ -60,10 +60,10 @@ export const SizeAndColour: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
       {['0.875rem', '1rem', '1.5rem', '2rem'].map((fontSize) => (
-        <icons.PlusIcon key={fontSize} style={{ fontSize }} />
+        <icons.AddIcon key={fontSize} style={{ fontSize }} />
       ))}
       <span style={{ color: 'var(--forge-destructive)', fontSize: '1.5rem' }}>
-        <icons.XIcon />
+        <icons.CloseIcon />
       </span>
     </div>
   ),

@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 
-import { PlusIcon } from '../plus-icon.tsx';
+import { AddIcon } from '../add-icon.tsx';
 
 describe('icon labelling', () => {
   it('becomes an image named by aria-label', () => {
-    render(<PlusIcon aria-label="Add" />);
+    render(<AddIcon aria-label="Add" />);
 
     const icon = screen.getByRole('img', { name: 'Add' });
     expect(icon.hasAttribute('aria-hidden')).toBe(false);
@@ -14,7 +14,7 @@ describe('icon labelling', () => {
     render(
       <>
         <span id="label">Add item</span>
-        <PlusIcon aria-labelledby="label" />
+        <AddIcon aria-labelledby="label" />
       </>,
     );
 
