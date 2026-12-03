@@ -1,0 +1,17 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import tokensCss from '../src/styles/tokens.css?raw';
+
+import { SpacingTokens } from './components/spacing-tokens/index.tsx';
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+One scale for every gap, padding and margin: `--forge-space-1` to `--forge-space-8`, in steps of 0.25rem (4px at the default font size). The values are in `rem`, so spacing grows with the user's font size.
+
+Use a step instead of a raw value: `gap: var(--forge-space-3)`, not `gap: 12px`. Component spacing tokens are built from it too, for example `--forge-button-padding-md: var(--forge-space-4)`.
+
+This page is generated from `src/styles/tokens.css`, so a new step appears here as soon as it's added.
+
+<SpacingTokens tokensCss={tokensCss} />

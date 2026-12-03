@@ -65,8 +65,8 @@ Import types with `import type`, re-export them with `export type`, and import t
 - Use existing tokens. Add one only when none expresses the intent.
 - Mode-dependent tokens go in `src/styles/tokens.css`, in both `:root` and `.dark`, with a semantic name (purpose, not appearance).
 - Text pairs follow `--forge-x` / `--forge-x-foreground` so the contrast test finds them; any other pair goes in `contrast-pairs.json`.
-- Component-scoped tokens (`--forge-<name>-height-sm`) go at the top of `<name>.css`, referencing semantic tokens.
-- Log every new or changed token in the plan file. The Colors page picks up new colour tokens automatically.
+- Component-scoped tokens (`--forge-<name>-height-sm`) go at the top of `<name>.css`, referencing semantic tokens. Spacing (gaps, padding, insets) references the scale: `--forge-<name>-gap: var(--forge-space-2)`.
+- Log every new or changed token in the plan file. The Colors and Spacing pages pick up new tokens automatically.
 - Never use one-off raw colours, sizes or durations. Make a token first.
 
 ## 7. Styles
