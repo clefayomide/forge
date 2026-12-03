@@ -1,9 +1,8 @@
 import * as exports from '../index.ts';
+import { isIconExport } from '../is-icon-export.ts';
 
 /**
- * Every icon the `/icons` entry exports, as `[name, component]` pairs. Only
- * `*Icon` exports count, so a helper exported next to the icons is skipped.
+ * Every icon the `/icons` entry exports, as `[name, component]` pairs, without
+ * helpers such as `createIcon`.
  */
-export const allIcons = Object.entries(exports).filter(([name]) =>
-  name.endsWith('Icon'),
-);
+export const allIcons = Object.entries(exports).filter(isIconExport);

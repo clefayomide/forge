@@ -58,7 +58,19 @@ import { cn } from '@victorolorunfemi/forge-ui/utils';
 
 ## Icons
 
-Import icons from `/icons` rather than writing your own `<svg>`: `import { AddIcon, CloseIcon } from '@victorolorunfemi/forge-ui/icons'`. Each icon is `1em` square and uses `currentColor`, so it follows the surrounding font size and text colour; pass `width`/`height` or a `className` to change that. Icons are decorative (`aria-hidden`) unless you give one `aria-label`, which you only need when the icon alone carries meaning, not inside a labelled button. The Icons page in Storybook lists every icon.
+Import icons from `/icons` rather than writing your own `<svg>`: `import { AddIcon, CloseIcon } from '@victorolorunfemi/forge-ui/icons'`. Each icon is `1em` square and uses `currentColor`, so it follows the surrounding font size and text colour; pass `width`/`height` or a `className` to change that. Icons are decorative (`aria-hidden`) unless you give one `aria-label`, which you only need when the icon alone carries meaning, not inside a labelled button. The Icons page in Storybook lists every icon. Icons are named by purpose (`CloseIcon`, not `XIcon`).
+
+If Forge has no icon for something, make one with `createIcon` so it matches Forge's icons, instead of writing an `<svg>`:
+
+```tsx
+import { createIcon } from '@victorolorunfemi/forge-ui/icons';
+
+// Path data on a 16×16 grid, drawn as 1.5px round strokes.
+export const UploadIcon = createIcon(
+  'Upload',
+  'M8 11V3M4.5 6.5 8 3l3.5 3.5M3 13h10',
+);
+```
 
 ## Simple and compound components
 
