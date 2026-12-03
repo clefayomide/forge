@@ -36,6 +36,12 @@
     "gzip": true
   },
   {
+    "name": "Heading",
+    "path": "dist/react/index.js",
+    "import": "{ Heading }",
+    "gzip": true
+  },
+  {
     "name": "Base UI useRender (peer, for reference)",
     "path": "node_modules/@base-ui/react/use-render/index.mjs",
     "import": "{ useRender }",
