@@ -10,7 +10,7 @@ Triggers an action. Built on Base UI's `Button`, so it renders a native `<button
 ## When to use it
 
 - Use it for actions: submitting a form, opening a dialog, saving, deleting.
-- Use a link (`<a href>`) instead when the click navigates to another page or URL. Don't render a Button as a link.
+- Use `ButtonLink` instead when the click navigates to another page or URL (see the `forge-button-link` skill). Don't render a Button as a link: `render={<a />}` is announced as a button.
 
 ## Tier
 
