@@ -10,12 +10,12 @@
     --forge-button-height-sm: 2rem;
     --forge-button-height-md: 2.25rem;
     --forge-button-height-lg: 2.5rem;
-    --forge-button-padding-sm: 0.75rem;
-    --forge-button-padding-md: 1rem;
-    --forge-button-padding-lg: 1.25rem;
-    --forge-button-gap: 0.5rem;
+    --forge-button-padding-sm: var(--forge-space-3);
+    --forge-button-padding-md: var(--forge-space-4);
+    --forge-button-padding-lg: var(--forge-space-5);
+    --forge-button-gap: var(--forge-space-2);
     /* How much less padding the side with a start or end icon gets */
-    --forge-button-icon-inset: 0.25rem;
+    --forge-button-icon-inset: var(--forge-space-1);
     --forge-button-font-weight: 500;
     /* How far hover moves the fill towards the background or foreground */
     --forge-button-hover-mix: 10%;
