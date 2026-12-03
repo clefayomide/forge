@@ -25,13 +25,17 @@ describe('API reference rendering', () => {
     expect(md).toContain(
       '| `label` (required) | `string` |  | Text shown in the badge. |',
     );
+    // Number unions are sorted; string unions keep their declared order.
+    expect(md).toContain(
+      '| `level` | `1 \\| 2 \\| 3` |  | Emphasis, written out of order. |',
+    );
     // Pipes in descriptions are escaped so the table keeps its columns.
     expect(md).toContain('Extra class names \\| merged with the badge class.');
   });
 
   it('sorts props by name so output is stable', () => {
     const md = source.render(['Badge']);
-    const order = ['`className`', '`label`', '`variant`'].map((p) =>
+    const order = ['`className`', '`label`', '`level`', '`variant`'].map((p) =>
       md.indexOf(p),
     );
 
