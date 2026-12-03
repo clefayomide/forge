@@ -42,6 +42,12 @@
     "gzip": true
   },
   {
+    "name": "Grid",
+    "path": "dist/react/index.js",
+    "import": "{ Grid }",
+    "gzip": true
+  },
+  {
     "name": "Heading",
     "path": "dist/react/index.js",
     "import": "{ Heading }",

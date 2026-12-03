@@ -11,6 +11,7 @@ Lays its children out in a row or a column, with a `gap` from the spacing scale.
 
 - Use it for one-dimensional layout: toolbars, button groups, stacks of fields or cards, a header with a title on one side and actions on the other.
 - Use it instead of a `div` with `display: flex` and a raw `gap`.
+- Use Grid instead for columns: card grids, galleries, form fields side by side.
 - Don't add it around a single child, or to space children that already have their own layout.
 
 ## Tier
