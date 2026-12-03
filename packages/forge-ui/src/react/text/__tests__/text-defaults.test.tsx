@@ -12,6 +12,7 @@ describe('text defaults', () => {
     expect(text.className).toBe('forge-text');
     expect(text.dataset).toMatchObject({ size: 'md', tone: 'default' });
     expect(text.hasAttribute('data-tabular')).toBe(false);
+    expect(text.hasAttribute('data-mono')).toBe(false);
     expect(text.hasAttribute('data-animation')).toBe(false);
   });
 

@@ -1,6 +1,6 @@
 /*
  * Text. Size, tone and numerals are selected by data attributes
- * (`data-size`, `data-tone`, `data-tabular`) and the entrance motion by
+ * (`data-size`, `data-tone`, `data-tabular`, `data-mono`) and the entrance motion by
  * `data-animation`. The entrance keyframes are shared (`styles/motion.css`).
  */
 @layer forge {
@@ -34,6 +34,10 @@
 
   .forge-text[data-tabular] {
     font-variant-numeric: tabular-nums;
+  }
+
+  .forge-text[data-mono] {
+    font-family: var(--forge-font-mono);
   }
 
   /* Entrance animations (opt-in through the `animation` prop), played once on mount */

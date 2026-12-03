@@ -10,12 +10,12 @@ import { TEXT_ANIMATIONS, TEXT_SIZES, TEXT_TONES } from './constants.ts';
 import { Text } from './text.tsx';
 
 const usage = `
-Body copy: a \`<p>\` by default, with a \`size\`, a \`tone\` and optional \`tabular\` numbers.
+Body copy: a \`<p>\` by default, with a \`size\`, a \`tone\`, and optional \`tabular\` numbers or \`mono\` font.
 
 - **When to use:** paragraphs, descriptions, hints, captions and numbers. Use \`Heading\` for titles.
 - **Inline text:** pass \`render={<span />}\` for text inside a line, or another element such as \`<time />\`.
 - **Accessibility:** \`muted\` meets text contrast on the background and card colours; don't use it for essential information on coloured fills.
-- **Do** use \`tabular\` for numbers that sit in columns or change while you watch (totals, timers).
+- **Do** use \`tabular\` for numbers that sit in columns or change while you watch (totals, timers), and \`mono\` for code-like values (IDs, keys, file names).
 - **Don't** use Text for headings by making it large; use \`Heading\`.
 `;
 
@@ -30,6 +30,7 @@ const meta = {
     size: { control: 'inline-radio', options: TEXT_SIZES },
     tone: { control: 'inline-radio', options: TEXT_TONES },
     tabular: { control: 'boolean' },
+    mono: { control: 'boolean' },
     animation: { control: 'inline-radio', options: TEXT_ANIMATIONS },
   },
   parameters: { docs: { description: { component: usage } } },
@@ -89,6 +90,33 @@ export const Tabular: Story = {
       .filter((el) => el.hasAttribute('data-tabular'));
 
     await expect(tabular).toHaveLength(3);
+  },
+};
+
+/** `mono` sets code-like values in the monospace font; pair it with `render={<code />}` when the text is code. */
+export const Mono: Story = {
+  render: (args) => (
+    <Flex direction="column" gap="2xs">
+      <Text {...args} size="sm" tone="muted">
+        API key
+      </Text>
+      <Text {...args} mono>
+        pk_live_51HxQ2eKb8
+      </Text>
+      <Text {...args} tone="muted">
+        Run{' '}
+        <Text {...args} render={<code />} mono tone="default">
+          pnpm nx build forge-ui
+        </Text>{' '}
+        to build the package.
+      </Text>
+    </Flex>
+  ),
+  play: async ({ canvasElement }) => {
+    const command = within(canvasElement).getByText('pnpm nx build forge-ui');
+
+    await expect(command.tagName).toBe('CODE');
+    await expect(command).toHaveAttribute('data-mono');
   },
 };
 

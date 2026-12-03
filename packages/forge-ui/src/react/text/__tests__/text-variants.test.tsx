@@ -41,4 +41,18 @@ describe('text variants', () => {
       screen.getByTestId('proportional').hasAttribute('data-tabular'),
     ).toBe(false);
   });
+
+  it('sets data-mono only when mono', () => {
+    render(
+      <>
+        <Text data-testid="mono" mono>
+          pk_live_51H
+        </Text>
+        <Text data-testid="sans">pk_live_51H</Text>
+      </>,
+    );
+
+    expect(screen.getByTestId('mono').hasAttribute('data-mono')).toBe(true);
+    expect(screen.getByTestId('sans').hasAttribute('data-mono')).toBe(false);
+  });
 });
