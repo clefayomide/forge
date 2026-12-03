@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 
 import * as icons from './index.ts';
+import { isIconExport } from './is-icon-export.ts';
 
 const usage = `
 Every icon Forge uses, in one place. Components, stories and apps import them from \`@victorolorunfemi/forge-ui/icons\` instead of writing their own \`<svg>\`.
@@ -11,13 +12,13 @@ Every icon Forge uses, in one place. Components, stories and apps import them fr
 - **Server code:** icons use no hooks, so they render in server components.
 `;
 
-const allIcons = Object.entries(icons);
+const allIcons = Object.entries(icons).filter(isIconExport);
 
 const meta = {
   title: 'Foundations/Icons',
-  component: icons.PlusIcon,
+  component: icons.AddIcon,
   parameters: { docs: { description: { component: usage } } },
-} satisfies Meta<typeof icons.PlusIcon>;
+} satisfies Meta<typeof icons.AddIcon>;
 
 export default meta;
 
@@ -60,10 +61,10 @@ export const SizeAndColour: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
       {['0.875rem', '1rem', '1.5rem', '2rem'].map((fontSize) => (
-        <icons.PlusIcon key={fontSize} style={{ fontSize }} />
+        <icons.AddIcon key={fontSize} style={{ fontSize }} />
       ))}
       <span style={{ color: 'var(--forge-destructive)', fontSize: '1.5rem' }}>
-        <icons.XIcon />
+        <icons.CloseIcon />
       </span>
     </div>
   ),

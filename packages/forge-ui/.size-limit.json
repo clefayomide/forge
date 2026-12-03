@@ -6,9 +6,9 @@
     "gzip": true
   },
   {
-    "name": "PlusIcon",
+    "name": "AddIcon",
     "path": "dist/icons/index.js",
-    "import": "{ PlusIcon }",
+    "import": "{ AddIcon }",
     "gzip": true
   },
   {
