@@ -42,9 +42,11 @@ Add the `dark` class to `<html>`, or to any element whose subtree should render 
 
 - Components only use tokens (`var(--forge-…)`), never raw values.
 - To change a token for your app, redefine it in unlayered CSS, for example `:root { --forge-radius: 0.25rem; }`.
+- Spacing uses one scale, `--forge-space-1` to `--forge-space-8` in 0.25rem steps. See Foundations/Spacing.
 - New tokens go in `tokens.css`, in both `:root` and `.dark`, with a name that describes their purpose.
-- The token tests check four things:
+- The token tests check five things:
   - every colour token exists in both modes;
   - contrast;
   - no raw colours appear outside `tokens.css`;
   - every `var(--forge-…)` that's used is defined.
+  - the spacing scale stays in 0.25rem steps.

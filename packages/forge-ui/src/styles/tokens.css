@@ -2,8 +2,8 @@
  * Forge design tokens.
  *
  * Colour and elevation tokens are mode-dependent: each one is defined in
- * both `:root` (light) and `.dark`. Scale tokens (radius, type, motion,
- * focus ring, state) are mode-independent and live only in `:root`.
+ * both `:root` (light) and `.dark`. Scale tokens (radius, type, spacing,
+ * motion, focus ring, state) are mode-independent and live only in `:root`.
  *
  * Text pairs follow the `--forge-x` / `--forge-x-foreground` convention so
  * the contrast test finds them automatically. Other pairs that must meet
@@ -32,6 +32,16 @@
     --forge-tracking-normal: -0.006em;
     --forge-tracking-heading: -0.02em;
     --forge-font-weight-heading: 600;
+
+    /* Spacing: a 4px (0.25rem) scale for gaps, padding and margins */
+    --forge-space-1: 0.25rem;
+    --forge-space-2: 0.5rem;
+    --forge-space-3: 0.75rem;
+    --forge-space-4: 1rem;
+    --forge-space-5: 1.25rem;
+    --forge-space-6: 1.5rem;
+    --forge-space-7: 1.75rem;
+    --forge-space-8: 2rem;
 
     /* Focus ring: never removed, only restyled */
     --forge-ring-width: 2px;

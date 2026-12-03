@@ -102,7 +102,7 @@ For a button with only an icon, use `ButtonIcon` (see the `forge-button-icon` sk
 
 - `--forge-primary`, `--forge-secondary`, `--forge-destructive`, `--forge-accent` and their `-foreground` pairs: fills and text per variant
 - `--forge-border`: the outline variant's border
-- `--forge-button-height-{sm,md,lg}`, `--forge-button-padding-{sm,md,lg}`, `--forge-button-gap`, `--forge-button-font-weight`: size and spacing
+- `--forge-button-height-{sm,md,lg}`, `--forge-button-padding-{sm,md,lg}`, `--forge-button-gap`, `--forge-button-font-weight`: size and spacing (padding and gap are steps of `--forge-space-*`)
 - `--forge-button-icon-inset`: how much less padding the side with `startIcon` or `endIcon` gets
 - `--forge-button-hover-mix`: how much hover lightens or darkens the fill
 - `--forge-button-press-scale`, `--forge-button-lift-offset`, `--forge-button-shine-strength`: animation strength

@@ -97,6 +97,7 @@ Add the `dark` class to `<html>` (or to any element whose subtree should be dark
 ## Tokens and overrides
 
 - Use Forge tokens in app CSS instead of raw values: `color: var(--forge-muted-foreground);`.
+- Space with the spacing scale, `--forge-space-1` (0.25rem) to `--forge-space-8` (2rem) in 0.25rem steps: `gap: var(--forge-space-3);`, not `gap: 12px;`. The Spacing page in Storybook shows every step.
 - Change a token for the whole app from unlayered CSS: `:root { --forge-radius: 0.25rem; }`. Mode-dependent tokens (colours, shadows) must be overridden in both `:root` and `.dark`.
 - Override one instance with `className`; override every instance with a rule on its `forge-<component>` class.
 
