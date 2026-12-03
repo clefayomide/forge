@@ -36,6 +36,12 @@
     "gzip": true
   },
   {
+    "name": "Flex",
+    "path": "dist/react/index.js",
+    "import": "{ Flex }",
+    "gzip": true
+  },
+  {
     "name": "Heading",
     "path": "dist/react/index.js",
     "import": "{ Heading }",
