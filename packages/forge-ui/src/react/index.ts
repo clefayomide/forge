@@ -3,6 +3,7 @@ export { Button } from './button/index.ts';
 export { ButtonIcon } from './button-icon/index.ts';
 export { ButtonLink } from './button-link/index.ts';
 export { Flex } from './flex/index.ts';
+export { Grid } from './grid/index.ts';
 export { Heading } from './heading/index.ts';
 export { Text } from './text/index.ts';
 export type {
@@ -35,3 +36,10 @@ export type {
   FlexProps,
   FlexState,
 } from './flex/index.ts';
+export type {
+  GridAlign,
+  GridColumns,
+  GridJustify,
+  GridProps,
+  GridState,
+} from './grid/index.ts';

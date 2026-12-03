@@ -1,0 +1,142 @@
+/*
+ * Grid. Columns, gap and alignment are selected by data attributes
+ * (`data-columns`, `data-gap`, `data-align`, `data-justify`); with none of
+ * them it is one column. Gaps are named sizes of the spacing scale.
+ * Component tokens are mode-independent and can be overridden on `:root`.
+ */
+@layer forge {
+  :root {
+    /* The narrowest a column gets with columns="auto" */
+    --forge-grid-min-column-width: 15rem;
+  }
+
+  .forge-grid {
+    /* Set on every grid, so a nested grid never inherits its parent's count. */
+    --forge-grid-columns: 1;
+
+    display: grid;
+    grid-template-columns: repeat(var(--forge-grid-columns), minmax(0, 1fr));
+    min-inline-size: 0;
+  }
+
+  /* As a list (render={<ul />}), the layout replaces bullets and indent. */
+  .forge-grid:is(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Columns: a fixed count of equal columns, or as many as fit */
+  .forge-grid[data-columns='2'] {
+    --forge-grid-columns: 2;
+  }
+
+  .forge-grid[data-columns='3'] {
+    --forge-grid-columns: 3;
+  }
+
+  .forge-grid[data-columns='4'] {
+    --forge-grid-columns: 4;
+  }
+
+  .forge-grid[data-columns='5'] {
+    --forge-grid-columns: 5;
+  }
+
+  .forge-grid[data-columns='6'] {
+    --forge-grid-columns: 6;
+  }
+
+  .forge-grid[data-columns='7'] {
+    --forge-grid-columns: 7;
+  }
+
+  .forge-grid[data-columns='8'] {
+    --forge-grid-columns: 8;
+  }
+
+  .forge-grid[data-columns='9'] {
+    --forge-grid-columns: 9;
+  }
+
+  .forge-grid[data-columns='10'] {
+    --forge-grid-columns: 10;
+  }
+
+  .forge-grid[data-columns='11'] {
+    --forge-grid-columns: 11;
+  }
+
+  .forge-grid[data-columns='12'] {
+    --forge-grid-columns: 12;
+  }
+
+  .forge-grid[data-columns='auto'] {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(var(--forge-grid-min-column-width), 100%), 1fr)
+    );
+  }
+
+  /* Gap: one rule per named size of the spacing scale */
+  .forge-grid[data-gap='2xs'] {
+    gap: var(--forge-space-1);
+  }
+
+  .forge-grid[data-gap='xs'] {
+    gap: var(--forge-space-2);
+  }
+
+  .forge-grid[data-gap='sm'] {
+    gap: var(--forge-space-3);
+  }
+
+  .forge-grid[data-gap='md'] {
+    gap: var(--forge-space-4);
+  }
+
+  .forge-grid[data-gap='lg'] {
+    gap: var(--forge-space-5);
+  }
+
+  .forge-grid[data-gap='xl'] {
+    gap: var(--forge-space-6);
+  }
+
+  .forge-grid[data-gap='2xl'] {
+    gap: var(--forge-space-7);
+  }
+
+  .forge-grid[data-gap='3xl'] {
+    gap: var(--forge-space-8);
+  }
+
+  /* Alignment inside each cell (stretch is the default) */
+  .forge-grid[data-align='start'] {
+    align-items: start;
+  }
+
+  .forge-grid[data-align='center'] {
+    align-items: center;
+  }
+
+  .forge-grid[data-align='end'] {
+    align-items: end;
+  }
+
+  .forge-grid[data-align='baseline'] {
+    align-items: baseline;
+  }
+
+  .forge-grid[data-justify='start'] {
+    justify-items: start;
+  }
+
+  .forge-grid[data-justify='center'] {
+    justify-items: center;
+  }
+
+  .forge-grid[data-justify='end'] {
+    justify-items: end;
+  }
+}

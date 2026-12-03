@@ -10,7 +10,7 @@ import { Flex } from './flex.tsx';
 const usage = `
 Lays its children out in a row or a column, with a \`gap\` from the spacing scale. A \`<div>\` by default; pass \`render\` for a semantic element (\`<main />\`, \`<nav />\`, \`<ul />\`).
 
-- **When to use:** toolbars, button groups, stacks of form fields, headers with a title and actions. Grid (coming next) handles two-dimensional layouts.
+- **When to use:** toolbars, button groups, stacks of form fields, headers with a title and actions. Grid handles columns and two-dimensional layouts.
 - **Gap:** a named size of the spacing scale, from \`2xs\` (0.25rem) to \`3xl\` (2rem); \`md\` is 1rem. Space children with \`gap\`, never with margins on the children.
 - **Accessibility:** the \`-reverse\` directions change only what's on screen; screen readers and the Tab key still follow the source order. Use them only when both orders make sense.
 - **Don't** add a Flex just to wrap one child.
