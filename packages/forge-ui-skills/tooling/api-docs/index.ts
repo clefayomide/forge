@@ -24,25 +24,77 @@ function code(text: string): string {
   return `\`${text.replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim()}\``;
 }
 
-function typeOf(prop: PropItem): string {
+/**
+ * The members of every `as const` tuple of literals in the program's own
+ * files (`['sm', 'md', 'lg'] as const`), written as docgen writes union
+ * members (`"sm"`, `1`). Forge derives its unions from these tuples.
+ */
+function literalTuples(program: ts.Program): string[][] {
+  const tuples: string[][] = [];
+
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isAsExpression(node) &&
+      ts.isTypeReferenceNode(node.type) &&
+      node.type.typeName.getText() === 'const' &&
+      ts.isArrayLiteralExpression(node.expression)
+    ) {
+      const members = node.expression.elements.map((element) => {
+        if (ts.isStringLiteral(element)) return JSON.stringify(element.text);
+        if (ts.isNumericLiteral(element)) return element.text;
+        return undefined;
+      });
+
+      if (members.every((m) => m !== undefined)) tuples.push(members);
+    }
+
+    ts.forEachChild(node, visit);
+  };
+
+  for (const file of program.getSourceFiles()) {
+    if (!file.isDeclarationFile && !file.fileName.includes('/node_modules/')) {
+      visit(file);
+    }
+  }
+
+  return tuples;
+}
+
+/**
+ * TypeScript lists a union's members in the order it first met each value,
+ * so `"xs"` comes last when another tuple already used `"sm"`. A union with
+ * the same members as an `as const` tuple follows that tuple; other number
+ * unions are sorted; anything else is left as TypeScript gives it.
+ */
+function orderMembers(members: string[], tuples: string[][]): string[] {
+  const same = tuples.find(
+    (tuple) =>
+      tuple.length === members.length &&
+      members.every((member) => tuple.includes(member)),
+  );
+
+  if (same) return [...same];
+
+  if (members.every((m) => /^-?\d+(\.\d+)?$/.test(m))) {
+    return [...members].sort((a, b) => Number(a) - Number(b));
+  }
+
+  return members;
+}
+
+function typeOf(prop: PropItem, tuples: string[][]): string {
   const { name, value } = prop.type as { name: string; value?: unknown };
 
   if (name === 'enum' && Array.isArray(value)) {
     const members = (value as { value: string }[]).map((v) => v.value);
-    // TypeScript keeps number literal unions in an internal order
-    // (`5 | 3 | 4 | 1 | 2 | 6`), so those are sorted; string unions keep
-    // their declared order.
-    const numeric = members.every((m) => /^-?\d+(\.\d+)?$/.test(m));
 
-    return (
-      numeric ? members.sort((a, b) => Number(a) - Number(b)) : members
-    ).join(' | ');
+    return orderMembers(members, tuples).join(' | ');
   }
 
   return name;
 }
 
-function renderComponent(doc: ComponentDoc): string {
+function renderComponent(doc: ComponentDoc, tuples: string[][]): string {
   const props = Object.values(doc.props)
     .filter(isOwnProp)
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -67,7 +119,7 @@ function renderComponent(doc: ComponentDoc): string {
     const description = prop.description.replace(/\s*\n\s*/g, ' ').trim();
 
     lines.push(
-      `| ${name} | ${code(typeOf(prop))} | ${defaultValue} | ${description.replace(/\|/g, '\\|')} |`,
+      `| ${name} | ${code(typeOf(prop, tuples))} | ${defaultValue} | ${description.replace(/\|/g, '\\|')} |`,
     );
   }
 
@@ -98,6 +150,7 @@ function loadProgram(tsconfigPath: string): ts.Program {
 export function createApiSource(options: ApiSourceOptions): ApiSource {
   const program = loadProgram(options.tsconfigPath);
   const checker = program.getTypeChecker();
+  const tuples = literalTuples(program);
   const entry = program.getSourceFile(options.entry);
 
   if (entry === undefined) {
@@ -185,7 +238,7 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
           // PascalCase names are (hooks such as `useTheme` get a signature).
           const doc = /^[A-Z]/.test(name) ? docsByName.get(name) : undefined;
 
-          if (doc) return renderComponent(doc);
+          if (doc) return renderComponent(doc, tuples);
 
           const symbol = lookup(name);
 

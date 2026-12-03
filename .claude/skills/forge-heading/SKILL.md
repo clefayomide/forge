@@ -87,7 +87,7 @@ An entrance animation, played once when the heading mounts:
 - `--forge-text-lg` to `--forge-text-4xl`: the sizes `sm` to `2xl`
 - `--forge-font-weight-heading`, `--forge-leading-heading`, `--forge-tracking-heading`: weight, line height and letter spacing
 - `--forge-foreground`: the colour
-- `--forge-heading-slide-offset`, `--forge-heading-blur`, `--forge-duration-slow`, `--forge-ease-out`: the entrance animations
+- `--forge-entrance-offset`, `--forge-entrance-blur`, `--forge-duration-slow`, `--forge-ease-out`: the entrance animations (shared with Text)
 
 ## Do and don't
 
