@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react';
 
+import { Text } from '../../react/text/index.ts';
+
 import { AddIcon } from '../add-icon.tsx';
 
 describe('icon labelling', () => {
@@ -13,7 +15,9 @@ describe('icon labelling', () => {
   it('becomes an image named by aria-labelledby', () => {
     render(
       <>
-        <span id="label">Add item</span>
+        <Text id="label" render={<span />}>
+          Add item
+        </Text>
         <AddIcon aria-labelledby="label" />
       </>,
     );

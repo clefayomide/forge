@@ -19,7 +19,7 @@ import type { TokenSourceProps } from './types.ts';
 const modes = ['light', 'dark'] as const;
 
 const cell: CSSProperties = {
-  padding: '0.5rem 0.75rem',
+  padding: 'var(--forge-space-2) var(--forge-space-3)',
   borderBottom: '1px solid var(--forge-border)',
   textAlign: 'left',
   verticalAlign: 'middle',
@@ -33,13 +33,17 @@ const mono: CSSProperties = {
 function Swatch({ value }: { value: string }) {
   return (
     <span
-      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 'var(--forge-space-2)',
+      }}
     >
       <span
         aria-hidden="true"
         style={{
-          width: '2rem',
-          height: '2rem',
+          inlineSize: 'var(--forge-space-8)',
+          blockSize: 'var(--forge-space-8)',
           borderRadius: 'var(--forge-radius)',
           border: '1px solid var(--forge-border)',
           background: value,
@@ -127,11 +131,11 @@ export function ContrastTable({ tokensCss, pairsJson }: TokenSourceProps) {
               <span
                 style={{
                   display: 'inline-block',
-                  padding: '0.25rem 0.5rem',
+                  padding: 'var(--forge-space-1) var(--forge-space-2)',
                   borderRadius: 'var(--forge-radius)',
                   background: bg,
                   color: fg,
-                  fontWeight: 600,
+                  fontWeight: 'var(--forge-font-weight-heading)',
                 }}
               >
                 Aa

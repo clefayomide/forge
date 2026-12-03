@@ -12,6 +12,8 @@ import {
   BUTTON_SIZES,
   BUTTON_VARIANTS,
 } from '../button/constants.ts';
+import { Flex } from '../flex/index.ts';
+import { Text } from '../text/index.ts';
 
 import { ButtonIcon } from './button-icon.tsx';
 
@@ -86,12 +88,14 @@ export const Disabled: Story = {
 /** Named by a visible element elsewhere, through `aria-labelledby`. */
 export const LabelledBy: Story = {
   render: ({ onClick }) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-      <span id="menu-label">Menu</span>
+    <Flex align="center" gap="xs">
+      <Text id="menu-label" render={<span />}>
+        Menu
+      </Text>
       <ButtonIcon aria-labelledby="menu-label" onClick={onClick}>
         <MenuIcon />
       </ButtonIcon>
-    </div>
+    </Flex>
   ),
   play: async ({ canvasElement }) => {
     await expect(
@@ -103,7 +107,7 @@ export const LabelledBy: Story = {
 /** Hover or press each button. Under reduced motion only the colour and shadow change. */
 export const Animations: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: '0.75rem' }}>
+    <Flex gap="sm">
       {BUTTON_ANIMATIONS.map((animation) => (
         <ButtonIcon
           key={animation}
@@ -113,7 +117,7 @@ export const Animations: Story = {
           aria-label={animation}
         />
       ))}
-    </div>
+    </Flex>
   ),
   play: async ({ canvasElement }) => {
     const buttons = within(canvasElement).getAllByRole('button');
@@ -127,12 +131,9 @@ export const Animations: Story = {
 /** Every variant at every size; each stays square at its size's height. */
 export const Matrix: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <Flex direction="column" gap="sm">
       {BUTTON_SIZES.map((size) => (
-        <div
-          key={size}
-          style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}
-        >
+        <Flex key={size} gap="sm" align="center">
           {BUTTON_VARIANTS.map((variant) => (
             <ButtonIcon
               key={variant}
@@ -142,8 +143,8 @@ export const Matrix: Story = {
               aria-label={`${variant} ${size}`}
             />
           ))}
-        </div>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   ),
 };

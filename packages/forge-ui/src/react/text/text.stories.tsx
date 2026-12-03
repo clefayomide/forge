@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { expect, within } from 'storybook/test';
 
 import { Button } from '../button/index.ts';
+import { Flex } from '../flex/index.ts';
 import { Heading } from '../heading/index.ts';
 
 import { TEXT_ANIMATIONS, TEXT_SIZES, TEXT_TONES } from './constants.ts';
@@ -52,7 +53,7 @@ export const Muted: Story = { args: { tone: 'muted' } };
 /** Every size in both tones. */
 export const Matrix: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <Flex direction="column" gap="sm">
       {TEXT_SIZES.map((size) =>
         TEXT_TONES.map((tone) => (
           <Text key={`${size}-${tone}`} {...args} size={size} tone={tone}>
@@ -60,26 +61,16 @@ export const Matrix: Story = {
           </Text>
         )),
       )}
-    </div>
+    </Flex>
   ),
 };
 
 /** With `tabular`, digits share one width, so the amounts line up. */
 export const Tabular: Story = {
   render: (args) => (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'auto auto',
-        gap: '0.25rem 2rem',
-        justifyContent: 'start',
-      }}
-    >
+    <Flex gap="3xl">
       {[false, true].map((tabular) => (
-        <div
-          key={String(tabular)}
-          style={{ display: 'grid', justifyItems: 'end' }}
-        >
+        <Flex key={String(tabular)} direction="column" align="end" gap="2xs">
           <Text {...args} size="sm" tone="muted">
             {tabular ? 'tabular' : 'proportional'}
           </Text>
@@ -88,9 +79,9 @@ export const Tabular: Story = {
               {amount}
             </Text>
           ))}
-        </div>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   ),
   play: async ({ canvasElement }) => {
     const tabular = within(canvasElement)
@@ -104,7 +95,7 @@ export const Tabular: Story = {
 /** A heading with a muted description, and inline text through `render`. */
 export const WithHeading: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: '0.25rem', maxInlineSize: '32rem' }}>
+    <Flex direction="column" gap="2xs">
       <Heading level={2} size="md">
         Billing
       </Heading>
@@ -115,7 +106,7 @@ export const WithHeading: Story = {
         </Text>{' '}
         is due on 1 January.
       </Text>
-    </div>
+    </Flex>
   ),
   play: async ({ canvasElement }) => {
     const amount = within(canvasElement).getByText('$1,204.00');
@@ -130,7 +121,7 @@ export const Animations: Story = {
     const [run, setRun] = useState(0);
 
     return (
-      <div style={{ display: 'grid', gap: '0.75rem', justifyItems: 'start' }}>
+      <Flex direction="column" gap="sm" align="start">
         <Button variant="outline" size="sm" onClick={() => setRun(run + 1)}>
           Replay
         </Button>
@@ -139,7 +130,7 @@ export const Animations: Story = {
             {animation}
           </Text>
         ))}
-      </div>
+      </Flex>
     );
   },
   play: async ({ canvasElement }) => {

@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 
 import { axeViolations } from '../../../../tooling/axe/index.ts';
+import { Text } from '../../text/index.ts';
 
 import { Flex } from '../flex.tsx';
 
@@ -15,8 +16,8 @@ describe('flex accessibility', () => {
           </Flex>
         </Flex>
         <Flex justify="between" align="center" wrap>
-          <span>Plan</span>
-          <span>Pro</span>
+          <Text render={<span />}>Plan</Text>
+          <Text render={<span />}>Pro</Text>
         </Flex>
       </Flex>,
     );

@@ -7,6 +7,7 @@ import {
   BUTTON_SIZES,
   BUTTON_VARIANTS,
 } from '../button/constants.ts';
+import { Flex } from '../flex/index.ts';
 
 import { ButtonLink } from './button-link.tsx';
 
@@ -81,13 +82,13 @@ export const External: Story = {
 /** Hover or press each link. Under reduced motion only the colour and shadow change. */
 export const Animations: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+    <Flex gap="sm" wrap>
       {BUTTON_ANIMATIONS.map((animation) => (
         <ButtonLink key={animation} {...args} animation={animation}>
           {animation}
         </ButtonLink>
       ))}
-    </div>
+    </Flex>
   ),
   play: async ({ canvasElement }) => {
     const links = within(canvasElement).getAllByRole('link');
@@ -101,19 +102,16 @@ export const Animations: Story = {
 /** Every variant at every size; it should match Button exactly. */
 export const Matrix: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <Flex direction="column" gap="sm">
       {BUTTON_SIZES.map((size) => (
-        <div
-          key={size}
-          style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}
-        >
+        <Flex key={size} gap="sm" align="center">
           {BUTTON_VARIANTS.map((variant) => (
             <ButtonLink key={variant} {...args} variant={variant} size={size}>
               {variant}
             </ButtonLink>
           ))}
-        </div>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   ),
 };

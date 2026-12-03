@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 
 import { CloseIcon } from '../../../icons/index.ts';
+import { Text } from '../../text/index.ts';
 
 import { ButtonIcon } from '../button-icon.tsx';
 
@@ -24,7 +25,9 @@ describe('button icon defaults', () => {
   it('can be named by another element', () => {
     render(
       <>
-        <span id="close-label">Close dialog</span>
+        <Text id="close-label" render={<span />}>
+          Close dialog
+        </Text>
         <ButtonIcon aria-labelledby="close-label">
           <CloseIcon />
         </ButtonIcon>
