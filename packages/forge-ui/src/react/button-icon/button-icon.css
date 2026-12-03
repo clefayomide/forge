@@ -1,0 +1,19 @@
+/*
+ * ButtonIcon. It renders a Button, so it has the `forge-button` class and
+ * every Button style and token; this only makes it square, sized to the
+ * button height of its `data-size`.
+ */
+@layer forge {
+  .forge-button-icon {
+    inline-size: var(--forge-button-height-md);
+    padding-inline: 0;
+
+    &[data-size='sm'] {
+      inline-size: var(--forge-button-height-sm);
+    }
+
+    &[data-size='lg'] {
+      inline-size: var(--forge-button-height-lg);
+    }
+  }
+}

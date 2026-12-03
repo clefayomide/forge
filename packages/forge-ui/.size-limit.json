@@ -24,6 +24,12 @@
     "gzip": true
   },
   {
+    "name": "ButtonIcon",
+    "path": "dist/react/index.js",
+    "import": "{ ButtonIcon }",
+    "gzip": true
+  },
+  {
     "name": "Base UI Button (peer, for reference)",
     "path": "node_modules/@base-ui/react/button/index.mjs",
     "import": "{ Button }",

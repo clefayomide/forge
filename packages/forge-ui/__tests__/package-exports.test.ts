@@ -25,6 +25,7 @@ describe('package exports', () => {
   it.each([
     '../src/react/index.ts',
     '../src/react/button/index.ts',
+    '../src/react/button-icon/index.ts',
     '../src/icons/index.ts',
     '../src/utils/index.ts',
   ])('loads %s', async (entry) => {
