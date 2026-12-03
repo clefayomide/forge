@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 
 import { axeViolations } from '../../../../tooling/axe/index.ts';
+import { Text } from '../../text/index.ts';
 
 import { Grid } from '../grid.tsx';
 
@@ -14,8 +15,8 @@ describe('grid accessibility', () => {
           <li>Enterprise</li>
         </Grid>
         <Grid columns={2} gap="xs" justify="center">
-          <span>Monthly</span>
-          <span>Yearly</span>
+          <Text render={<span />}>Monthly</Text>
+          <Text render={<span />}>Yearly</Text>
         </Grid>
       </Grid>,
     );

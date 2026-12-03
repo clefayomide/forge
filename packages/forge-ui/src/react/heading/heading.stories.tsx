@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { expect, within } from 'storybook/test';
 
 import { Button } from '../button/index.ts';
+import { Flex } from '../flex/index.ts';
+import { Grid } from '../grid/index.ts';
 
 import {
   HEADING_ANIMATIONS,
@@ -47,13 +49,13 @@ export const Default: Story = {
 /** Each level at its default size. */
 export const Levels: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <Flex direction="column" gap="sm">
       {HEADING_LEVELS.map((level) => (
         <Heading key={level} {...args} level={level}>
           Level {level}
         </Heading>
       ))}
-    </div>
+    </Flex>
   ),
   play: async ({ canvasElement }) => {
     const headings = within(canvasElement).getAllByRole('heading');
@@ -67,17 +69,17 @@ export const Levels: Story = {
 /** Every size, all level 2: the size changes the look, not the outline. */
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <Flex direction="column" gap="sm">
       {HEADING_SIZES.map((size) => (
         <Heading key={size} {...args} level={2} size={size}>
           Size {size}
         </Heading>
       ))}
-    </div>
+    </Flex>
   ),
 };
 
-/** A long heading wraps with balanced lines. */
+/** A long heading in a half-width column wraps with balanced lines. */
 export const LongTitle: Story = {
   args: {
     level: 1,
@@ -85,9 +87,9 @@ export const LongTitle: Story = {
       'Everything you need to manage billing, invoices and payment methods',
   },
   render: (args) => (
-    <div style={{ maxInlineSize: '28rem' }}>
+    <Grid columns={2}>
       <Heading {...args} />
-    </div>
+    </Grid>
   ),
 };
 
@@ -97,7 +99,7 @@ export const Animations: Story = {
     const [run, setRun] = useState(0);
 
     return (
-      <div style={{ display: 'grid', gap: '0.75rem', justifyItems: 'start' }}>
+      <Flex direction="column" gap="sm" align="start">
         <Button variant="outline" size="sm" onClick={() => setRun(run + 1)}>
           Replay
         </Button>
@@ -111,7 +113,7 @@ export const Animations: Story = {
             {animation}
           </Heading>
         ))}
-      </div>
+      </Flex>
     );
   },
   play: async ({ canvasElement }) => {

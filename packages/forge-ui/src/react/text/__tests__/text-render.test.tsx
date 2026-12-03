@@ -5,12 +5,12 @@ import { Text } from '../text.tsx';
 describe('text render', () => {
   it('renders as another element and keeps the styling', () => {
     render(
-      <p>
+      <Text>
         Total:{' '}
         <Text data-testid="amount" tabular render={<span />}>
           $1,204.00
         </Text>
-      </p>,
+      </Text>,
     );
     const amount = screen.getByTestId('amount');
 

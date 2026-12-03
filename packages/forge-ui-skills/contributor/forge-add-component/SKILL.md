@@ -86,6 +86,8 @@ Follow `frontend-testing`: one behaviour per file with exactly one `describe` bl
 
 Autodocs, typed controls, one story per variant, size and state, an `Animations` story, and `play` functions for interactions. Add short usage notes: when to use it, accessibility, and one do and one don't. Check the a11y panel in both modes. The `test` target (and CI) runs every story with its `play` function and an axe check (`__tests__/storybook-play-functions.test.tsx`, happy-dom, no CSS), so a play function must not depend on layout or styles.
 
+Build stories with Forge itself: Flex and Grid for layout, Text and Heading for copy, and their props for spacing, never a `div`, a `span` or an inline `style` (`__tests__/stories-use-forge-components.test.ts` enforces this). Native elements appear only as a `render` target (`render={<ul />}`) and the list items inside it. In tests, keep a native element when it is what the test is about (an `<li>` in a list, an `<a>` passed to `render`); use Forge components for the scaffolding around it (`<Flex render={<main />}>` for a landmark, `<Text id="label" render={<span />}>` for a label).
+
 ## 10. Component skill
 
 Create `packages/forge-ui-skills/skills/forge-<name>/SKILL.md` from [the template](references/component-skill.md), then run `pnpm nx run forge-ui-skills:generate-api` to fill the API section. Never edit between the API markers by hand. Keep the skill under about 150 lines.

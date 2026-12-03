@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { AddIcon, NextIcon } from '../../icons/index.ts';
+import { Flex } from '../flex/index.ts';
 
 import { Button } from './button.tsx';
 import {
@@ -119,13 +120,13 @@ export const EndIcon: Story = {
 /** Hover or press each button. Under reduced motion only the colour and shadow change. */
 export const Animations: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+    <Flex gap="sm" wrap>
       {BUTTON_ANIMATIONS.map((animation) => (
         <Button key={animation} {...args} animation={animation}>
           {animation}
         </Button>
       ))}
-    </div>
+    </Flex>
   ),
   play: async ({ canvasElement }) => {
     const buttons = within(canvasElement).getAllByRole('button');
@@ -139,19 +140,16 @@ export const Animations: Story = {
 /** Every variant at every size, to compare in light and dark mode. */
 export const Matrix: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <Flex direction="column" gap="sm">
       {BUTTON_SIZES.map((size) => (
-        <div
-          key={size}
-          style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}
-        >
+        <Flex key={size} gap="sm" align="center">
           {BUTTON_VARIANTS.map((variant) => (
             <Button key={variant} {...args} variant={variant} size={size}>
               {variant}
             </Button>
           ))}
-        </div>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   ),
 };

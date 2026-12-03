@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 
+import { Flex } from '../react/flex/index.ts';
+import { Grid } from '../react/grid/index.ts';
+import { TEXT_SIZES } from '../react/text/constants.ts';
+import { Text } from '../react/text/index.ts';
+
 import * as icons from './index.ts';
 import { isIconExport } from './is-icon-export.ts';
 
@@ -24,28 +29,27 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Every icon at text size, with its import name. */
+/** Every icon at the `lg` text size, with its import name. */
 export const Gallery: Story = {
   render: () => (
-    <ul
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(8rem, 1fr))',
-        gap: '1rem',
-        padding: 0,
-        listStyle: 'none',
-      }}
-    >
+    <Grid render={<ul />} columns="auto" gap="md">
       {allIcons.map(([name, Icon]) => (
-        <li
+        <Flex
           key={name}
-          style={{ display: 'grid', justifyItems: 'center', gap: '0.5rem' }}
+          render={<li />}
+          direction="column"
+          align="center"
+          gap="xs"
         >
-          <Icon style={{ fontSize: '1.5rem' }} />
-          <code>{name}</code>
-        </li>
+          <Text render={<span />} size="lg">
+            <Icon />
+          </Text>
+          <Text render={<code />} size="sm">
+            {name}
+          </Text>
+        </Flex>
       ))}
-    </ul>
+    </Grid>
   ),
   play: async ({ canvasElement }) => {
     const names = [...canvasElement.querySelectorAll('code')].map(
@@ -56,17 +60,19 @@ export const Gallery: Story = {
   },
 };
 
-/** Icons scale with font size and take the text colour. */
+/** Icons scale with the font size and take the text colour: each Text size, then muted. */
 export const SizeAndColour: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-      {['0.875rem', '1rem', '1.5rem', '2rem'].map((fontSize) => (
-        <icons.AddIcon key={fontSize} style={{ fontSize }} />
+    <Flex align="center" gap="md">
+      {TEXT_SIZES.map((size) => (
+        <Text key={size} render={<span />} size={size}>
+          <icons.AddIcon />
+        </Text>
       ))}
-      <span style={{ color: 'var(--forge-destructive)', fontSize: '1.5rem' }}>
+      <Text render={<span />} size="lg" tone="muted">
         <icons.CloseIcon />
-      </span>
-    </div>
+      </Text>
+    </Flex>
   ),
 };
 
