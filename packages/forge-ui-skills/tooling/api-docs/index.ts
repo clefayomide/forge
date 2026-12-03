@@ -28,7 +28,15 @@ function typeOf(prop: PropItem): string {
   const { name, value } = prop.type as { name: string; value?: unknown };
 
   if (name === 'enum' && Array.isArray(value)) {
-    return (value as { value: string }[]).map((v) => v.value).join(' | ');
+    const members = (value as { value: string }[]).map((v) => v.value);
+    // TypeScript keeps number literal unions in an internal order
+    // (`5 | 3 | 4 | 1 | 2 | 6`), so those are sorted; string unions keep
+    // their declared order.
+    const numeric = members.every((m) => /^-?\d+(\.\d+)?$/.test(m));
+
+    return (
+      numeric ? members.sort((a, b) => Number(a) - Number(b)) : members
+    ).join(' | ');
   }
 
   return name;
