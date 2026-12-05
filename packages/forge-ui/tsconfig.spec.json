@@ -11,6 +11,7 @@
   "include": [
     "vite.config.mts",
     "vitest.react18.config.mts",
+    "vitest.build.config.mts",
     ".storybook/preview.ts",
     "src/**/__tests__/**/*",
     "__tests__/**/*",

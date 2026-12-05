@@ -25,6 +25,7 @@ catalog:
   '@types/react-dom': ^19.0.0
   axe-core: 4.14.1
   culori: 4.0.2
+  esbuild: 0.28.2
   react: ^19.0.0
   # React 18 under another name, only for the test-react18 run.
   react-18: npm:react@18.3.1

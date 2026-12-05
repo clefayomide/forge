@@ -4,6 +4,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import * as path from 'node:path';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+import { configDefaults } from 'vitest/config';
 
 // Bare specifiers that must never be bundled into Forge (peers and their subpaths).
 const external = [/^react($|\/)/, /^react-dom($|\/)/, /^@base-ui\/react($|\/)/];
@@ -69,6 +70,8 @@ export default defineConfig(() => ({
       'docs/**/__tests__/**/*.test.{ts,tsx}',
       'tooling/**/__tests__/**/*.test.ts',
     ],
+    // Checks on dist/ run in `test-build` (vitest.build.config.mts), after a build.
+    exclude: [...configDefaults.exclude, '__tests__/build-output-*.test.ts'],
     reporters: ['default'],
     coverage: {
       reportsDirectory: './test-output/vitest/coverage',
