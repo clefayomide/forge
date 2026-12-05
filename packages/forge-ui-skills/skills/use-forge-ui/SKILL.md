@@ -39,12 +39,13 @@ CSS outside any layer beats CSS inside a layer, so a `className` or an app rule 
 
 ## Imports
 
-| Path                                    | Contents                                                     |
-| --------------------------------------- | ------------------------------------------------------------ |
-| `@victorolorunfemi/forge-ui/react`      | Components and hooks (client modules, marked `'use client'`) |
-| `@victorolorunfemi/forge-ui/icons`      | Icons such as `AddIcon` and `CloseIcon`, safe in server code |
-| `@victorolorunfemi/forge-ui/utils`      | Pure utilities such as `cn`, safe in server code             |
-| `@victorolorunfemi/forge-ui/styles.css` | Tokens and every component's styles                          |
+| Path                                      | Contents                                                         |
+| ----------------------------------------- | ---------------------------------------------------------------- |
+| `@victorolorunfemi/forge-ui/react`        | Components and hooks (client modules, marked `'use client'`)     |
+| `@victorolorunfemi/forge-ui/icons`        | Icons such as `AddIcon` and `CloseIcon`, safe in server code     |
+| `@victorolorunfemi/forge-ui/utils`        | Pure utilities such as `cn`, safe in server code                 |
+| `@victorolorunfemi/forge-ui/theme-script` | `getThemeScript`, the no-flash theme script, safe in server code |
+| `@victorolorunfemi/forge-ui/styles.css`   | Tokens and every component's styles                              |
 
 Import components from `/react`; unused components are tree-shaken. Per-component subpaths (`/react/<component>`) are listed in each component's skill.
 
@@ -92,7 +93,10 @@ export const UploadIcon = createIcon(
 
 ## Dark mode
 
-Add the `dark` class to `<html>` (or to any element whose subtree should be dark). Every colour token is redefined under `.dark`, so components follow automatically. Check every UI change in both modes.
+Every colour token is redefined under the `dark` class, so components follow it automatically. Check every UI change in both modes.
+
+- To let users choose light, dark or system, wrap the app in `ThemeProvider` and read or change the theme with `useTheme()`. In a server-rendered app, also render `getThemeScript()` (from `/theme-script`) first in `<head>` and add `suppressHydrationWarning` to `<html>`. The `forge-theme-provider` skill has the setup.
+- For a fixed mode, add the `dark` class to `<html>` yourself (or to any element whose subtree should be dark).
 
 ## Tokens and overrides
 

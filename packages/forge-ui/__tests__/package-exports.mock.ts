@@ -22,6 +22,7 @@ export const SOURCE_ENTRIES = [
   ...componentEntries,
   'icons/index.ts',
   'utils/index.ts',
+  'theme-script/index.ts',
 ];
 
 export const SRC_DIR = srcDir;

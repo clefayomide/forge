@@ -44,6 +44,7 @@ export default defineConfig(() => ({
         ...componentEntries,
         'icons/index': 'src/icons/index.ts',
         'utils/index': 'src/utils/index.ts',
+        'theme-script/index': 'src/theme-script/index.ts',
         styles: 'src/styles/index.css',
       },
       formats: ['es' as const],

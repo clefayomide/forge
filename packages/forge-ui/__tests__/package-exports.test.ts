@@ -21,6 +21,7 @@ describe('package exports', () => {
       './react/*',
       './icons',
       './utils',
+      './theme-script',
       './styles.css',
     ]);
   });
