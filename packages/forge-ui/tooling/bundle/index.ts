@@ -27,18 +27,7 @@ export function assertBuilt(): void {
  * that contributed bytes. Files that were read but dropped are not listed.
  */
 export async function bundle(source: string): Promise<BundleContents> {
-  const result = await build({
-    stdin: { contents: source, resolveDir: PACKAGE_DIR, loader: 'js' },
-    absWorkingDir: PACKAGE_DIR,
-    bundle: true,
-    minify: true,
-    write: false,
-    format: 'esm',
-    platform: 'browser',
-    external: ['react', 'react-dom'],
-    metafile: true,
-    logLevel: 'silent',
-  });
+  const result = await buildSource(source);
   const [output] = Object.values(result.metafile.outputs);
   const inputs = Object.entries(output?.inputs ?? {})
     .filter(([, input]) => input.bytesInOutput > 0)
@@ -55,6 +44,38 @@ export async function bundle(source: string): Promise<BundleContents> {
       .filter((part) => !SHARED_BASE_UI.has(part))
       .sort(),
   };
+}
+
+/**
+ * The packages `source` still imports after bundling, such as `react`: the
+ * peers an app must provide for it. Empty when it needs none.
+ */
+export async function externalImports(source: string): Promise<string[]> {
+  const result = await buildSource(source);
+  const [output] = Object.values(result.metafile.outputs);
+
+  return [
+    ...new Set(
+      (output?.imports ?? [])
+        .filter((entry) => entry.external)
+        .map((entry) => entry.path),
+    ),
+  ].sort();
+}
+
+function buildSource(source: string) {
+  return build({
+    stdin: { contents: source, resolveDir: PACKAGE_DIR, loader: 'js' },
+    absWorkingDir: PACKAGE_DIR,
+    bundle: true,
+    minify: true,
+    write: false,
+    format: 'esm',
+    platform: 'browser',
+    external: ['react', 'react-dom'],
+    metafile: true,
+    logLevel: 'silent',
+  });
 }
 
 /** Every value exported by a built entry (relative to `dist/`). */

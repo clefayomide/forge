@@ -28,6 +28,11 @@
       "types": "./dist/utils/index.d.ts",
       "import": "./dist/utils/index.js"
     },
+    "./theme-script": {
+      "@victorolorunfemi/source": "./src/theme-script/index.ts",
+      "types": "./dist/theme-script/index.d.ts",
+      "import": "./dist/theme-script/index.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "files": [

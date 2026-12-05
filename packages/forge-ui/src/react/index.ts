@@ -6,6 +6,7 @@ export { Flex } from './flex/index.ts';
 export { Grid } from './grid/index.ts';
 export { Heading } from './heading/index.ts';
 export { Text } from './text/index.ts';
+export { ThemeProvider, useTheme } from './theme-provider/index.ts';
 export type {
   ButtonAnimation,
   ButtonProps,
@@ -43,3 +44,10 @@ export type {
   GridProps,
   GridState,
 } from './grid/index.ts';
+export type {
+  ResolvedTheme,
+  Theme,
+  ThemeConfig,
+  ThemeProviderProps,
+  UseThemeResult,
+} from './theme-provider/index.ts';

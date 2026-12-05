@@ -36,7 +36,7 @@ All Forge rules live in the `forge` layer. CSS outside any layer beats CSS insid
 
 ## Dark mode
 
-Add the `dark` class to `<html>`, or to any element whose subtree should render in dark mode. Every colour token is redefined under `.dark`.
+Every colour token is redefined under the `dark` class. Wrap the app in `ThemeProvider` to let users choose light, dark or system (see Components/ThemeProvider); in a server-rendered app, also render `getThemeScript()` from `/theme-script` first in `<head>`, so the page never flashes the wrong theme. For a fixed mode, add the `dark` class to `<html>` yourself, or to any element whose subtree should render in dark mode.
 
 ## Tokens
 

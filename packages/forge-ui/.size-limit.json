@@ -70,11 +70,25 @@
     "limit": "375 B"
   },
   {
+    "name": "ThemeProvider + useTheme",
+    "path": "dist/react/index.js",
+    "import": "{ ThemeProvider, useTheme }",
+    "gzip": true,
+    "limit": "1125 B"
+  },
+  {
     "name": "Whole barrel",
     "path": "dist/react/index.js",
     "import": "*",
     "gzip": true,
-    "limit": "1300 B"
+    "limit": "2375 B"
+  },
+  {
+    "name": "getThemeScript",
+    "path": "dist/theme-script/index.js",
+    "import": "{ getThemeScript }",
+    "gzip": true,
+    "limit": "675 B"
   },
   {
     "name": "Base UI useRender (peer, for reference)",
