@@ -8,6 +8,7 @@ export { Heading } from './heading/index.ts';
 export { Input } from './input/index.ts';
 export { Label } from './label/index.ts';
 export { ModeToggle } from './mode-toggle/index.ts';
+export { PasswordInput } from './password-input/index.ts';
 export { Text } from './text/index.ts';
 export { ThemeProvider, useTheme } from './theme-provider/index.ts';
 export type {
@@ -33,6 +34,10 @@ export type {
   InputSize,
   InputState,
 } from './input/index.ts';
+export type {
+  PasswordInputLabels,
+  PasswordInputProps,
+} from './password-input/index.ts';
 export type {
   TextAnimation,
   TextProps,
