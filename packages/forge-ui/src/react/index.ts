@@ -5,6 +5,7 @@ export { ButtonLink } from './button-link/index.ts';
 export { Flex } from './flex/index.ts';
 export { Grid } from './grid/index.ts';
 export { Heading } from './heading/index.ts';
+export { Label } from './label/index.ts';
 export { ModeToggle } from './mode-toggle/index.ts';
 export { Text } from './text/index.ts';
 export { ThemeProvider, useTheme } from './theme-provider/index.ts';
@@ -24,6 +25,7 @@ export type {
   HeadingSize,
   HeadingState,
 } from './heading/index.ts';
+export type { LabelAnimation, LabelProps, LabelState } from './label/index.ts';
 export type {
   TextAnimation,
   TextProps,

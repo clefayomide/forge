@@ -19,6 +19,7 @@ export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
     icons: ['DarkModeIcon', 'LightModeIcon', 'SystemModeIcon'],
   },
   Text: { uses: [], baseUiParts: ['use-render'] },
+  Label: { uses: [], baseUiParts: ['use-render'] },
   ThemeProvider: { uses: [], baseUiParts: [] },
   useTheme: { uses: [], baseUiParts: [] },
 };

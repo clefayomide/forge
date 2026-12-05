@@ -84,7 +84,7 @@ Code-like values in the monospace font; add `render={<code />}` when the text is
 
 - Text has no margin; spacing belongs to the layout around it (a `gap` or the parent's padding).
 - Pair it with `Heading`: a heading followed by `<Text tone="muted">` is the standard title and description.
-- `render` changes the element: `<span />` inside a line, `<time />` for dates, `<label />` only until Forge has a Label. `className` and `render` functions receive `{ size, tone, tabular, mono, animation }`.
+- `render` changes the element: `<span />` inside a line, `<time />` for dates, never `<label />` (use `Label`). `className` and `render` functions receive `{ size, tone, tabular, mono, animation }`.
 
 ## Accessibility
 

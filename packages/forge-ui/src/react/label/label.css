@@ -1,0 +1,39 @@
+/*
+ * Label. The disabled look is selected by `data-disabled` and the entrance
+ * motion by `data-animation`. The entrance keyframes are shared
+ * (`styles/motion.css`). It stays inline text, not flex, so text, links and
+ * spans inside it flow and wrap as one sentence; a wrapped control brings its
+ * own spacing.
+ */
+@layer forge {
+  :root {
+    --forge-label-font-weight: 500;
+  }
+
+  .forge-label {
+    color: var(--forge-foreground);
+    font-family: inherit;
+    font-size: var(--forge-text-base);
+    font-weight: var(--forge-label-font-weight);
+    line-height: var(--forge-leading-normal);
+    letter-spacing: var(--forge-tracking-normal);
+  }
+
+  .forge-label[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--forge-opacity-disabled);
+  }
+
+  /* Entrance animation (opt-in through the `animation` prop), played once on mount */
+  .forge-label[data-animation='fade-in'] {
+    animation: forge-fade-in var(--forge-duration-slow) var(--forge-ease-out)
+      both;
+  }
+
+  /* Reduced motion: the label is simply there. */
+  @media (prefers-reduced-motion: reduce) {
+    .forge-label[data-animation='fade-in'] {
+      animation: none;
+    }
+  }
+}
