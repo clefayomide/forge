@@ -63,6 +63,13 @@
     "limit": "375 B"
   },
   {
+    "name": "Input",
+    "path": "dist/react/index.js",
+    "import": "{ Input }",
+    "gzip": true,
+    "limit": "275 B"
+  },
+  {
     "name": "Text",
     "path": "dist/react/index.js",
     "import": "{ Text }",
@@ -117,6 +124,12 @@
     "gzip": true
   },
   {
+    "name": "Base UI Input (peer, for reference)",
+    "path": "node_modules/@base-ui/react/input/index.mjs",
+    "import": "{ Input }",
+    "gzip": true
+  },
+  {
     "name": "Base UI ToggleGroup + Toggle (peer, for reference)",
     "path": [
       "node_modules/@base-ui/react/toggle-group/index.mjs",
@@ -132,6 +145,6 @@
     "name": "styles.css",
     "path": "dist/styles.css",
     "gzip": true,
-    "limit": "3500 B"
+    "limit": "4075 B"
   }
 ]
