@@ -95,7 +95,7 @@ export const UploadIcon = createIcon(
 
 Every colour token is redefined under the `dark` class, so components follow it automatically. Check every UI change in both modes.
 
-- To let users choose light, dark or system, wrap the app in `ThemeProvider` and read or change the theme with `useTheme()`. In a server-rendered app, also render `getThemeScript()` (from `/theme-script`) first in `<head>` and add `suppressHydrationWarning` to `<html>`. The `forge-theme-provider` skill has the setup.
+- To let users choose light, dark or system, wrap the app in `ThemeProvider` and read or change the theme with `useTheme()`, or drop in `ModeToggle` for a ready-made light, system and dark switcher. In a server-rendered app, also render `getThemeScript()` (from `/theme-script`) first in `<head>` and add `suppressHydrationWarning` to `<html>`. The `forge-theme-provider` skill has the setup.
 - For a fixed mode, add the `dark` class to `<html>` yourself (or to any element whose subtree should be dark).
 
 ## Tokens and overrides
