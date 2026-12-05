@@ -44,7 +44,7 @@ export const Gallery: Story = {
           <Text render={<span />} size="lg">
             <Icon />
           </Text>
-          <Text render={<code />} size="sm">
+          <Text render={<code />} size="sm" mono>
             {name}
           </Text>
         </Flex>

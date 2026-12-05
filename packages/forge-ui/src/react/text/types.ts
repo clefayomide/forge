@@ -16,6 +16,7 @@ export type TextState = {
   size: TextSize;
   tone: TextTone;
   tabular: boolean;
+  mono: boolean;
   animation: TextAnimation;
 };
 
@@ -41,6 +42,13 @@ export interface TextProps extends Omit<
    * @default false
    */
   tabular?: boolean | undefined;
+  /**
+   * Sets the text in the monospace font, for code-like values such as IDs,
+   * keys, file names and commands. It changes only the font: pair it with
+   * `render={<code />}` when the text is code.
+   * @default false
+   */
+  mono?: boolean | undefined;
   /**
    * Opt-in entrance motion, played once when the text mounts: `fade-in`,
    * `slide-up` (fades in while rising) or `blur-in` (fades in from a blur).

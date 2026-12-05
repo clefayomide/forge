@@ -21,8 +21,9 @@ describe('text class and ref', () => {
         size="sm"
         tone="muted"
         tabular
+        mono
         className={(state) =>
-          `${state.size}-${state.tone}-${state.tabular ? 'tabular' : 'proportional'}`
+          `${state.size}-${state.tone}-${state.tabular ? 'tabular' : 'proportional'}-${state.mono ? 'mono' : 'sans'}`
         }
       >
         42
@@ -30,7 +31,7 @@ describe('text class and ref', () => {
     );
 
     expect(screen.getByTestId('text').className).toBe(
-      'forge-text sm-muted-tabular',
+      'forge-text sm-muted-tabular-mono',
     );
   });
 
