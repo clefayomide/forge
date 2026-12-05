@@ -77,7 +77,8 @@
     --forge-accent-foreground: oklch(0.25 0.01 260);
 
     --forge-border: oklch(0.92 0.005 260);
-    --forge-input: oklch(0.92 0.005 260);
+    /* L 0.92 -> 0.661: the smallest change reaching 3:1 against the background */
+    --forge-input: oklch(0.661 0.005 260);
     --forge-ring: oklch(0.55 0.19 275);
 
     --forge-brand: oklch(0.55 0.19 275);
@@ -115,7 +116,8 @@
     --forge-accent-foreground: oklch(0.97 0.003 260);
 
     --forge-border: oklch(1 0 0 / 9%);
-    --forge-input: oklch(1 0 0 / 13%);
+    /* 13% -> 34%: the smallest change reaching 3:1 against the background */
+    --forge-input: oklch(1 0 0 / 34%);
     --forge-ring: oklch(0.7 0.16 275);
 
     --forge-brand: oklch(0.7 0.16 275);

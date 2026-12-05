@@ -43,12 +43,12 @@ Also exported: the types `LabelProps`, `LabelState` and `LabelAnimation`.
 ## Usage
 
 ```tsx
-import { Label } from '@victorolorunfemi/forge-ui/react';
+import { Flex, Input, Label } from '@victorolorunfemi/forge-ui/react';
 // or, for the smallest import: '@victorolorunfemi/forge-ui/react/label'
 
 <Flex direction="column" gap="xs">
   <Label htmlFor="email">Email</Label>
-  <input id="email" type="email" />
+  <Input id="email" type="email" />
 </Flex>;
 ```
 
@@ -65,7 +65,7 @@ A hint below the control, linked with `aria-describedby`:
 ```tsx
 <Flex direction="column" gap="xs">
   <Label htmlFor="billing">Billing email</Label>
-  <input id="billing" type="email" aria-describedby="billing-hint" />
+  <Input id="billing" type="email" aria-describedby="billing-hint" />
   <Text id="billing-hint" size="sm" tone="muted">
     Invoices are sent to this address.
   </Text>

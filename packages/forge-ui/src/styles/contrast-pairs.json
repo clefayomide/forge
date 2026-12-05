@@ -22,6 +22,11 @@
       "min": 3
     },
     {
+      "foreground": "--forge-input",
+      "background": "--forge-background",
+      "min": 3
+    },
+    {
       "foreground": "--forge-destructive",
       "background": "--forge-background",
       "min": 3

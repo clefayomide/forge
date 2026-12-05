@@ -1,0 +1,166 @@
+/*
+ * Input. Sizes and animations are selected by data attributes (`data-size`,
+ * `data-animation`). Base UI sets `data-disabled` (`:disabled` covers a native
+ * `<fieldset disabled>`), and `data-invalid` inside
+ * a Field; outside one, `aria-invalid="true"` marks it invalid. Component
+ * tokens are mode-independent and can be overridden on `:root`.
+ */
+@layer forge {
+  :root {
+    /* Heights match Button's, so an input and a button line up in a row. */
+    --forge-input-height-sm: 2rem;
+    --forge-input-height-md: 2.25rem;
+    --forge-input-height-lg: 2.5rem;
+    --forge-input-padding-sm: var(--forge-space-2);
+    --forge-input-padding-md: var(--forge-space-3);
+    --forge-input-padding-lg: var(--forge-space-4);
+    --forge-input-file-gap: var(--forge-space-3);
+    --forge-input-file-font-weight: 500;
+    /* How far `shake` moves the input, and how wide `glow`'s halo is */
+    --forge-input-shake-offset: var(--forge-space-1);
+    --forge-input-glow-size: var(--forge-space-1);
+    --forge-input-glow-strength: 30%;
+  }
+
+  .forge-input {
+    /* The focus colour: the ring, or destructive when invalid. */
+    --forge-input-focus: var(--forge-ring);
+    /* Set per size below; the file picker centres its text with it. */
+    --forge-input-height: var(--forge-input-height-md);
+
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--forge-input-height);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--forge-input-padding-md);
+    border: 1px solid var(--forge-input);
+    border-radius: var(--forge-radius);
+    background-color: var(--forge-background);
+    color: var(--forge-foreground);
+    font-family: inherit;
+    font-size: var(--forge-text-base);
+    line-height: var(--forge-leading-normal);
+    letter-spacing: var(--forge-tracking-normal);
+    transition-property: border-color, box-shadow;
+    transition-duration: var(--forge-duration-fast);
+    transition-timing-function: var(--forge-ease-out);
+
+    &::placeholder {
+      color: var(--forge-muted-foreground);
+      opacity: 1;
+    }
+
+    /* A file picker doesn't centre its text vertically like a text input:
+       a line as tall as the inside of the box (minus the 1px borders) does. */
+    &[type='file'] {
+      line-height: calc(var(--forge-input-height) - 2px);
+    }
+
+    &::file-selector-button {
+      margin-inline-end: var(--forge-input-file-gap);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--forge-foreground);
+      font: inherit;
+      font-weight: var(--forge-input-file-font-weight);
+    }
+
+    &:focus-visible {
+      border-color: var(--forge-input-focus);
+      outline: var(--forge-ring-width) solid var(--forge-input-focus);
+      outline-offset: var(--forge-ring-offset);
+    }
+
+    &:is([data-invalid], [aria-invalid='true']) {
+      --forge-input-focus: var(--forge-destructive);
+
+      border-color: var(--forge-destructive);
+    }
+
+    /* `:disabled` also covers an input disabled by a native `<fieldset disabled>`,
+       which Base UI's `data-disabled` doesn't see. */
+    &:is([data-disabled], :disabled) {
+      cursor: not-allowed;
+      opacity: var(--forge-opacity-disabled);
+    }
+  }
+
+  /* Sizes (md is the default above) */
+  .forge-input[data-size='sm'] {
+    --forge-input-height: var(--forge-input-height-sm);
+
+    padding-inline: var(--forge-input-padding-sm);
+    font-size: var(--forge-text-sm);
+  }
+
+  .forge-input[data-size='lg'] {
+    --forge-input-height: var(--forge-input-height-lg);
+
+    padding-inline: var(--forge-input-padding-lg);
+  }
+
+  /* Animations (opt-in through the `animation` prop) */
+  .forge-input[data-animation='ring']:focus-visible {
+    animation: forge-input-ring var(--forge-duration-base) var(--forge-ease-out);
+  }
+
+  /* Plays when the input becomes invalid (the rule starts matching). */
+  .forge-input[data-animation='shake']:is(
+      [data-invalid],
+      [aria-invalid='true']
+    ) {
+    animation: forge-input-shake var(--forge-duration-slow)
+      var(--forge-ease-out);
+  }
+
+  .forge-input[data-animation='glow']:focus-visible {
+    box-shadow: 0 0 0 var(--forge-input-glow-size)
+      color-mix(
+        in oklab,
+        var(--forge-input-focus) var(--forge-input-glow-strength),
+        transparent
+      );
+    transition-duration: var(--forge-duration-base);
+  }
+
+  @keyframes forge-input-ring {
+    from {
+      outline-color: transparent;
+      outline-offset: 0;
+    }
+  }
+
+  @keyframes forge-input-shake {
+    20%,
+    60% {
+      transform: translateX(calc(var(--forge-input-shake-offset) * -1));
+    }
+
+    40%,
+    80% {
+      transform: translateX(var(--forge-input-shake-offset));
+    }
+  }
+
+  /* Reduced motion: no movement. The glow still shows, without fading in. */
+  @media (prefers-reduced-motion: reduce) {
+    .forge-input[data-animation='ring']:focus-visible {
+      animation: none;
+    }
+
+    .forge-input[data-animation='shake']:is(
+        [data-invalid],
+        [aria-invalid='true']
+      ) {
+      animation: none;
+    }
+
+    .forge-input[data-animation='glow']:focus-visible {
+      transition: none;
+    }
+  }
+}
