@@ -47,9 +47,12 @@ describe('build output tree-shaking', () => {
         `export { ${name} } from './dist/${entry}';`,
       );
       const folder = entry.replace(/index\.js$/, '');
+      const icons = expected?.icons ?? [];
       const allowed = [
         folder,
         ...(expected?.uses ?? []).map((used) => `react/${used}/`),
+        ...icons.map((icon) => `icons/${iconFileName(icon)}.js`),
+        ...(icons.length > 0 ? ['icons/create-icon.js'] : []),
         'internal/',
         'utils/',
       ];
