@@ -13,6 +13,7 @@ export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
   Grid: { uses: [], baseUiParts: ['use-render'] },
   Heading: { uses: [], baseUiParts: ['use-render'] },
   Text: { uses: [], baseUiParts: ['use-render'] },
+  Label: { uses: [], baseUiParts: ['use-render'] },
   ThemeProvider: { uses: [], baseUiParts: [] },
   useTheme: { uses: [], baseUiParts: [] },
 };

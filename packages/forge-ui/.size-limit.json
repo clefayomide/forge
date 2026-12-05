@@ -70,6 +70,13 @@
     "limit": "375 B"
   },
   {
+    "name": "Label",
+    "path": "dist/react/index.js",
+    "import": "{ Label }",
+    "gzip": true,
+    "limit": "450 B"
+  },
+  {
     "name": "ThemeProvider + useTheme",
     "path": "dist/react/index.js",
     "import": "{ ThemeProvider, useTheme }",
