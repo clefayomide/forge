@@ -84,11 +84,18 @@
     "limit": "1125 B"
   },
   {
+    "name": "ModeToggle",
+    "path": "dist/react/index.js",
+    "import": "{ ModeToggle }",
+    "gzip": true,
+    "limit": "1750 B"
+  },
+  {
     "name": "Whole barrel",
     "path": "dist/react/index.js",
     "import": "*",
     "gzip": true,
-    "limit": "2375 B"
+    "limit": "3700 B"
   },
   {
     "name": "getThemeScript",
@@ -110,9 +117,21 @@
     "gzip": true
   },
   {
+    "name": "Base UI ToggleGroup + Toggle (peer, for reference)",
+    "path": [
+      "node_modules/@base-ui/react/toggle-group/index.mjs",
+      "node_modules/@base-ui/react/toggle/index.mjs"
+    ],
+    "import": {
+      "node_modules/@base-ui/react/toggle-group/index.mjs": "{ ToggleGroup }",
+      "node_modules/@base-ui/react/toggle/index.mjs": "{ Toggle }"
+    },
+    "gzip": true
+  },
+  {
     "name": "styles.css",
     "path": "dist/styles.css",
     "gzip": true,
-    "limit": "3025 B"
+    "limit": "3500 B"
   }
 ]

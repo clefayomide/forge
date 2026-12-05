@@ -19,4 +19,6 @@ export interface ExpectedContents {
   readonly uses: readonly string[];
   /** The Base UI parts it is built on, sorted. */
   readonly baseUiParts: readonly string[];
+  /** Forge icons it shows (`DarkModeIcon`), if any. */
+  readonly icons?: readonly string[];
 }

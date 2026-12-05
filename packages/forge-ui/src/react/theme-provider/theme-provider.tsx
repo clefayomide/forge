@@ -10,17 +10,16 @@ import {
 } from 'react';
 
 import {
+  getSystemTheme,
+  subscribeToSystemTheme,
+} from '../../internal/system-theme/index.ts';
+import {
   DARK_CLASS,
   resolveThemeConfig,
   THEMES,
 } from '../../internal/theme/index.ts';
 
-import {
-  createThemeStore,
-  getServerSnapshot,
-  getSystemTheme,
-  subscribeToSystemTheme,
-} from './theme-store.ts';
+import { createThemeStore, getServerSnapshot } from './theme-store.ts';
 import type { ThemeProviderProps, UseThemeResult } from './types.ts';
 
 const ThemeContext = createContext<UseThemeResult | null>(null);

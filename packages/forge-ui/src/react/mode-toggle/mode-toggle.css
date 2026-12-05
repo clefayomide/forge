@@ -1,0 +1,157 @@
+/*
+ * ModeToggle. The group (`.forge-mode-toggle`) takes `data-size`,
+ * `data-animation` and Base UI's `data-orientation`; each button (`.forge-mode-toggle-item`) gets Base UI's
+ * `data-pressed` and `data-disabled`, and `data-chosen` once the user picks
+ * it. Component tokens are mode-independent and can be overridden on `:root`.
+ */
+@layer forge {
+  :root {
+    --forge-mode-toggle-height-sm: 2rem;
+    --forge-mode-toggle-height-md: 2.25rem;
+    --forge-mode-toggle-padding: var(--forge-space-1);
+    --forge-mode-toggle-gap: var(--forge-space-1);
+    --forge-mode-toggle-spin-angle: -180deg;
+    --forge-mode-toggle-reveal-duration: var(--forge-duration-slow);
+    /* Set on <html> by ModeToggle while a circle reveal runs */
+    --forge-mode-toggle-reveal-x: 50vw;
+    --forge-mode-toggle-reveal-y: 50vh;
+    --forge-mode-toggle-reveal-radius: 150vmax;
+  }
+
+  .forge-mode-toggle {
+    --forge-mode-toggle-height: var(--forge-mode-toggle-height-md);
+
+    /* A div is content-box by default; the height includes padding and border. */
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--forge-mode-toggle-gap);
+    block-size: var(--forge-mode-toggle-height);
+    padding: var(--forge-mode-toggle-padding);
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+    background-color: var(--forge-background);
+
+    &[data-size='sm'] {
+      --forge-mode-toggle-height: var(--forge-mode-toggle-height-sm);
+
+      font-size: var(--forge-text-sm);
+    }
+
+    /* Base UI sets data-orientation; vertical stacks the buttons. */
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+      block-size: auto;
+      inline-size: var(--forge-mode-toggle-height);
+    }
+  }
+
+  .forge-mode-toggle-item {
+    /* Square, filling the group's height inside its padding and border */
+    --forge-mode-toggle-item-size: calc(
+      var(--forge-mode-toggle-height) - 2 * var(--forge-mode-toggle-padding) -
+        2px
+    );
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--forge-mode-toggle-item-size);
+    block-size: var(--forge-mode-toggle-item-size);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--forge-radius) - var(--forge-mode-toggle-padding));
+    background-color: transparent;
+    color: var(--forge-muted-foreground);
+    font: inherit;
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--forge-duration-fast);
+    transition-timing-function: var(--forge-ease-out);
+
+    &:hover:not([data-disabled]) {
+      color: var(--forge-foreground);
+    }
+
+    &[data-pressed] {
+      background-color: var(--forge-accent);
+      color: var(--forge-accent-foreground);
+    }
+
+    &:focus-visible {
+      outline: var(--forge-ring-width) solid var(--forge-ring);
+      outline-offset: var(--forge-ring-offset);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: var(--forge-opacity-disabled);
+    }
+
+    & svg {
+      flex-shrink: 0;
+      inline-size: 1em;
+      block-size: 1em;
+      pointer-events: none;
+    }
+  }
+
+  /* Animations (opt-in through the `animation` prop) */
+  .forge-mode-toggle[data-animation='spin']
+    .forge-mode-toggle-item[data-pressed][data-chosen]
+    > svg {
+    animation: forge-mode-toggle-spin var(--forge-duration-slow)
+      var(--forge-ease-out);
+  }
+
+  @keyframes forge-mode-toggle-spin {
+    from {
+      transform: rotate(var(--forge-mode-toggle-spin-angle));
+    }
+  }
+
+  /*
+   * circle-reveal runs on the page's view transition, not on the group, so
+   * it is scoped to <html> while ModeToggle has set the reveal attribute.
+   */
+  :root[data-forge-mode-reveal]::view-transition-old(root),
+  :root[data-forge-mode-reveal]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  :root[data-forge-mode-reveal]::view-transition-new(root) {
+    animation: forge-mode-toggle-reveal var(--forge-mode-toggle-reveal-duration)
+      var(--forge-ease-out);
+  }
+
+  @keyframes forge-mode-toggle-reveal {
+    from {
+      clip-path: circle(
+        0 at var(--forge-mode-toggle-reveal-x) var(--forge-mode-toggle-reveal-y)
+      );
+    }
+
+    to {
+      clip-path: circle(
+        var(--forge-mode-toggle-reveal-radius) at
+          var(--forge-mode-toggle-reveal-x) var(--forge-mode-toggle-reveal-y)
+      );
+    }
+  }
+
+  /* Reduced motion: the theme still changes, without movement. */
+  @media (prefers-reduced-motion: reduce) {
+    /* The same selector as the spin rule, so this one wins. */
+    .forge-mode-toggle[data-animation='spin']
+      .forge-mode-toggle-item[data-pressed][data-chosen]
+      > svg {
+      animation: none;
+    }
+
+    :root[data-forge-mode-reveal]::view-transition-new(root) {
+      animation: none;
+    }
+  }
+}

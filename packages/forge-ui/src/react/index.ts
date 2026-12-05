@@ -6,6 +6,7 @@ export { Flex } from './flex/index.ts';
 export { Grid } from './grid/index.ts';
 export { Heading } from './heading/index.ts';
 export { Label } from './label/index.ts';
+export { ModeToggle } from './mode-toggle/index.ts';
 export { Text } from './text/index.ts';
 export { ThemeProvider, useTheme } from './theme-provider/index.ts';
 export type {
@@ -46,6 +47,13 @@ export type {
   GridProps,
   GridState,
 } from './grid/index.ts';
+export type {
+  ModeToggleAnimation,
+  ModeToggleLabels,
+  ModeToggleProps,
+  ModeToggleSize,
+  ModeToggleState,
+} from './mode-toggle/index.ts';
 export type {
   ResolvedTheme,
   Theme,

@@ -1,18 +1,14 @@
-// External stores for ThemeProvider, read with `useSyncExternalStore`: the
-// chosen theme (saved in localStorage, shared across tabs) and the operating
-// system's light/dark setting. Neither touches `window` until subscribed or
-// read in the browser, so both are safe to import on the server.
+// The external store for ThemeProvider's chosen theme, read with
+// `useSyncExternalStore`: saved in localStorage and shared across tabs. It
+// doesn't touch `window` until subscribed or read in the browser, so it is
+// safe to import on the server. The OS setting is in internal/system-theme.
 import {
   isLocalStorage,
   readStorage,
   writeStorage,
 } from '../../internal/storage/index.ts';
-import { DARK_QUERY, parseTheme } from '../../internal/theme/index.ts';
-import type {
-  ResolvedTheme,
-  ResolvedThemeConfig,
-  Theme,
-} from '../../internal/theme/index.ts';
+import { parseTheme } from '../../internal/theme/index.ts';
+import type { ResolvedThemeConfig, Theme } from '../../internal/theme/index.ts';
 
 import type { ThemeStore } from './types.ts';
 
@@ -65,36 +61,6 @@ export function createThemeStore({
       update(next);
     },
   };
-}
-
-/** The OS dark-mode query, or `null` where `matchMedia` is missing or throws. */
-function darkQuery(): MediaQueryList | null {
-  try {
-    if (typeof window === 'undefined') return null;
-    if (typeof window.matchMedia !== 'function') return null;
-
-    return window.matchMedia(DARK_QUERY);
-  } catch {
-    return null;
-  }
-}
-
-/** Listens for the OS switching between light and dark. */
-export function subscribeToSystemTheme(listener: () => void): () => void {
-  const query = darkQuery();
-
-  // Safari before 14 has only the deprecated addListener; it is not supported.
-  if (query === null || typeof query.addEventListener !== 'function') {
-    return () => undefined;
-  }
-
-  query.addEventListener('change', listener);
-  return () => query.removeEventListener('change', listener);
-}
-
-/** The OS setting, treated as light when it can't be read. */
-export function getSystemTheme(): ResolvedTheme {
-  return darkQuery()?.matches === true ? 'dark' : 'light';
 }
 
 /** The server can't know the browser's theme, so it renders as unknown. */
