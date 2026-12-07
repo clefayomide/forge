@@ -70,6 +70,13 @@
     "limit": "275 B"
   },
   {
+    "name": "PasswordInput",
+    "path": "dist/react/index.js",
+    "import": "{ PasswordInput }",
+    "gzip": true,
+    "limit": "1625 B"
+  },
+  {
     "name": "Text",
     "path": "dist/react/index.js",
     "import": "{ Text }",
@@ -102,7 +109,7 @@
     "path": "dist/react/index.js",
     "import": "*",
     "gzip": true,
-    "limit": "3700 B"
+    "limit": "4475 B"
   },
   {
     "name": "getThemeScript",

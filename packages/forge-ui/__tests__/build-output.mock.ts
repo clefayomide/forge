@@ -13,6 +13,11 @@ export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
   Grid: { uses: [], baseUiParts: ['use-render'] },
   Heading: { uses: [], baseUiParts: ['use-render'] },
   Input: { uses: [], baseUiParts: ['field', 'fieldset', 'input'] },
+  PasswordInput: {
+    uses: ['button', 'button-icon', 'flex', 'input'],
+    baseUiParts: ['button', 'field', 'fieldset', 'input', 'use-render'],
+    icons: ['HideIcon', 'ShowIcon'],
+  },
   ModeToggle: {
     uses: ['theme-provider'],
     // Base UI's ToggleGroup brings its toolbar context and composite (roving focus) code.
