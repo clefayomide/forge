@@ -1,0 +1,54 @@
+/*
+ * Textarea. It is an Input (`forge-input forge-textarea`), so it takes
+ * Input's colours, sizes (padding-inline, font size, and
+ * `--forge-input-height`), focus ring, invalid and disabled states and
+ * animations. These rules undo the fixed height, add vertical padding so
+ * one line is exactly as tall as an Input of the same size, and resize by
+ * `data-resize`.
+ */
+@layer forge {
+  :root {
+    /* The tallest an auto-growing textarea gets before it scrolls */
+    --forge-textarea-max-height: 20rem;
+  }
+
+  .forge-input.forge-textarea {
+    /* The minimum lines for resize="auto"; the component sets it from rows. */
+    --forge-textarea-rows: 3;
+
+    block-size: auto;
+    padding-block: var(--forge-space-2);
+    line-height: var(--forge-leading-normal);
+    resize: vertical;
+  }
+
+  /* One line exactly as tall as an Input of the same size. Guarded: without
+     the lh unit this would compute to no padding at all. */
+  @supports (height: 1lh) {
+    .forge-input.forge-textarea {
+      padding-block: calc((var(--forge-input-height) - 2px - 1lh) / 2);
+    }
+  }
+
+  .forge-input.forge-textarea[data-resize='none'] {
+    resize: none;
+  }
+
+  /* Grows with the text, from `rows` lines up to the max height. */
+  .forge-input.forge-textarea[data-resize='auto'] {
+    min-block-size: calc(
+      var(--forge-input-height) + (var(--forge-textarea-rows) - 1) * 1lh
+    );
+    max-block-size: var(--forge-textarea-max-height);
+    resize: none;
+    field-sizing: content;
+  }
+
+  /* Without `field-sizing`, it can't grow by itself: let people drag it. */
+  @supports not (field-sizing: content) {
+    .forge-input.forge-textarea[data-resize='auto'] {
+      min-block-size: 0;
+      resize: vertical;
+    }
+  }
+}

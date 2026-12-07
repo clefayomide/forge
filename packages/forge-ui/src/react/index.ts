@@ -51,6 +51,7 @@ export type {
 export { Input } from './input/index.ts';
 export { Label } from './label/index.ts';
 export { PasswordInput } from './password-input/index.ts';
+export { Textarea } from './textarea/index.ts';
 export { Upload } from './upload/index.ts';
 export { UploadAvatar } from './upload-avatar/index.ts';
 export { UploadDropzone } from './upload-dropzone/index.ts';
@@ -66,6 +67,13 @@ export type {
   PasswordInputLabels,
   PasswordInputProps,
 } from './password-input/index.ts';
+export type {
+  TextareaAnimation,
+  TextareaProps,
+  TextareaResize,
+  TextareaSize,
+  TextareaState,
+} from './textarea/index.ts';
 export type {
   UploadAnimation,
   UploadLabels,

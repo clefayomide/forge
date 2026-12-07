@@ -77,6 +77,13 @@
     "limit": "1625 B"
   },
   {
+    "name": "Textarea",
+    "path": "dist/react/index.js",
+    "import": "{ Textarea }",
+    "gzip": true,
+    "limit": "500 B"
+  },
+  {
     "name": "Upload",
     "path": "dist/react/index.js",
     "import": "{ Upload }",
