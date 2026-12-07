@@ -1,0 +1,74 @@
+/*
+ * Upload. A Flex row of the hidden file input, an outline Button that opens
+ * it, and the chosen files as chips. The hidden input, focus ring, invalid
+ * and disabled states and the animations are shared by every upload
+ * component (`internal/file-selection/file-selection.css`). The root's
+ * `data-size` sets the chips' height; the Button takes the same size.
+ */
+@layer forge {
+  :root {
+    --forge-upload-chip-height-sm: var(--forge-space-6);
+    --forge-upload-chip-height-md: var(--forge-space-7);
+    --forge-upload-chip-height-lg: var(--forge-space-8);
+    /* Long file names are cut short with an ellipsis past this width. */
+    --forge-upload-chip-max-width: 12rem;
+    /* Gap between a chip's remove button and its border */
+    --forge-upload-chip-inset: var(--forge-space-1);
+  }
+
+  .forge-upload {
+    --forge-upload-chip-height: var(--forge-upload-chip-height-md);
+  }
+
+  .forge-upload[data-size='sm'] {
+    --forge-upload-chip-height: var(--forge-upload-chip-height-sm);
+  }
+
+  .forge-upload[data-size='lg'] {
+    --forge-upload-chip-height: var(--forge-upload-chip-height-lg);
+  }
+
+  .forge-upload-chip {
+    box-sizing: border-box;
+    max-inline-size: var(--forge-upload-chip-max-width);
+    block-size: var(--forge-upload-chip-height);
+    padding-inline: var(--forge-space-2) var(--forge-upload-chip-inset);
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+    background-color: var(--forge-muted);
+    color: var(--forge-foreground);
+  }
+
+  .forge-upload-chip[data-more] {
+    padding-inline-end: var(--forge-space-2);
+  }
+
+  .forge-upload-chip-name {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Three classes, so it wins over ButtonIcon's own size rules. */
+  .forge-upload-chip .forge-button.forge-upload-remove {
+    inline-size: calc(
+      var(--forge-upload-chip-height) - 2 * var(--forge-upload-chip-inset)
+    );
+    block-size: calc(
+      var(--forge-upload-chip-height) - 2 * var(--forge-upload-chip-inset)
+    );
+    padding: 0;
+    border-radius: calc(var(--forge-radius) - var(--forge-upload-chip-inset));
+    color: var(--forge-muted-foreground);
+
+    &:hover:not([data-disabled]) {
+      color: var(--forge-foreground);
+    }
+
+    /* The ring sits against the button, inside the chip's border. */
+    &:focus-visible {
+      outline-offset: 0;
+    }
+  }
+}

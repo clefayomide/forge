@@ -29,7 +29,7 @@
     {
       "foreground": "--forge-destructive",
       "background": "--forge-background",
-      "min": 3
+      "min": 4.5
     },
     {
       "foreground": "--forge-success",

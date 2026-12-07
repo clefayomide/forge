@@ -21,5 +21,6 @@ export { SearchIcon } from './search-icon.tsx';
 export { ShowIcon } from './show-icon.tsx';
 export { SuccessIcon } from './success-icon.tsx';
 export { SystemModeIcon } from './system-mode-icon.tsx';
+export { UploadIcon } from './upload-icon.tsx';
 export { WarningIcon } from './warning-icon.tsx';
 export type { IconProps } from './types.ts';

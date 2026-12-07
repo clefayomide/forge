@@ -67,9 +67,9 @@ If Forge has no icon for something, make one with `createIcon` so it matches For
 import { createIcon } from '@victorolorunfemi/forge-ui/icons';
 
 // Path data on a 16×16 grid, drawn as 1.5px round strokes.
-export const UploadIcon = createIcon(
-  'Upload',
-  'M8 11V3M4.5 6.5 8 3l3.5 3.5M3 13h10',
+export const CalendarIcon = createIcon(
+  'Calendar',
+  'M2.5 4.5h11v9h-11zM2.5 7.5h11M5.5 2.5v3M10.5 2.5v3',
 );
 ```
 
