@@ -23,6 +23,11 @@ export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
     baseUiParts: ['button', 'field', 'fieldset', 'input', 'use-render'],
     icons: ['CloseIcon', 'UploadIcon'],
   },
+  UploadAvatar: {
+    uses: ['button', 'flex', 'text'],
+    baseUiParts: ['button', 'field', 'fieldset', 'input', 'use-render'],
+    icons: ['ImageIcon', 'UploadIcon'],
+  },
   UploadDropzone: {
     uses: ['button', 'button-icon', 'flex', 'text'],
     baseUiParts: ['button', 'field', 'fieldset', 'input', 'use-render'],

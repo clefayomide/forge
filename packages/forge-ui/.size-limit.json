@@ -91,6 +91,13 @@
     "limit": "3575 B"
   },
   {
+    "name": "UploadAvatar",
+    "path": "dist/react/index.js",
+    "import": "{ UploadAvatar }",
+    "gzip": true,
+    "limit": "3425 B"
+  },
+  {
     "name": "Text",
     "path": "dist/react/index.js",
     "import": "{ Text }",

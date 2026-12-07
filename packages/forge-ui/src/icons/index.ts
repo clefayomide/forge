@@ -11,6 +11,7 @@ export { ExpandIcon } from './expand-icon.tsx';
 export { ExternalLinkIcon } from './external-link-icon.tsx';
 export { FileIcon } from './file-icon.tsx';
 export { HideIcon } from './hide-icon.tsx';
+export { ImageIcon } from './image-icon.tsx';
 export { IndeterminateIcon } from './indeterminate-icon.tsx';
 export { InfoIcon } from './info-icon.tsx';
 export { LightModeIcon } from './light-mode-icon.tsx';
