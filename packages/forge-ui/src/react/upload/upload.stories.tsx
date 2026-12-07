@@ -10,11 +10,11 @@ import { Upload } from './upload.tsx';
 const usage = `
 A compact file picker: a button that opens the file chooser, and the chosen files as chips you can remove one by one.
 
-- **When to use:** attaching files in a dense form (a support ticket, an expense line).
+- **When to use:** attaching files in a dense form (a support ticket, an expense line). For larger areas use UploadDropzone.
 - **Multiple:** with \`multiple\`, each pick adds to the files; duplicates are skipped and \`maxFiles\` caps them.
 - **Accessibility:** a native file input underneath is the control: it takes Tab, is named by its Label, and is announced as a file upload. The button only forwards clicks. Each chip's remove button is named "Remove <file name>"; focus moves to the next chip, or back to the input, when one is removed.
 - **Do** give it a Label, and set \`accept\` to the types you take.
-- **Don't** use it for drag and drop; it has no drop area.
+- **Don't** use it for drag and drop; use UploadDropzone.
 `;
 
 /** Chooses files as a browser does, so the stories can show chips. */

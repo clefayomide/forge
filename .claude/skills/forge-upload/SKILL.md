@@ -10,6 +10,7 @@ A compact file picker: an outline Button that opens the file chooser, and the ch
 ## When to use it
 
 - Use it for attachments in a dense form: a support ticket, an expense line, a resume.
+- Use `UploadDropzone` for drag and drop and larger document uploads.
 - Use `Input type="file"` only when you want the browser's own picker look.
 
 ## Tier
@@ -129,7 +130,7 @@ Limits, with the rejected files kept in state:
 
 ## Animations
 
-`animation` is the chips' entrance as they appear: `fade-in` or `slide-up`. Removed under `prefers-reduced-motion: reduce`.
+`animation` is the chips' entrance as they appear: `fade-in` or `slide-up`. Removed under `prefers-reduced-motion: reduce`. The other upload components take the same values.
 
 ## Tokens used
 

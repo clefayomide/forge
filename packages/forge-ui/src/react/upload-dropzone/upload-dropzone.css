@@ -1,0 +1,88 @@
+/*
+ * UploadDropzone. A column: the hidden file input, a dashed drop area that
+ * opens it, and the chosen files as a list. The shared parts (hidden input,
+ * focus ring and invalid state on the area, disabled, animations) are in
+ * `internal/file-selection/file-selection.css`. The root's `data-size` sets
+ * the area's padding; the area's `data-dragging` is set while files are
+ * dragged over it.
+ */
+@layer forge {
+  :root {
+    --forge-upload-dropzone-padding-sm: var(--forge-space-4);
+    --forge-upload-dropzone-padding-md: var(--forge-space-6);
+    --forge-upload-dropzone-padding-lg: var(--forge-space-8);
+    --forge-upload-dropzone-icon-size: var(--forge-space-6);
+  }
+
+  .forge-upload-dropzone {
+    --forge-upload-dropzone-padding: var(--forge-upload-dropzone-padding-md);
+
+    box-sizing: border-box;
+    inline-size: 100%;
+  }
+
+  .forge-upload-dropzone[data-size='sm'] {
+    --forge-upload-dropzone-padding: var(--forge-upload-dropzone-padding-sm);
+  }
+
+  .forge-upload-dropzone[data-size='lg'] {
+    --forge-upload-dropzone-padding: var(--forge-upload-dropzone-padding-lg);
+  }
+
+  /* The dashed border uses the input border colour (3:1), like Input. */
+  .forge-upload-dropzone-area {
+    box-sizing: border-box;
+    padding: var(--forge-upload-dropzone-padding);
+    border: 1px dashed var(--forge-input);
+    border-radius: var(--forge-radius);
+    background-color: var(--forge-background);
+    color: var(--forge-foreground);
+    text-align: center;
+    cursor: pointer;
+    transition-property: background-color, border-color;
+    transition-duration: var(--forge-duration-fast);
+    transition-timing-function: var(--forge-ease-out);
+
+    &:hover,
+    &[data-dragging] {
+      border-color: var(--forge-ring);
+      background-color: var(--forge-accent);
+      color: var(--forge-accent-foreground);
+    }
+  }
+
+  .forge-upload-dropzone-icon {
+    inline-size: var(--forge-upload-dropzone-icon-size);
+    block-size: var(--forge-upload-dropzone-icon-size);
+    color: var(--forge-muted-foreground);
+  }
+
+  .forge-upload-dropzone-file {
+    box-sizing: border-box;
+    padding-block: var(--forge-space-1);
+    padding-inline: var(--forge-space-3) var(--forge-space-1);
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+  }
+
+  .forge-upload-dropzone-file-icon {
+    flex-shrink: 0;
+    color: var(--forge-muted-foreground);
+  }
+
+  .forge-upload-dropzone-file-name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .forge-upload-dropzone-file .forge-button.forge-upload-remove {
+    color: var(--forge-muted-foreground);
+
+    &:hover:not([data-disabled]) {
+      color: var(--forge-foreground);
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { file } from '../../../../tooling/files/index.ts';
 
-import { describeRejections } from '../constants.ts';
+import { describeRejections, formatFileSize } from '../constants.ts';
 
 describe('file selection messages', () => {
   it('explains one rejected file by its reason', () => {
@@ -20,5 +20,16 @@ describe('file selection messages', () => {
       ]),
     ).toBe("2 files weren't added.");
     expect(describeRejections([])).toBe('');
+  });
+
+  it.each([
+    [0, '0 B'],
+    [999, '999 B'],
+    [1000, '1 KB'],
+    [1234, '1.2 KB'],
+    [5_400_000, '5.4 MB'],
+    [2_000_000_000, '2 GB'],
+  ])('formats %i bytes as %s', (bytes, expected) => {
+    expect(formatFileSize(bytes)).toBe(expected);
   });
 });

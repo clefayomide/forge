@@ -19,3 +19,17 @@ export function describeRejections(rejections: UploadRejection[]): string {
 
   return `${first.file.name} wasn't added: ${REASONS[first.reason]}.`;
 }
+
+const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
+
+/** A file size such as "1.2 MB" (powers of 1000, as macOS and phones show them). */
+export function formatFileSize(bytes: number): string {
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1000 && unit < UNITS.length - 1) {
+    value /= 1000;
+    unit += 1;
+  }
+
+  return `${unit === 0 ? value : Number(value.toFixed(1))} ${UNITS[unit]}`;
+}
