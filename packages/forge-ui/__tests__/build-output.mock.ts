@@ -33,6 +33,11 @@ export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
     baseUiParts: ['button', 'field', 'fieldset', 'input', 'use-render'],
     icons: ['CloseIcon', 'FileIcon', 'UploadIcon'],
   },
+  UploadGallery: {
+    uses: ['button', 'button-icon', 'flex', 'text'],
+    baseUiParts: ['button', 'field', 'fieldset', 'input', 'use-render'],
+    icons: ['AddIcon', 'CloseIcon'],
+  },
   ModeToggle: {
     uses: ['theme-provider'],
     // Base UI's ToggleGroup brings its toolbar context and composite (roving focus) code.

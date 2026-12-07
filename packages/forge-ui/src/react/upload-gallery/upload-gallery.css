@@ -1,0 +1,94 @@
+/*
+ * UploadGallery. A column: the hidden file input, a wrapping row of square
+ * thumbnails with a remove button each, an add tile, and the message for
+ * files that weren't added. The shared parts (hidden input, focus ring and
+ * invalid state on the add tile, disabled, animations) are in
+ * `internal/file-selection/file-selection.css`. The root's `data-size` sets
+ * the tiles' size; `data-dragging` is set while files are dragged over it.
+ */
+@layer forge {
+  :root {
+    --forge-upload-gallery-tile-size-sm: 4rem;
+    --forge-upload-gallery-tile-size-md: 5rem;
+    --forge-upload-gallery-tile-size-lg: 6rem;
+    /* Gap between a thumbnail's remove button and its corner */
+    --forge-upload-gallery-inset: var(--forge-space-1);
+  }
+
+  .forge-upload-gallery {
+    --forge-upload-gallery-tile-size: var(--forge-upload-gallery-tile-size-md);
+  }
+
+  .forge-upload-gallery[data-size='sm'] {
+    --forge-upload-gallery-tile-size: var(--forge-upload-gallery-tile-size-sm);
+  }
+
+  .forge-upload-gallery[data-size='lg'] {
+    --forge-upload-gallery-tile-size: var(--forge-upload-gallery-tile-size-lg);
+  }
+
+  .forge-upload-gallery-tile {
+    position: relative;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    inline-size: var(--forge-upload-gallery-tile-size);
+    block-size: var(--forge-upload-gallery-tile-size);
+    overflow: hidden;
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+    background-color: var(--forge-muted);
+  }
+
+  .forge-upload-gallery-image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .forge-upload-gallery-tile .forge-button.forge-upload-remove {
+    position: absolute;
+    inset-block-start: var(--forge-upload-gallery-inset);
+    inset-inline-end: var(--forge-upload-gallery-inset);
+    inline-size: var(--forge-space-6);
+    block-size: var(--forge-space-6);
+    padding: 0;
+    border-radius: calc(
+      var(--forge-radius) - var(--forge-upload-gallery-inset)
+    );
+  }
+
+  /* The add tile: dashed, like the dropzone, filling its tile. */
+  .forge-upload-gallery-add {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: var(--forge-space-1);
+    border: 1px dashed var(--forge-input);
+    border-radius: inherit;
+    background-color: var(--forge-background);
+    color: var(--forge-muted-foreground);
+    text-align: center;
+    cursor: pointer;
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--forge-duration-fast);
+    transition-timing-function: var(--forge-ease-out);
+
+    &:hover {
+      border-color: var(--forge-ring);
+      background-color: var(--forge-accent);
+      color: var(--forge-accent-foreground);
+    }
+  }
+
+  /* The add tile's own border replaces the tile's. */
+  .forge-upload-gallery-tile:has(> .forge-upload-gallery-add) {
+    border: 0;
+  }
+
+  .forge-upload-gallery[data-dragging] .forge-upload-gallery-add {
+    border-color: var(--forge-ring);
+    background-color: var(--forge-accent);
+    color: var(--forge-accent-foreground);
+  }
+}

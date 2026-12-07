@@ -10,7 +10,7 @@ One image, such as a profile photo or a logo: a round or square preview of the c
 ## When to use it
 
 - Use it for one image: a profile photo, a team or company logo.
-- Use `Upload` or `UploadDropzone` for other files.
+- Use `UploadGallery` for several images, and `Upload` or `UploadDropzone` for other files.
 
 ## Tier
 
@@ -103,5 +103,5 @@ A square logo, translated:
 - Do add `.heic` to `accept` if you take iPhone photos (`image/*,.heic`): browsers often give HEIC files no type, so `image/*` alone rejects them.
 - Do set `maxSize`, and resize or crop images on the server.
 - Do use `shape="square"` for logos, which are rarely round.
-- Don't use it for several images; it holds one.
+- Don't use it for several images; use UploadGallery.
 - Don't show the image again next to it; the preview is the image.

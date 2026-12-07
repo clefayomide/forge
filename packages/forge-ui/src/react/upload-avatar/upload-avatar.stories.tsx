@@ -14,7 +14,7 @@ One image, such as a profile photo or a logo: a round or square preview, a butto
 - **When to use:** profile and account settings, a team or company logo.
 - **Accessibility:** a native file input underneath is the control: it takes Tab and is named by its Label; the preview and the Change button only forward clicks. Remove is a real button; after it, focus returns to the input.
 - **Do** set \`maxSize\`, and use \`shape="square"\` for logos.
-- **Don't** use it for several images; it holds one.
+- **Don't** use it for several images; use UploadGallery.
 `;
 
 /**

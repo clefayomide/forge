@@ -10,7 +10,7 @@ A drop area for files: drag files onto it, or click it to open the file chooser.
 ## When to use it
 
 - Use it for document uploads and imports (contracts, statements, CSV exports), where people drag files from their desktop.
-- Use `Upload` in a dense form row, and `UploadAvatar` for one image.
+- Use `Upload` in a dense form row, `UploadAvatar` for one image and `UploadGallery` for several images.
 
 ## Tier
 
