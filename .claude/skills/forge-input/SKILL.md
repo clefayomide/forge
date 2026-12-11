@@ -10,7 +10,7 @@ A single-line text field, built on Base UI's `Input`: a native `<input>` that wo
 ## When to use it
 
 - Use it for short free text: names, emails, passwords, search terms, numbers, URLs.
-- Use it for text-like types: `text`, `email`, `password`, `search`, `number`, `url`, `tel`, the date and time types, and `file`.
+- Use it for text-like types: `text`, `email`, `password`, `search`, `number`, `url`, `tel`, the date and time types, and `file`. For a compact file picker that lists the chosen files and lets people remove them, use Upload.
 - Not for `checkbox`, `radio`, `range` or `color`: they render as full-width text boxes. Use Checkbox, Switch or Select for choices, and Textarea for several lines.
 
 ## Tier

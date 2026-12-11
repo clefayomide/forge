@@ -1,0 +1,100 @@
+/*
+ * Shared by the upload components. Each root has `forge-upload-root`;
+ * inside it, a visually hidden native file input (`forge-upload-input`) is
+ * the focusable control, and the element that opens it
+ * (`forge-upload-trigger`) shows its focus ring and invalid state. `data-animation` on the root animates each file
+ * (`forge-upload-item`) as it appears.
+ */
+@layer forge {
+  .forge-upload-root {
+    position: relative;
+  }
+
+  /* `:has` also catches an input disabled by a native `<fieldset disabled>`
+     or a disabled Base UI Field. The root dims once, so its buttons don't
+     dim again on top. */
+  .forge-upload-root:is([data-disabled], :has(> .forge-upload-input:disabled)) {
+    cursor: not-allowed;
+    opacity: var(--forge-opacity-disabled);
+
+    & .forge-button,
+    & .forge-upload-trigger {
+      pointer-events: none;
+      opacity: 1;
+    }
+  }
+
+  /* Hidden but focusable, at the root's corner, so the browser's "please
+     choose a file" message for `required` points at the component. */
+  .forge-upload-input {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .forge-upload-root:has(> .forge-upload-input:focus-visible)
+    .forge-upload-trigger {
+    outline: var(--forge-ring-width) solid var(--forge-ring);
+    outline-offset: var(--forge-ring-offset);
+  }
+
+  .forge-upload-root:has(
+      > .forge-upload-input:is([data-invalid], [aria-invalid='true'])
+    )
+    .forge-upload-trigger {
+    --forge-button-edge: var(--forge-destructive);
+
+    border-color: var(--forge-destructive);
+    outline-color: var(--forge-destructive);
+  }
+
+  /* The message for files that weren't added. Always rendered, so screen
+     readers announce it when it changes; hidden while empty. */
+  .forge-upload-status {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--forge-destructive);
+
+    &:empty {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  .forge-upload-list {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Animations (opt-in through the `animation` prop): each file as it appears */
+  .forge-upload-root[data-animation='fade-in'] .forge-upload-item {
+    animation: forge-fade-in var(--forge-duration-base) var(--forge-ease-out);
+  }
+
+  .forge-upload-root[data-animation='slide-up'] .forge-upload-item {
+    animation: forge-slide-up var(--forge-duration-base) var(--forge-ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .forge-upload-root[data-animation='fade-in'] .forge-upload-item {
+      animation: none;
+    }
+
+    .forge-upload-root[data-animation='slide-up'] .forge-upload-item {
+      animation: none;
+    }
+  }
+}
