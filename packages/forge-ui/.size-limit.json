@@ -18,7 +18,7 @@
     "path": "dist/icons/index.js",
     "import": "*",
     "gzip": true,
-    "limit": "1250 B"
+    "limit": "1425 B"
   },
   {
     "name": "Button",
@@ -84,6 +84,13 @@
     "limit": "3225 B"
   },
   {
+    "name": "UploadDropzone",
+    "path": "dist/react/index.js",
+    "import": "{ UploadDropzone }",
+    "gzip": true,
+    "limit": "3575 B"
+  },
+  {
     "name": "Text",
     "path": "dist/react/index.js",
     "import": "{ Text }",
@@ -116,7 +123,7 @@
     "path": "dist/react/index.js",
     "import": "*",
     "gzip": true,
-    "limit": "6450 B"
+    "limit": "7325 B"
   },
   {
     "name": "getThemeScript",

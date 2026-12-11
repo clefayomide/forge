@@ -9,6 +9,7 @@ export { DarkModeIcon } from './dark-mode-icon.tsx';
 export { ErrorIcon } from './error-icon.tsx';
 export { ExpandIcon } from './expand-icon.tsx';
 export { ExternalLinkIcon } from './external-link-icon.tsx';
+export { FileIcon } from './file-icon.tsx';
 export { HideIcon } from './hide-icon.tsx';
 export { IndeterminateIcon } from './indeterminate-icon.tsx';
 export { InfoIcon } from './info-icon.tsx';

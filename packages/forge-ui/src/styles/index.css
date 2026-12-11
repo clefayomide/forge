@@ -24,4 +24,5 @@
 @import '../react/password-input/password-input.css';
 @import '../internal/file-selection/file-selection.css';
 @import '../react/upload/upload.css';
+@import '../react/upload-dropzone/upload-dropzone.css';
 @import '../react/label/label.css';
