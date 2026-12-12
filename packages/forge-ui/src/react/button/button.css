@@ -147,6 +147,7 @@
 
     block-size: var(--forge-button-height-sm);
     font-size: var(--forge-text-sm);
+    letter-spacing: var(--forge-tracking-sm);
   }
 
   .forge-button[data-size='lg'] {
