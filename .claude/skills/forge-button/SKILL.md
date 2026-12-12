@@ -98,13 +98,15 @@ For a button with only an icon, use `ButtonIcon` (see the `forge-button-icon` sk
 
 `animation` is opt-in: `press` scales the button down while pressed, `lift` raises it with a shadow on hover, and `shine` sweeps a highlight across it on hover. Under `prefers-reduced-motion: reduce` the movement is removed and only colour and shadow change.
 
+Without any animation, every button still responds the moment it's pressed: the fill darkens or lightens at once, so a tap on a touch screen shows feedback before release. Hover feedback (and `lift` and `shine`) applies only on devices that can hover, so it never sticks after a tap.
+
 ## Tokens used
 
 - `--forge-primary`, `--forge-secondary`, `--forge-destructive`, `--forge-accent` and their `-foreground` pairs: fills and text per variant
 - `--forge-border`: the outline variant's border
 - `--forge-button-height-{sm,md,lg}`, `--forge-button-padding-{sm,md,lg}`, `--forge-button-gap`, `--forge-button-font-weight`: size and spacing (padding and gap are steps of `--forge-space-*`)
 - `--forge-button-icon-inset`: how much less padding the side with `startIcon` or `endIcon` gets
-- `--forge-button-hover-mix`: how much hover lightens or darkens the fill
+- `--forge-button-hover-mix`: how much hover lightens or darkens the fill; pressing moves it half as far again
 - `--forge-button-press-scale`, `--forge-button-lift-offset`, `--forge-button-shine-strength`: animation strength
 - `--forge-radius`, `--forge-ring`, `--forge-ring-width`, `--forge-ring-offset`, `--forge-opacity-disabled`
 

@@ -70,11 +70,15 @@
     color: var(--forge-muted-foreground);
     text-align: center;
     cursor: pointer;
+    /* Our own press feedback replaces the browser's tap highlight, and taps
+       don't wait for a double-tap zoom. */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
     transition-property: background-color, border-color, color;
     transition-duration: var(--forge-duration-fast);
     transition-timing-function: var(--forge-ease-out);
 
-    &:hover {
+    &:active {
       border-color: var(--forge-ring);
       background-color: var(--forge-accent);
       color: var(--forge-accent-foreground);
@@ -90,5 +94,13 @@
     border-color: var(--forge-ring);
     background-color: var(--forge-accent);
     color: var(--forge-accent-foreground);
+  }
+
+  @media (hover: hover) {
+    .forge-upload-gallery-add:hover {
+      border-color: var(--forge-ring);
+      background-color: var(--forge-accent);
+      color: var(--forge-accent-foreground);
+    }
   }
 }

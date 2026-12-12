@@ -50,6 +50,9 @@
     /* State */
     --forge-opacity-disabled: 0.5;
 
+    /* Interaction: the smallest area a pointer or finger can press (WCAG 2.5.8) */
+    --forge-target-size-min: 1.5rem;
+
     /* Motion */
     --forge-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --forge-duration-fast: 120ms;

@@ -36,14 +36,25 @@
     background-color: var(--forge-muted);
     color: var(--forge-muted-foreground);
     cursor: pointer;
+    /* Our own press feedback replaces the browser's tap highlight, and taps
+       don't wait for a double-tap zoom. */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
     transition-property: border-color, background-color;
     transition-duration: var(--forge-duration-fast);
     transition-timing-function: var(--forge-ease-out);
 
+    &:active,
     &[data-dragging] {
       border-color: var(--forge-ring);
       background-color: var(--forge-accent);
     }
+  }
+
+  /* Disabled: the root shows not-allowed, and the preview gives no press. */
+  .forge-upload-root:is([data-disabled], :has(> .forge-upload-input:disabled))
+    .forge-upload-avatar-preview {
+    pointer-events: none;
   }
 
   .forge-upload-avatar[data-shape='square'] .forge-upload-avatar-preview {
