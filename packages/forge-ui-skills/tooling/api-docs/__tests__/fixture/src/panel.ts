@@ -1,4 +1,7 @@
-function Root(props: { open?: boolean }): null {
+function Root(props: {
+  /** Shows the panel's content. */
+  open?: boolean;
+}): null {
   void props;
   return null;
 }
