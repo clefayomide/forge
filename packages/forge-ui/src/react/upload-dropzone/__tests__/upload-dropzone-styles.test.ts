@@ -25,9 +25,15 @@ describe('upload dropzone styles', () => {
     expect(flat).toContain('border: 1px dashed var(--forge-input);');
   });
 
-  it('highlights the area on hover and while files are dragged over it', () => {
+  it('highlights the area when pressed and while files are dragged over it', () => {
     expect(flat).toContain(
-      '&:hover, &[data-dragging] { border-color: var(--forge-ring);',
+      '&:active, &[data-dragging] { border-color: var(--forge-ring);',
+    );
+  });
+
+  it('highlights the area on hover, only where the device can hover', () => {
+    expect(flat).toContain(
+      '@media (hover: hover) { .forge-upload-dropzone-area:hover { border-color: var(--forge-ring);',
     );
   });
 });

@@ -3,7 +3,8 @@
  * (`data-variant`, `data-size`, `data-animation`, `data-start-icon`,
  * `data-end-icon`); Base UI sets
  * `data-disabled`. Component tokens are mode-independent and can be
- * overridden on `:root`.
+ * overridden on `:root`. Hover feedback only applies where the device can
+ * hover, so it never sticks after a tap; pressing always responds at once.
  */
 @layer forge {
   :root {
@@ -32,6 +33,14 @@
     --forge-button-hover-text: var(--forge-accent-foreground);
     --forge-button-edge: transparent;
     --forge-button-padding: var(--forge-button-padding-md);
+    /* Pressed: the hover fill, half a hover step further, so a tap (which
+       has no hover) still shows a clear change. */
+    --forge-button-press-toward: var(--forge-foreground);
+    --forge-button-active-fill: color-mix(
+      in oklab,
+      var(--forge-button-hover-fill),
+      var(--forge-button-press-toward) calc(var(--forge-button-hover-mix) / 2)
+    );
 
     display: inline-flex;
     flex-shrink: 0;
@@ -53,13 +62,17 @@
     text-decoration: none;
     cursor: pointer;
     user-select: none;
+    /* Our own press feedback replaces the browser's tap highlight, and taps
+       don't wait for a double-tap zoom. */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
     transition-property:
       background-color, color, border-color, box-shadow, transform;
     transition-duration: var(--forge-duration-fast);
     transition-timing-function: var(--forge-ease-out);
 
-    &:hover:not([data-disabled]) {
-      background-color: var(--forge-button-hover-fill);
+    &:active:not([data-disabled]) {
+      background-color: var(--forge-button-active-fill);
       color: var(--forge-button-hover-text);
     }
 
@@ -81,8 +94,16 @@
     }
   }
 
+  @media (hover: hover) {
+    .forge-button:hover:not([data-disabled], :active) {
+      background-color: var(--forge-button-hover-fill);
+      color: var(--forge-button-hover-text);
+    }
+  }
+
   /* Variants */
   .forge-button[data-variant='primary'] {
+    --forge-button-press-toward: var(--forge-background);
     --forge-button-fill: var(--forge-primary);
     --forge-button-text: var(--forge-primary-foreground);
     --forge-button-hover-fill: color-mix(
@@ -152,9 +173,20 @@
     transform: scale(var(--forge-button-press-scale));
   }
 
-  .forge-button[data-animation='lift']:hover:not([data-disabled]) {
-    box-shadow: var(--forge-shadow-sm);
-    transform: translateY(var(--forge-button-lift-offset));
+  /* The hover rule moves it through a variable, so the reduced-motion rule
+     below can stop the movement without a hover selector of its own. */
+  .forge-button[data-animation='lift'] {
+    --forge-button-lift: 0rem;
+
+    transform: translateY(var(--forge-button-lift));
+  }
+
+  @media (hover: hover) {
+    .forge-button[data-animation='lift']:hover:not([data-disabled]) {
+      --forge-button-lift: var(--forge-button-lift-offset);
+
+      box-shadow: var(--forge-shadow-sm);
+    }
   }
 
   .forge-button[data-animation='shine'] {
@@ -181,8 +213,10 @@
       pointer-events: none;
       transform: translateX(-100%);
     }
+  }
 
-    &:hover:not([data-disabled])::after {
+  @media (hover: hover) {
+    .forge-button[data-animation='shine']:hover:not([data-disabled])::after {
       transform: translateX(100%);
       transition: transform var(--forge-duration-slow) var(--forge-ease-out);
     }
@@ -194,7 +228,7 @@
       transform: none;
     }
 
-    .forge-button[data-animation='lift']:hover:not([data-disabled]) {
+    .forge-button[data-animation='lift'] {
       transform: none;
     }
 

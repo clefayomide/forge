@@ -78,6 +78,15 @@ Import types with `import type`, re-export them with `export type`, and import t
 - Add `@import '../react/<name>/<name>.css';` to `src/styles/index.css`. Components never import CSS themselves.
 - Check light and dark mode.
 
+### Feel (from the `apple-design` skill)
+
+- **Respond on press.** Anything people press has an `:active` state that changes at once, plus `-webkit-tap-highlight-color: transparent` and `touch-action: manipulation` (the browser's grey tap flash and double-tap delay go). `sources-interaction.test.ts` lists the pressable elements; add yours.
+- **Hover only where it exists.** Every `:hover` rule sits in a top-level `@media (hover: hover)` block, or it sticks after a tap on touch screens. A test fails on any other `:hover`.
+- **Big enough to press.** A control drawn smaller than `--forge-target-size-min` (24px) pads its hit area with an invisible `::before`, without growing.
+- **Interruptible.** State changes (open, checked, selected, a moving thumb or indicator) use transitions, which restart from where they are; keyframes are for one-off entrances.
+- **Anchored and symmetric.** Popups scale from Base UI's `--transform-origin` (the trigger) and leave the way they came. A modal Dialog dims the page behind it; a non-modal panel doesn't.
+- **Translucency has a fallback.** A `backdrop-filter` surface turns solid under `prefers-reduced-transparency: reduce`.
+
 ## 8. Tests
 
 Follow `frontend-testing`: one behaviour per file with exactly one `describe` block (no nesting, no `describe.each`), named `<name>-<behavior>.test.tsx` (for example `button-variants`, `button-keyboard`, `button-accessibility`), never a bare `<name>.test.tsx`. Shared setup goes in `<name>.mock.tsx` in the same `__tests__` folder. Together the files cover: defaults; every variant, size and tone attribute; `className` (string and function) and ref forwarding; `render`; keyboard and pointer interaction through `userEvent` (`user.tab()`, `user.keyboard('{Enter}')`), never `fireEvent`, which does not run the browser's default actions, and always checked positively first (Enter fires) before negatively (disabled ignores it); disabled and invalid states; controlled and uncontrolled use; every `animation` value, plus the CSS contract from `animationRules` (`tooling/motion`: every value styled, each with a reduced-motion rule that stops the movement); and one axe check with zero violations, through `axeViolations` (`tooling/axe`). Compound components also test part wiring (ARIA relationships, focus, open and close). Import the component module directly, not the barrel. Coverage stays at 80% or more. `test-react18` runs the same component tests against React 18.

@@ -54,6 +54,7 @@
         2px
     );
 
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -66,14 +67,35 @@
     color: var(--forge-muted-foreground);
     font: inherit;
     cursor: pointer;
+    /* Our own press feedback replaces the browser's tap highlight, and taps
+       don't wait for a double-tap zoom. */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
     transition-property: background-color, color;
     transition-duration: var(--forge-duration-fast);
     transition-timing-function: var(--forge-ease-out);
 
-    &:hover:not([data-disabled]) {
-      color: var(--forge-foreground);
+    /* At least the minimum target size to press, without growing the
+       button: small sizes reach into the gap, never past half of it. */
+    &::before {
+      position: absolute;
+      inset: max(
+        calc(var(--forge-mode-toggle-gap) / -2),
+        min(
+          0rem,
+          calc(
+            (
+                var(--forge-mode-toggle-item-size) -
+                  var(--forge-target-size-min)
+              ) /
+              2
+          )
+        )
+      );
+      content: '';
     }
 
+    &:active:not([data-disabled]),
     &[data-pressed] {
       background-color: var(--forge-accent);
       color: var(--forge-accent-foreground);
@@ -94,6 +116,16 @@
       inline-size: 1em;
       block-size: 1em;
       pointer-events: none;
+    }
+  }
+
+  @media (hover: hover) {
+    .forge-mode-toggle-item:hover:not(
+        [data-disabled],
+        [data-pressed],
+        :active
+      ) {
+      color: var(--forge-foreground);
     }
   }
 

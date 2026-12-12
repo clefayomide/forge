@@ -52,23 +52,44 @@
 
   /* Three classes, so it wins over ButtonIcon's own size rules. */
   .forge-upload-chip .forge-button.forge-upload-remove {
-    inline-size: calc(
+    --forge-upload-remove-size: calc(
       var(--forge-upload-chip-height) - 2 * var(--forge-upload-chip-inset)
     );
-    block-size: calc(
-      var(--forge-upload-chip-height) - 2 * var(--forge-upload-chip-inset)
-    );
+
+    position: relative;
+    inline-size: var(--forge-upload-remove-size);
+    block-size: var(--forge-upload-remove-size);
     padding: 0;
     border-radius: calc(var(--forge-radius) - var(--forge-upload-chip-inset));
     color: var(--forge-muted-foreground);
 
-    &:hover:not([data-disabled]) {
+    /* At least the minimum target size to press, without growing the
+       button (it reaches over the chip's edge padding). */
+    &::before {
+      position: absolute;
+      inset: min(
+        0rem,
+        calc(
+          (var(--forge-upload-remove-size) - var(--forge-target-size-min)) / 2
+        )
+      );
+      content: '';
+    }
+
+    &:active:not([data-disabled]) {
       color: var(--forge-foreground);
     }
 
     /* The ring sits against the button, inside the chip's border. */
     &:focus-visible {
       outline-offset: 0;
+    }
+  }
+
+  @media (hover: hover) {
+    .forge-upload-chip
+      .forge-button.forge-upload-remove:hover:not([data-disabled]) {
+      color: var(--forge-foreground);
     }
   }
 }
