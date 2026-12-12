@@ -25,4 +25,5 @@
 @import '../internal/file-selection/file-selection.css';
 @import '../react/upload/upload.css';
 @import '../react/upload-dropzone/upload-dropzone.css';
+@import '../react/upload-avatar/upload-avatar.css';
 @import '../react/label/label.css';

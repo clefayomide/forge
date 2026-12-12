@@ -52,6 +52,7 @@ export { Input } from './input/index.ts';
 export { Label } from './label/index.ts';
 export { PasswordInput } from './password-input/index.ts';
 export { Upload } from './upload/index.ts';
+export { UploadAvatar } from './upload-avatar/index.ts';
 export { UploadDropzone } from './upload-dropzone/index.ts';
 export type {
   InputAnimation,
@@ -72,6 +73,11 @@ export type {
   UploadRejectionReason,
   UploadSize,
 } from './upload/index.ts';
+export type {
+  UploadAvatarLabels,
+  UploadAvatarProps,
+  UploadAvatarShape,
+} from './upload-avatar/index.ts';
 export type {
   UploadDropzoneLabels,
   UploadDropzoneProps,

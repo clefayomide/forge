@@ -1,0 +1,63 @@
+/*
+ * UploadAvatar. A row: the hidden file input, a preview (`data-shape` on
+ * the root makes it round or square), and the choose/change and remove
+ * buttons. The shared parts (hidden input, focus ring and invalid state on
+ * the button, disabled, animations) are in
+ * `internal/file-selection/file-selection.css`. The root's `data-size` sets
+ * the preview's size; the buttons take the same size.
+ */
+@layer forge {
+  :root {
+    --forge-upload-avatar-size-sm: 3rem;
+    --forge-upload-avatar-size-md: 4rem;
+    --forge-upload-avatar-size-lg: 5rem;
+  }
+
+  .forge-upload-avatar {
+    --forge-upload-avatar-size: var(--forge-upload-avatar-size-md);
+  }
+
+  .forge-upload-avatar[data-size='sm'] {
+    --forge-upload-avatar-size: var(--forge-upload-avatar-size-sm);
+  }
+
+  .forge-upload-avatar[data-size='lg'] {
+    --forge-upload-avatar-size: var(--forge-upload-avatar-size-lg);
+  }
+
+  .forge-upload-avatar-preview {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    inline-size: var(--forge-upload-avatar-size);
+    block-size: var(--forge-upload-avatar-size);
+    overflow: hidden;
+    border: 1px solid var(--forge-border);
+    border-radius: 50%;
+    background-color: var(--forge-muted);
+    color: var(--forge-muted-foreground);
+    cursor: pointer;
+    transition-property: border-color, background-color;
+    transition-duration: var(--forge-duration-fast);
+    transition-timing-function: var(--forge-ease-out);
+
+    &[data-dragging] {
+      border-color: var(--forge-ring);
+      background-color: var(--forge-accent);
+    }
+  }
+
+  .forge-upload-avatar[data-shape='square'] .forge-upload-avatar-preview {
+    border-radius: var(--forge-radius);
+  }
+
+  .forge-upload-avatar-image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .forge-upload-avatar-placeholder {
+    inline-size: 40%;
+    block-size: 40%;
+  }
+}
