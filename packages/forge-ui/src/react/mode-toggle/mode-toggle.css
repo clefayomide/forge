@@ -37,6 +37,7 @@
       --forge-mode-toggle-height: var(--forge-mode-toggle-height-sm);
 
       font-size: var(--forge-text-sm);
+      letter-spacing: var(--forge-tracking-sm);
     }
 
     /* Base UI sets data-orientation; vertical stacks the buttons. */

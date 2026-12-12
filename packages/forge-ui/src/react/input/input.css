@@ -95,6 +95,7 @@
 
     padding-inline: var(--forge-input-padding-sm);
     font-size: var(--forge-text-sm);
+    letter-spacing: var(--forge-tracking-sm);
   }
 
   .forge-input[data-size='lg'] {

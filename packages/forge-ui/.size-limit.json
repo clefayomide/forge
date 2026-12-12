@@ -187,6 +187,6 @@
     "name": "styles.css",
     "path": "dist/styles.css",
     "gzip": true,
-    "limit": "5300 B"
+    "limit": "5450 B"
   }
 ]
