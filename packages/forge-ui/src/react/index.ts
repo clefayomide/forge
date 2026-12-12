@@ -48,6 +48,7 @@ export type {
   TextTone,
 } from './text/index.ts';
 
+export { Field } from './field/index.ts';
 export { Input } from './input/index.ts';
 export { Label } from './label/index.ts';
 export { PasswordInput } from './password-input/index.ts';
@@ -56,6 +57,21 @@ export { Upload } from './upload/index.ts';
 export { UploadAvatar } from './upload-avatar/index.ts';
 export { UploadDropzone } from './upload-dropzone/index.ts';
 export { UploadGallery } from './upload-gallery/index.ts';
+export type {
+  FieldAnimation,
+  FieldDescriptionProps,
+  FieldDescriptionState,
+  FieldErrorProps,
+  FieldErrorState,
+  FieldItemProps,
+  FieldItemState,
+  FieldLabelProps,
+  FieldLabelState,
+  FieldRootProps,
+  FieldRootState,
+  FieldValidityProps,
+  FieldValidityState,
+} from './field/index.ts';
 export type {
   InputAnimation,
   InputProps,

@@ -1,0 +1,63 @@
+/*
+ * Field. The root is a column of the label, control, description and error.
+ * The label reuses Label's styles (`forge-label`), and the description and
+ * error reuse Text's (`forge-text` with `data-size="sm"`). Base UI sets the
+ * state attributes (`data-disabled`, `data-invalid`, `data-touched`, …);
+ * `data-animation` on the root animates the error as it appears.
+ */
+@layer forge {
+  :root {
+    /* Space between the label, control, description and error */
+    --forge-field-gap: var(--forge-space-2);
+    --forge-field-item-gap: var(--forge-space-2);
+  }
+
+  .forge-field {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--forge-field-gap);
+    min-inline-size: 0;
+  }
+
+  .forge-field-item {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-field-item-gap);
+  }
+
+  .forge-field-description[data-disabled] {
+    opacity: var(--forge-opacity-disabled);
+  }
+
+  .forge-text.forge-field-error {
+    color: var(--forge-destructive);
+  }
+
+  /* Animations (opt-in through the `animation` prop on Root) */
+  .forge-field[data-animation='fade-in'] .forge-field-error {
+    animation: forge-fade-in var(--forge-duration-base) var(--forge-ease-out);
+  }
+
+  .forge-field[data-animation='slide-down'] .forge-field-error {
+    animation: forge-field-slide-down var(--forge-duration-base)
+      var(--forge-ease-out);
+  }
+
+  @keyframes forge-field-slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--forge-entrance-offset) * -1));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .forge-field[data-animation='fade-in'] .forge-field-error {
+      animation: none;
+    }
+
+    .forge-field[data-animation='slide-down'] .forge-field-error {
+      animation: none;
+    }
+  }
+}
