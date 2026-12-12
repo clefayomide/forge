@@ -18,6 +18,10 @@ export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
     baseUiParts: ['button', 'field', 'fieldset', 'input', 'use-render'],
     icons: ['HideIcon', 'ShowIcon'],
   },
+  Textarea: {
+    uses: ['input'],
+    baseUiParts: ['field', 'fieldset', 'input'],
+  },
   Upload: {
     uses: ['button', 'button-icon', 'flex', 'text'],
     baseUiParts: ['button', 'field', 'fieldset', 'input', 'use-render'],
