@@ -10,7 +10,7 @@ A compact file picker: an outline Button that opens the file chooser, and the ch
 ## When to use it
 
 - Use it for attachments in a dense form: a support ticket, an expense line, a resume.
-- Use `UploadDropzone` for drag and drop and larger document uploads, and `UploadAvatar` for one image (a profile photo, a logo).
+- Use `UploadDropzone` for drag and drop and larger document uploads, `UploadAvatar` for one image (a profile photo, a logo), and `UploadGallery` for several images.
 - Use `Input type="file"` only when you want the browser's own picker look.
 
 ## Tier
