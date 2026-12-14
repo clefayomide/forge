@@ -63,6 +63,13 @@
     "limit": "375 B"
   },
   {
+    "name": "Field",
+    "path": "dist/react/index.js",
+    "import": "{ Field }",
+    "gzip": true,
+    "limit": "525 B"
+  },
+  {
     "name": "Input",
     "path": "dist/react/index.js",
     "import": "{ Input }",

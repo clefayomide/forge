@@ -9,6 +9,8 @@ import {
   PACKAGE_DIR,
 } from '../tooling/bundle/index.ts';
 
+import { componentModules } from './build-output.mock.ts';
+
 assertBuilt();
 
 const SRC_DIR = join(PACKAGE_DIR, 'src');
@@ -50,9 +52,11 @@ describe('build output use client', () => {
     (entry) => {
       const folder = entry.split('/')[1] ?? '';
 
-      expect(
-        isClientModule(join(DIST_DIR, 'react', folder, `${folder}.js`)),
-      ).toBe(true);
+      for (const module of componentModules(folder)) {
+        expect(isClientModule(join(DIST_DIR, 'react', folder, module))).toBe(
+          true,
+        );
+      }
     },
   );
 });

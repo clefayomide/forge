@@ -6,7 +6,11 @@ import {
   exportsOf,
 } from '../tooling/bundle/index.ts';
 
-import { COMPONENT_CONTENTS, iconFileName } from './build-output.mock.ts';
+import {
+  COMPONENT_CONTENTS,
+  componentModules,
+  iconFileName,
+} from './build-output.mock.ts';
 
 assertBuilt();
 
@@ -57,7 +61,9 @@ describe('build output tree-shaking', () => {
         'utils/',
       ];
 
-      expect(forgeFiles).toContain(`${folder}${folder.split('/')[1]}.js`);
+      for (const module of componentModules(folder.split('/')[1] ?? '')) {
+        expect(forgeFiles).toContain(`${folder}${module}`);
+      }
       expect(
         forgeFiles.filter(
           (file) => !allowed.some((folder) => file.startsWith(folder)),

@@ -94,12 +94,16 @@ function typeOf(prop: PropItem, tuples: string[][]): string {
   return name;
 }
 
-function renderComponent(doc: ComponentDoc, tuples: string[][]): string {
+function renderComponent(
+  doc: ComponentDoc,
+  tuples: string[][],
+  title = doc.displayName,
+): string {
   const props = Object.values(doc.props)
     .filter(isOwnProp)
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  const lines = [`### \`${doc.displayName}\``, ''];
+  const lines = [`### \`${title}\``, ''];
   if (doc.description) lines.push(doc.description.trim(), '');
 
   if (props.length === 0) {
@@ -159,10 +163,38 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
 
   const moduleSymbol = checker.getSymbolAtLocation(entry);
   const exports = moduleSymbol ? checker.getExportsOfModule(moduleSymbol) : [];
-  const resolve = (symbol: ts.Symbol) =>
-    symbol.flags & ts.SymbolFlags.Alias
-      ? checker.getAliasedSymbol(symbol)
-      : symbol;
+  // Follows re-exports, and a shorthand property (`{ Root }` in a compound
+  // component's object) to the value it names.
+  const resolve = (symbol: ts.Symbol): ts.Symbol => {
+    if (symbol.flags & ts.SymbolFlags.Alias) {
+      return checker.getAliasedSymbol(symbol);
+    }
+    const declaration = symbol.valueDeclaration;
+    if (declaration && ts.isShorthandPropertyAssignment(declaration)) {
+      const value = checker.getShorthandAssignmentValueSymbol(declaration);
+      return value ? resolve(value) : symbol;
+    }
+
+    return symbol;
+  };
+
+  // The parts of a compound component (`export const Dialog = { Root }`),
+  // so their props are documented too. Members declared in node_modules
+  // (React's own, on a forwardRef component) are left out.
+  const namespaceParts = (symbol: ts.Symbol): ts.Symbol[] => {
+    const decl = symbol.valueDeclaration;
+    if (decl === undefined) return [];
+
+    return checker
+      .getTypeOfSymbolAtLocation(symbol, decl)
+      .getProperties()
+      .map(resolve)
+      .filter((part) =>
+        (part.declarations ?? []).every(
+          (d) => !d.getSourceFile().fileName.includes('/node_modules/'),
+        ),
+      );
+  };
 
   const values = new Map(
     exports
@@ -182,19 +214,15 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
         ? []
         : [
             ...new Set(
-              [...values.values()].flatMap((s) =>
-                (s.declarations ?? []).map((d) => d.getSourceFile().fileName),
-              ),
+              [...values.values()]
+                .flatMap((s) => [s, ...namespaceParts(s)])
+                .flatMap((s) =>
+                  (s.declarations ?? []).map((d) => d.getSourceFile().fileName),
+                ),
             ),
           ],
       () => program,
     );
-  // Indexed once so each lookup is O(1); the first doc for a name wins, as before.
-  const docsByName = new Map<string, ComponentDoc>();
-  for (const doc of docs) {
-    if (!docsByName.has(doc.displayName)) docsByName.set(doc.displayName, doc);
-  }
-
   /** `Dialog.Root` resolves through the `Dialog` namespace export. */
   function lookup(name: string): ts.Symbol | undefined {
     const [head = '', ...rest] = name.split('.');
@@ -212,6 +240,28 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
     }
 
     return symbol;
+  }
+
+  /**
+   * The props doc for an exported component or a namespace part
+   * (`Dialog.Root`): the doc of that name from the file that declares it,
+   * since parts of different namespaces share names such as `Root`, and a
+   * part can share a name with a top-level component (`Field.Label`,
+   * `Label`).
+   */
+  function docFor(name: string): ComponentDoc | undefined {
+    const symbol = lookup(name);
+    if (symbol === undefined) return undefined;
+
+    const target = resolve(symbol);
+    const file = (
+      target.valueDeclaration ?? target.declarations?.[0]
+    )?.getSourceFile().fileName;
+    const displayName = name.split('.').at(-1);
+
+    return docs.find(
+      (doc) => doc.displayName === displayName && doc.filePath === file,
+    );
   }
 
   function renderSignature(name: string, symbol: ts.Symbol): string {
@@ -236,9 +286,11 @@ export function createApiSource(options: ApiSourceOptions): ApiSource {
         .map((name) => {
           // docgen treats any one-argument function as a component; only
           // PascalCase names are (hooks such as `useTheme` get a signature).
-          const doc = /^[A-Z]/.test(name) ? docsByName.get(name) : undefined;
+          const doc = /^[A-Z]/.test(name.split('.').at(-1) ?? '')
+            ? docFor(name)
+            : undefined;
 
-          if (doc) return renderComponent(doc, tuples);
+          if (doc) return renderComponent(doc, tuples, name);
 
           const symbol = lookup(name);
 
