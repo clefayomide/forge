@@ -11,7 +11,12 @@ const source = createApiSource({
 
 describe('API reference rendering', () => {
   it('lists runtime exports only, not types', () => {
-    expect(source.exportNames).toEqual(['Badge', 'Panel', 'useCounter']);
+    expect(source.exportNames).toEqual([
+      'Badge',
+      'Card',
+      'Panel',
+      'useCounter',
+    ]);
   });
 
   it('renders a props table for a component', () => {
@@ -57,7 +62,22 @@ describe('API reference rendering', () => {
   });
 
   it('resolves compound parts through their namespace', () => {
-    expect(source.render(['Panel.Root'])).toContain('Panel.Root: (props:');
+    const md = source.render(['Panel.Root']);
+
+    expect(md).toContain('### `Panel.Root`');
+    expect(md).toContain(
+      "| `open` | `boolean` |  | Shows the panel's content. |",
+    );
+  });
+
+  it('documents each namespace part from its own file when parts share a name', () => {
+    const md = source.render(['Card.Root']);
+
+    expect(md).toContain('### `Card.Root`');
+    expect(md).toContain(
+      '| `bordered` | `boolean` |  | Draws a border around the card. |',
+    );
+    expect(md).not.toContain('`open`');
   });
 
   it('fails on a name the entry does not export', () => {
