@@ -62,16 +62,25 @@ describe('mode toggle animations', () => {
     expect(rules.reducedMotion).toEqual(['spin']);
   });
 
-  it('styles circle-reveal on the page view transition, with a reduced-motion rule', () => {
-    const reveal = ':root[data-forge-mode-reveal]::view-transition-new(root)';
+  it('styles circle-reveal on the page view transition, as a fade under reduced motion', () => {
     const [outside = '', reduced = ''] = css.split(
       '@media (prefers-reduced-motion: reduce)',
     );
 
     expect(outside).toMatch(
-      /:root\[data-forge-mode-reveal\]::view-transition-new\(root\) \{\s*animation: forge-mode-toggle-reveal /,
+      /:root\[data-forge-mode-reveal='circle-reveal'\]::view-transition-new\(root\) \{\s*animation: forge-mode-toggle-reveal /,
     );
-    expect(reduced).toContain(`${reveal} {\n      animation: none;`);
+    expect(reduced).toMatch(
+      /:root\[data-forge-mode-reveal='circle-reveal'\]::view-transition-new\(root\) \{\s*animation: forge-fade-in /,
+    );
+  });
+
+  it('styles fade as the shared opacity fade on the page view transition', () => {
+    const [outside = ''] = css.split('@media (prefers-reduced-motion: reduce)');
+
+    expect(outside).toMatch(
+      /:root\[data-forge-mode-reveal='fade'\]::view-transition-new\(root\) \{\s*animation: forge-fade-in var\(--forge-duration-base\)/,
+    );
   });
 
   it('stops motion with the same selectors that start it, so the reduced rules win', () => {

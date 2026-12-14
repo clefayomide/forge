@@ -90,11 +90,11 @@
 
   @media (prefers-reduced-motion: reduce) {
     .forge-upload-root[data-animation='fade-in'] .forge-upload-item {
-      animation: none;
+      animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out);
     }
 
     .forge-upload-root[data-animation='slide-up'] .forge-upload-item {
-      animation: none;
+      animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out);
     }
   }
 }

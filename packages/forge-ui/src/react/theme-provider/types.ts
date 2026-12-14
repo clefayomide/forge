@@ -11,6 +11,13 @@ export type { ResolvedTheme, Theme, ThemeConfig };
 export interface ThemeProviderProps extends ThemeConfig {
   /** The app. ThemeProvider renders no element of its own. */
   children?: ReactNode;
+  /**
+   * Turns CSS transitions off for the moment the theme changes, so every
+   * colour on the page switches in the same frame. Set it to `false` to let
+   * elements with colour transitions ease into the new theme.
+   * @default true
+   */
+  disableTransitionOnChange?: boolean | undefined;
 }
 
 export interface UseThemeResult {

@@ -9,9 +9,10 @@ const REDUCED_MOTION =
 const ANIMATION_VALUE = /\[data-animation=['"]([a-z0-9-]+)['"]\]/g;
 // A flat rule (no nested blocks) inside the reduced-motion block.
 const FLAT_RULE = /([^{}]+)\{([^{}]*)\}/g;
-// Declarations that actually stop the movement.
+// Declarations that actually stop the movement: removing it, or swapping it
+// for the shared opacity-only fade (a gentler equivalent, not nothing).
 const STOPS_MOTION =
-  /(?:^|;)\s*(?:(?:transform|animation|transition)\s*:\s*none|display\s*:\s*none)\s*(?:;|$)/;
+  /(?:^|;)\s*(?:(?:transform|animation|transition)\s*:\s*none|display\s*:\s*none|animation\s*:\s*forge-fade-in(?![\w-])[^;]*)\s*(?:;|$)/;
 const MOTION_DECLARATION =
   /(?:^|[;{\s])((?:transition|animation)[a-z-]*)\s*:\s*([^;{}]+)/gi;
 const RAW_TIME = /(?<![\w-])\d*\.?\d+m?s\b/g;
@@ -49,7 +50,8 @@ const stoppedValues = (body: string) =>
 /**
  * Which `data-animation` values a stylesheet animates, and which it stops under
  * reduced motion: a value counts only when one of its reduced-motion rules sets
- * `transform`, `animation` or `transition` to `none`, or `display: none`.
+ * `transform`, `animation` or `transition` to `none`, or `display: none`, or
+ * swaps the animation for `forge-fade-in` (opacity only).
  */
 export function animationRules(css: string): AnimationRules {
   const text = stripComments(css);

@@ -20,6 +20,42 @@ function override(name: string, descriptor: PropertyDescriptor): void {
   });
 }
 
+/**
+ * Records, in order, each time <html> gets or loses the `dark` class or the
+ * theme-switching attribute (which turns transitions off). Call the returned
+ * function to stop and read them: `['switching on', 'dark', 'switching off']`.
+ */
+export function recordThemeSwitches(): () => string[] {
+  const root = document.documentElement;
+  const changes: string[] = [];
+  // Each record is one change, so the attribute's state flips every time
+  // (happy-dom reports no old value when an attribute is removed).
+  let switching = root.hasAttribute('data-forge-theme-switching');
+  const read = (records: MutationRecord[]) => {
+    for (const { attributeName, oldValue } of records) {
+      if (attributeName === 'class') {
+        const dark = root.classList.contains('dark');
+        const wasDark = /(^|\s)dark(\s|$)/.test(oldValue ?? '');
+        if (dark !== wasDark) changes.push(dark ? 'dark' : 'light');
+      } else {
+        switching = !switching;
+        changes.push(`switching ${switching ? 'on' : 'off'}`);
+      }
+    }
+  };
+  const observer = new MutationObserver(read);
+  observer.observe(root, {
+    attributeFilter: ['class', 'data-forge-theme-switching'],
+    attributeOldValue: true,
+  });
+
+  return () => {
+    read(observer.takeRecords());
+    observer.disconnect();
+    return changes;
+  };
+}
+
 /** Sets the OS to light or dark mode, with a way to switch it while a test runs. */
 export function mockSystemTheme(dark: boolean): SystemThemeControl {
   const listeners = new Set<(event: MediaQueryListEvent) => void>();

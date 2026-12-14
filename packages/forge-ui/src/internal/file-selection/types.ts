@@ -59,7 +59,7 @@ export interface UploadBaseProps extends Omit<
   size?: UploadSize | undefined;
   /**
    * Opt-in motion for files as they appear: `fade-in` or `slide-up`.
-   * No motion under `prefers-reduced-motion`.
+   * Under `prefers-reduced-motion`, a short fade without movement.
    * @default 'none'
    */
   animation?: UploadAnimation | undefined;

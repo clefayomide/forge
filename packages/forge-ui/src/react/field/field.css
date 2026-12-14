@@ -53,11 +53,11 @@
 
   @media (prefers-reduced-motion: reduce) {
     .forge-field[data-animation='fade-in'] .forge-field-error {
-      animation: none;
+      animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out);
     }
 
     .forge-field[data-animation='slide-down'] .forge-field-error {
-      animation: none;
+      animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out);
     }
   }
 }

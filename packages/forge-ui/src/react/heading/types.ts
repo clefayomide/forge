@@ -40,7 +40,7 @@ export interface HeadingProps extends Omit<
   /**
    * Opt-in entrance motion, played once when the heading mounts: `fade-in`,
    * `slide-up` (fades in while rising) or `blur-in` (fades in from a blur).
-   * No motion under `prefers-reduced-motion`.
+   * Under `prefers-reduced-motion`, a short fade without movement.
    * @default 'none'
    */
   animation?: HeadingAnimation | undefined;

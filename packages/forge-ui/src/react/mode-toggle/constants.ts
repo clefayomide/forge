@@ -11,6 +11,7 @@ export const MODE_TOGGLE_SIZES = ['sm', 'md'] as const;
 export const MODE_TOGGLE_ANIMATIONS = [
   'none',
   'spin',
+  'fade',
   'circle-reveal',
 ] as const;
 

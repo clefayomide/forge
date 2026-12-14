@@ -33,7 +33,7 @@ the focus, the ref and the other props.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `accept` | `string` | `image/*` | The file types accepted. |
-| `animation` | `"none" \| "fade-in" \| "slide-up"` | `none` | Opt-in motion for files as they appear: `fade-in` or `slide-up`. No motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "fade-in" \| "slide-up"` | `none` | Opt-in motion for files as they appear: `fade-in` or `slide-up`. Under `prefers-reduced-motion`, a short fade without movement. |
 | `className` | `string` |  | Classes for the root. Other props, and the ref, go to the file input. |
 | `labels` | `Partial<UploadAvatarLabels>` |  | The buttons' text, for translation. Defaults to English. |
 | `maxSize` | `number` |  | The largest file accepted, in bytes. Larger files aren't added and are reported to `onReject`. |
@@ -91,7 +91,7 @@ A square logo, translated:
 
 ## Animations
 
-`animation` is the image's entrance when one is chosen: `fade-in` or `slide-up`. Removed under `prefers-reduced-motion: reduce`.
+`animation` is the image's entrance when one is chosen: `fade-in` or `slide-up`. Under `prefers-reduced-motion: reduce` it becomes a short fade, with no movement.
 
 ## Tokens used
 

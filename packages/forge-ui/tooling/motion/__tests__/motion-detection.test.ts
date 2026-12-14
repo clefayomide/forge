@@ -34,6 +34,23 @@ describe('motion detection', () => {
     expect(animationRules(css).reducedMotion).toEqual(['lift', 'shine']);
   });
 
+  it('counts swapping the movement for the shared opacity fade, and no other animation', () => {
+    const css = `
+      .a[data-animation='slide-up'] { animation: forge-slide-up 1s; }
+      .a[data-animation='blur-in'] { animation: forge-blur-in 1s; }
+      .a[data-animation='spin'] { animation: spin 1s; }
+      .a[data-animation='rise'] { animation: rise 1s; }
+      @media (prefers-reduced-motion: reduce) {
+        .a[data-animation='slide-up'] { animation: forge-fade-in var(--d) var(--e) both; }
+        .a[data-animation='blur-in'] { animation: forge-blur-in var(--d); }
+        .a[data-animation='spin'] { animation: forge-fade-inward 1s; }
+        .a[data-animation='rise'] { animation: forge-fade-in-up 1s; }
+      }
+    `;
+
+    expect(animationRules(css).reducedMotion).toEqual(['slide-up']);
+  });
+
   it('flags raw durations and easings in transition and animation declarations', () => {
     expect(
       rawMotionValues(

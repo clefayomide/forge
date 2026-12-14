@@ -30,10 +30,11 @@
       both;
   }
 
-  /* Reduced motion: the label is simply there. */
+  /* Reduced motion: a shorter fade. */
   @media (prefers-reduced-motion: reduce) {
     .forge-label[data-animation='fade-in'] {
-      animation: none;
+      animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out)
+        both;
     }
   }
 }

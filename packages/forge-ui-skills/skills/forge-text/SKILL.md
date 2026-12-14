@@ -29,7 +29,7 @@ numbers or monospace font. Use `render` for other elements, such as `<span />`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `animation` | `"none" \| "fade-in" \| "slide-up" \| "blur-in"` | `none` | Opt-in entrance motion, played once when the text mounts: `fade-in`, `slide-up` (fades in while rising) or `blur-in` (fades in from a blur). No motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "fade-in" \| "slide-up" \| "blur-in"` | `none` | Opt-in entrance motion, played once when the text mounts: `fade-in`, `slide-up` (fades in while rising) or `blur-in` (fades in from a blur). Under `prefers-reduced-motion`, a short fade without movement. |
 | `className` | `string \| ((state: TextState) => string)` |  | CSS class applied to the element, or a function that returns a class based on the component's state. |
 | `mono` | `boolean` | `false` | Sets the text in the monospace font, for code-like values such as IDs, keys, file names and commands. It changes only the font: pair it with `render={<code />}` when the text is code. |
 | `render` | `RenderProp<TextState>` |  | Replaces the `<p>`, for example with `<span />` for text inside a line, or `<time />`. |
@@ -90,7 +90,7 @@ Code-like values in the monospace font; add `render={<code />}` when the text is
 
 - `muted` meets text contrast (4.5:1) on the background and card colours, in both modes. Don't put it on other coloured fills.
 - Don't convey meaning by tone alone: say "Error: …", not just a red colour.
-- Entrance animations are removed under `prefers-reduced-motion: reduce`.
+- Under `prefers-reduced-motion: reduce`, every entrance animation becomes a short fade with no movement or blur, so the text still appears gently.
 
 ## Animations
 

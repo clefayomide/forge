@@ -137,7 +137,7 @@
     "path": "dist/react/index.js",
     "import": "{ ThemeProvider, useTheme }",
     "gzip": true,
-    "limit": "1125 B"
+    "limit": "1250 B"
   },
   {
     "name": "ModeToggle",
@@ -194,6 +194,6 @@
     "name": "styles.css",
     "path": "dist/styles.css",
     "gzip": true,
-    "limit": "5525 B"
+    "limit": "5600 B"
   }
 ]
