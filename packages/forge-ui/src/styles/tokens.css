@@ -31,6 +31,23 @@
     --forge-leading-heading: 1.2;
     --forge-tracking-normal: -0.006em;
     --forge-tracking-heading: -0.02em;
+    /* Letter spacing changes with size: small text stays open for
+       legibility, and the larger the text the tighter it gets. Line height
+       tightens as headings grow. The `lg` heading (24px, an h2) uses the
+       two tokens above, so overriding those still changes it. */
+    --forge-tracking-xs: 0em;
+    --forge-tracking-sm: 0em;
+    --forge-tracking-lg: -0.011em;
+    --forge-tracking-heading-sm: -0.011em;
+    --forge-tracking-heading-md: -0.015em;
+    --forge-tracking-heading-lg: var(--forge-tracking-heading);
+    --forge-tracking-heading-xl: -0.022em;
+    --forge-tracking-heading-2xl: -0.025em;
+    --forge-leading-heading-sm: 1.3;
+    --forge-leading-heading-md: 1.25;
+    --forge-leading-heading-lg: var(--forge-leading-heading);
+    --forge-leading-heading-xl: 1.15;
+    --forge-leading-heading-2xl: 1.1;
     --forge-font-weight-heading: 600;
 
     /* Spacing: a 4px (0.25rem) scale for gaps, padding and margins */

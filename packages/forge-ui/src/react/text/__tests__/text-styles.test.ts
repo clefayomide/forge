@@ -24,11 +24,20 @@ describe('text styles', () => {
     expect(block('.forge-text')).toContain('color: var(--forge-foreground);');
   });
 
+  it('sets size md letter spacing and line height from the body tokens', () => {
+    expect(block('.forge-text')).toContain(
+      'line-height: var(--forge-leading-normal);',
+    );
+    expect(block('.forge-text')).toContain(
+      'letter-spacing: var(--forge-tracking-normal);',
+    );
+  });
+
   it.each(TEXT_SIZES.filter((size) => size !== 'md'))(
-    'sets the %s font size from its token',
+    'sets the %s font size and letter spacing from their tokens',
     (size) => {
       expect(block(`.forge-text[data-size='${size}']`)).toBe(
-        `font-size: var(--forge-text-${size});`,
+        `font-size: var(--forge-text-${size}); letter-spacing: var(--forge-tracking-${size});`,
       );
     },
   );

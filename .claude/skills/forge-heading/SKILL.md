@@ -85,7 +85,9 @@ An entrance animation, played once when the heading mounts:
 ## Tokens used
 
 - `--forge-text-lg` to `--forge-text-4xl`: the sizes `sm` to `2xl`
-- `--forge-font-weight-heading`, `--forge-leading-heading`, `--forge-tracking-heading`: weight, line height and letter spacing
+- `--forge-font-weight-heading`: weight
+- `--forge-leading-heading-sm` to `-2xl` and `--forge-tracking-heading-sm` to `-2xl`: line height and letter spacing per size, both tighter as the heading grows (1.3 and -0.011em at `sm`, 1.1 and -0.025em at `2xl`)
+- `--forge-leading-heading`, `--forge-tracking-heading`: the `lg` size's values, which the per-size tokens alias, so overriding them changes `lg` only
 - `--forge-foreground`: the colour
 - `--forge-entrance-offset`, `--forge-entrance-blur`, `--forge-duration-slow`, `--forge-ease-out`: the entrance animations (shared with Text)
 

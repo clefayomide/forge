@@ -101,7 +101,8 @@ Code-like values in the monospace font; add `render={<code />}` when the text is
 - `--forge-text-xs`, `--forge-text-sm`, `--forge-text-base`, `--forge-text-lg`: the sizes `xs` to `lg`
 - `--forge-foreground`, `--forge-muted-foreground`: the tones
 - `--forge-font-mono`: `mono`
-- `--forge-leading-normal`, `--forge-tracking-normal`: line height and letter spacing
+- `--forge-leading-normal`: line height
+- `--forge-tracking-normal` (`md`), `--forge-tracking-xs`, `--forge-tracking-sm`, `--forge-tracking-lg`: letter spacing per size; small text stays open (0) for legibility, larger text is tighter
 - `--forge-entrance-offset`, `--forge-entrance-blur`, `--forge-duration-slow`, `--forge-ease-out`: the entrance animations (shared with Heading)
 
 ## Do and don't

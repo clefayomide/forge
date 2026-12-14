@@ -1,6 +1,7 @@
 /*
  * Heading. The size is selected by `data-size` (set from the level when the
- * `size` prop is absent) and the entrance motion by `data-animation`.
+ * `size` prop is absent) and the entrance motion by `data-animation`. Each
+ * size has its own line height and letter spacing, both tighter as it grows.
  * The entrance keyframes are shared (`styles/motion.css`).
  */
 @layer forge {
@@ -18,22 +19,32 @@
   /* Sizes */
   .forge-heading[data-size='sm'] {
     font-size: var(--forge-text-lg);
+    line-height: var(--forge-leading-heading-sm);
+    letter-spacing: var(--forge-tracking-heading-sm);
   }
 
   .forge-heading[data-size='md'] {
     font-size: var(--forge-text-xl);
+    line-height: var(--forge-leading-heading-md);
+    letter-spacing: var(--forge-tracking-heading-md);
   }
 
   .forge-heading[data-size='lg'] {
     font-size: var(--forge-text-2xl);
+    line-height: var(--forge-leading-heading-lg);
+    letter-spacing: var(--forge-tracking-heading-lg);
   }
 
   .forge-heading[data-size='xl'] {
     font-size: var(--forge-text-3xl);
+    line-height: var(--forge-leading-heading-xl);
+    letter-spacing: var(--forge-tracking-heading-xl);
   }
 
   .forge-heading[data-size='2xl'] {
     font-size: var(--forge-text-4xl);
+    line-height: var(--forge-leading-heading-2xl);
+    letter-spacing: var(--forge-tracking-heading-2xl);
   }
 
   /* Entrance animations (opt-in through the `animation` prop), played once on mount */
