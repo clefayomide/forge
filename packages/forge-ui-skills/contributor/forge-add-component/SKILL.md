@@ -23,7 +23,7 @@ Build only components in the inventory in `plan/FORGE-DESIGN-SYSTEM.md`, in its 
 ## 2. Choose the tier
 
 - **Simple:** one element, no meaningful parts. Usage is just `<Badge>New</Badge>`: no `.Root`, no required children.
-- **Compound:** real parts. Use Base UI's part names as a namespace (`Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`). Never invent another hierarchy or collapse parts into props (`<Dialog title="…" />`). Overlay `Popup` parts bundle Portal, Positioner and Backdrop, with escape hatches (`portal={false}`, `container`, `backdrop={false}`, `positionerProps`).
+- **Compound:** real parts. Use Base UI's part names as a namespace (`Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`). Never invent another hierarchy or collapse parts into props (`<Dialog title="…" />`). Overlay `Popup` parts bundle Portal, Positioner and Backdrop, with escape hatches (`portal={false}`, `container`, `backdrop={false}`, `positionerProps`). Put each part in its own module (`tabs-root.tsx`, `tabs-list.tsx`) named after the part (`export const Root = forwardRef(function Root …)`), and export the namespace from `index.ts` as a plain object, `export const Tabs = { Root, List, Tab, Panel }`, not `export * as`, which the build turns into a runtime helper. The skill's API block lists the parts (`<!-- forge:api:start Tabs.Root Tabs.List -->`).
 - For a simple component that also needs composable parts, export an `XParts` namespace beside it (`CheckboxParts.Root`). Never attach static properties to the function, because that breaks tree-shaking.
 
 ## 3. Build on Base UI
@@ -99,7 +99,7 @@ Create `packages/forge-ui-skills/skills/forge-<name>/SKILL.md` from [the templat
 - The new CSS and export also grow `styles.css` and `Whole barrel`. Raise those limits the same way, never by more than the growth needs, and state each raise and its reason in the review packet.
 - The `./react/<name>` subpath needs nothing extra: the build adds one entry per folder in `src/react/`.
 - Justify any new dependency's gzipped cost in the review packet.
-- Declare what it may bring into an app's bundle in `COMPONENT_CONTENTS` (`packages/forge-ui/__tests__/build-output.mock.ts`): the other Forge components it uses and the Base UI parts it is built on. `test-build` bundles the built package and fails when a component brings in anything else, when the barrel and its subpath bundle differently, or when its module loses `'use client'`.
+- Declare what it may bring into an app's bundle in `COMPONENT_CONTENTS` (`packages/forge-ui/__tests__/build-output.mock.ts`): the other Forge components it uses and the Base UI parts it is built on. `test-build` bundles the built package and fails when a component brings in anything else, when the barrel and its subpath bundle differently, or when its module loses `'use client'`. A compound component lists its part modules in `COMPONENT_MODULES` in the same file.
 
 ## 12. Checks and commit
 

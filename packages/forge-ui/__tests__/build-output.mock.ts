@@ -12,6 +12,7 @@ export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
   Flex: { uses: [], baseUiParts: ['use-render'] },
   Grid: { uses: [], baseUiParts: ['use-render'] },
   Heading: { uses: [], baseUiParts: ['use-render'] },
+  Field: { uses: [], baseUiParts: ['field', 'fieldset'] },
   Input: { uses: [], baseUiParts: ['field', 'fieldset', 'input'] },
   PasswordInput: {
     uses: ['button', 'button-icon', 'flex', 'input'],
@@ -53,6 +54,27 @@ export const COMPONENT_CONTENTS: Readonly<Record<string, ExpectedContents>> = {
   ThemeProvider: { uses: [], baseUiParts: [] },
   useTheme: { uses: [], baseUiParts: [] },
 };
+
+/**
+ * The modules a component folder is made of, when it isn't one
+ * `<folder>.js`: a compound component keeps each part in its own module.
+ * Each must keep `'use client'`.
+ */
+export const COMPONENT_MODULES: Readonly<Record<string, readonly string[]>> = {
+  field: [
+    'field-description.js',
+    'field-error.js',
+    'field-item.js',
+    'field-label.js',
+    'field-root.js',
+    'field-validity.js',
+  ],
+};
+
+/** The modules of a component folder: its parts, or `<folder>.js`. */
+export function componentModules(folder: string): readonly string[] {
+  return COMPONENT_MODULES[folder] ?? [`${folder}.js`];
+}
 
 /** `AddIcon` → `add-icon`, the icon's file name. */
 export function iconFileName(name: string): string {
