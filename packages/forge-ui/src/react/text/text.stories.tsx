@@ -143,7 +143,7 @@ export const WithHeading: Story = {
   },
 };
 
-/** Entrance motion plays once on mount; Replay remounts the text. Under reduced motion it appears without movement. */
+/** Entrance motion plays once on mount; Replay remounts the text. Under reduced motion it fades in briefly, without movement or blur. */
 export const Animations: Story = {
   render: function Render(args) {
     const [run, setRun] = useState(0);

@@ -33,7 +33,7 @@ props.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `accept` | `string` | `image/*` | The file types accepted. |
-| `animation` | `"none" \| "fade-in" \| "slide-up"` | `none` | Opt-in motion for files as they appear: `fade-in` or `slide-up`. No motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "fade-in" \| "slide-up"` | `none` | Opt-in motion for files as they appear: `fade-in` or `slide-up`. Under `prefers-reduced-motion`, a short fade without movement. |
 | `className` | `string` |  | Classes for the root. Other props, and the ref, go to the file input. |
 | `labels` | `Partial<UploadGalleryLabels>` |  | The add tile's and thumbnails' text, for translation. Defaults to English. |
 | `maxFiles` | `number` |  | The most images that can be chosen. The add tile is hidden once it's reached, and more are reported to `onReject`. |
@@ -84,7 +84,7 @@ import { Flex, Label, UploadGallery } from '@victorolorunfemi/forge-ui/react';
 
 ## Animations
 
-`animation` is each thumbnail's entrance: `fade-in` or `slide-up`. Removed under `prefers-reduced-motion: reduce`.
+`animation` is each thumbnail's entrance: `fade-in` or `slide-up`. Under `prefers-reduced-motion: reduce` it becomes a short fade, with no movement.
 
 ## Tokens used
 

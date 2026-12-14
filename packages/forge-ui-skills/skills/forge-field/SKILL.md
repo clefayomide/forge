@@ -31,7 +31,7 @@ directly: the parts are linked automatically.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `actionsRef` | `RefObject<FieldRootActions \| null>` |  | A ref to imperative actions. - `validate`: Validates the field when called. |
-| `animation` | `"none" \| "fade-in" \| "slide-down"` | `none` | Opt-in motion for the error message as it appears: `fade-in` or `slide-down`. No motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "fade-in" \| "slide-down"` | `none` | Opt-in motion for the error message as it appears: `fade-in` or `slide-down`. Under `prefers-reduced-motion`, a short fade without movement. |
 | `className` | `string \| ((state: FieldRootState) => string)` |  | CSS class applied to the element, or a function that returns a class based on the component's state. |
 | `dirty` | `boolean` |  | Whether the field's value has been changed from its initial value. Useful when the field state is controlled by an external library. |
 | `disabled` | `boolean` | `false` | Whether the component should ignore user interaction. Takes precedence over the `disabled` prop on the `<Field.Control>` component. |
@@ -130,7 +130,7 @@ Custom validation, checked as people type:
 
 ## Animations
 
-`animation` on `Field.Root` is the error's entrance as it appears: `fade-in` or `slide-down`. Removed under `prefers-reduced-motion: reduce`.
+`animation` on `Field.Root` is the error's entrance as it appears: `fade-in` or `slide-down`. Under `prefers-reduced-motion: reduce` it becomes a short fade, with no movement.
 
 ## Tokens used
 

@@ -26,7 +26,10 @@ Provider and hook: `<ThemeProvider>` renders only its children; `useTheme()` mus
 
 Holds the light, dark or system theme for the app: saves the user's choice
 in localStorage, follows the operating system for `system`, keeps tabs in
-sync, and sets the `dark` class on `<html>`. Renders no element.
+sync, and sets the `dark` class on `<html>`. Renders no element. CSS
+transitions are off for the moment the theme changes (unless
+`disableTransitionOnChange` is `false`), so the whole page switches
+together.
 
 During server rendering and hydration the theme is `undefined`, so the
 server and browser render the same markup. Pair it with `getThemeScript`
@@ -36,6 +39,7 @@ server and browser render the same markup. Pair it with `getThemeScript`
 | --- | --- | --- | --- |
 | `children` | `ReactNode` |  | The app. ThemeProvider renders no element of its own. |
 | `defaultTheme` | `"light" \| "dark" \| "system"` | `'system'` | The theme used until the user chooses one. |
+| `disableTransitionOnChange` | `boolean` | `true` | Turns CSS transitions off for the moment the theme changes, so every colour on the page switches in the same frame. Set it to `false` to let elements with colour transitions ease into the new theme. |
 | `storageKey` | `string` | `'forge-theme'` | The `localStorage` key the chosen theme is stored under. |
 
 ### `useTheme`
@@ -125,6 +129,7 @@ export function DarkModeToggle() {
 ## Composition
 
 - Use one ThemeProvider per document; there is one `<html>` class to set.
+- CSS transitions are off for the moment the theme changes (`disableTransitionOnChange`, on by default), so every colour switches in the same frame instead of some easing in late. For a gentle change, use ModeToggle with `animation="fade"`.
 - Everything Forge renders follows the class automatically. App CSS should use Forge tokens (`var(--forge-background)`) rather than its own light and dark values.
 
 ## Accessibility

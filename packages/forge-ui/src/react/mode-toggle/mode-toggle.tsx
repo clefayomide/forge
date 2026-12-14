@@ -51,8 +51,8 @@ export const ModeToggle = forwardRef<HTMLDivElement, ModeToggleProps>(
       if (next === undefined) return;
 
       setChosen(next);
-      if (animation === 'circle-reveal') {
-        revealTheme(next, details.event, () => setTheme(next));
+      if (animation === 'circle-reveal' || animation === 'fade') {
+        revealTheme(animation, next, details.event, () => setTheme(next));
       } else {
         setTheme(next);
       }

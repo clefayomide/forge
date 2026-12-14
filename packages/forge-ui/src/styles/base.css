@@ -11,6 +11,16 @@
     color-scheme: dark;
   }
 
+  /* Set by ThemeProvider for the moment the theme changes, so every colour
+     switches in the same frame. Important in a layer, so it also wins over
+     the app's own transitions. */
+  [data-forge-theme-switching],
+  [data-forge-theme-switching] *,
+  [data-forge-theme-switching] *::before,
+  [data-forge-theme-switching] *::after {
+    transition: none !important;
+  }
+
   body {
     background-color: var(--forge-background);
     color: var(--forge-foreground);

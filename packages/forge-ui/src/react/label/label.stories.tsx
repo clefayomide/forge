@@ -52,7 +52,7 @@ export const Disabled: Story = {
   },
 };
 
-/** Entrance motion plays once on mount; Replay remounts the labels. Under reduced motion they appear without movement. */
+/** Entrance motion plays once on mount; Replay remounts the labels. Under reduced motion the fade is shorter. */
 export const Animations: Story = {
   render: function Render(args) {
     const [run, setRun] = useState(0);

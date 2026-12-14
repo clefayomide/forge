@@ -31,7 +31,7 @@ theme is known (during server rendering and hydration).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `animation` | `"none" \| "spin" \| "circle-reveal"` | `none` | Opt-in motion: `spin` turns the icon of the theme just chosen; `circle-reveal` reveals the new theme in a circle growing from the button, where the browser supports view transitions (elsewhere the theme switches at once). Reduced to no motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "spin" \| "fade" \| "circle-reveal"` | `none` | Opt-in motion: `spin` turns the icon of the theme just chosen; `fade` cross-fades the page into the new theme; `circle-reveal` reveals the new theme in a circle growing from the button. `fade` and `circle-reveal` need view transitions (elsewhere the theme switches at once). Under `prefers-reduced-motion`, `spin` stops and `circle-reveal` becomes a fade. |
 | `className` | `string \| ((state: ToggleGroupState) => string)` |  | CSS class applied to the element, or a function that returns a class based on the component's state. |
 | `disabled` | `boolean` | `false` | Whether the toggle group should ignore user interaction. |
 | `labels` | `Partial<ModeToggleLabels>` |  | Accessible names, to translate the English defaults ("Theme", "Light", "System", "Dark"). Any you leave out keep their default. |
@@ -69,7 +69,8 @@ Smaller, translated, and with the new theme growing from the button:
 - The current theme's button is pressed. Pressing it again keeps it chosen, so one theme is always selected.
 - No button is pressed during server rendering and hydration, because the saved theme isn't known yet; the right one is pressed once hydration finishes. The buttons work during that moment.
 - `system` follows the operating system and keeps following it when it changes.
-- `spin` turns the icon of the theme just chosen (not on page load). `circle-reveal` uses the browser's View Transitions API: the new theme grows in a circle from the button. Where view transitions are missing, the theme switches at once. Under `prefers-reduced-motion`, both switch without movement.
+- `spin` turns the icon of the theme just chosen (not on page load). `fade` and `circle-reveal` use the browser's View Transitions API: `fade` cross-fades the page into the new theme, and `circle-reveal` grows it in a circle from the button. Where view transitions are missing, the theme switches at once.
+- Under `prefers-reduced-motion`, `spin` stops and `circle-reveal` becomes the `fade`, so the brightness still changes gently rather than in one jump.
 
 ## Composition
 

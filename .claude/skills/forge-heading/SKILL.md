@@ -29,7 +29,7 @@ the size is chosen separately, so a level 2 heading can look small.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `animation` | `"none" \| "fade-in" \| "slide-up" \| "blur-in"` | `none` | Opt-in entrance motion, played once when the heading mounts: `fade-in`, `slide-up` (fades in while rising) or `blur-in` (fades in from a blur). No motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "fade-in" \| "slide-up" \| "blur-in"` | `none` | Opt-in entrance motion, played once when the heading mounts: `fade-in`, `slide-up` (fades in while rising) or `blur-in` (fades in from a blur). Under `prefers-reduced-motion`, a short fade without movement. |
 | `className` | `string \| ((state: HeadingState) => string)` |  | CSS class applied to the element, or a function that returns a class based on the component's state. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | The heading level, which sets the element (`<h1>` to `<h6>`). Follow the document outline: one `1` per page, and no skipped levels. |
 | `render` | `RenderProp<HeadingState>` |  | Replaces the `<h1>`–`<h6>` element, for example to compose it with another component's title part. |
@@ -76,7 +76,7 @@ An entrance animation, played once when the heading mounts:
 
 - One level 1 per page, and no skipped levels: a 2 is followed by a 3, not a 4.
 - The level is the semantics; the size is only the look. Screen reader users navigate by level.
-- Entrance animations are removed under `prefers-reduced-motion: reduce`.
+- Under `prefers-reduced-motion: reduce`, every entrance animation becomes a short fade with no movement or blur, so the heading still appears gently.
 
 ## Animations
 

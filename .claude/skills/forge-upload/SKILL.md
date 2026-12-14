@@ -33,7 +33,7 @@ the ref and the other props.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `animation` | `"none" \| "fade-in" \| "slide-up"` | `none` | Opt-in motion for files as they appear: `fade-in` or `slide-up`. No motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "fade-in" \| "slide-up"` | `none` | Opt-in motion for files as they appear: `fade-in` or `slide-up`. Under `prefers-reduced-motion`, a short fade without movement. |
 | `className` | `string` |  | Classes for the root. Other props, and the ref, go to the file input. |
 | `labels` | `Partial<UploadLabels>` |  | The button's and chips' text, for translation. Defaults to English. |
 | `maxChips` | `number` | `3` | How many file chips show; the rest are summed up as "+N more". |
@@ -130,7 +130,7 @@ Limits, with the rejected files kept in state:
 
 ## Animations
 
-`animation` is the chips' entrance as they appear: `fade-in` or `slide-up`. Removed under `prefers-reduced-motion: reduce`. The other upload components take the same values.
+`animation` is the chips' entrance as they appear: `fade-in` or `slide-up`. Under `prefers-reduced-motion: reduce` it becomes a short fade, with no movement. The other upload components take the same values.
 
 ## Tokens used
 

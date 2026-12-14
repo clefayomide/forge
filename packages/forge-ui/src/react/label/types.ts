@@ -25,7 +25,7 @@ export interface LabelProps extends Omit<
   disabled?: boolean | undefined;
   /**
    * Opt-in entrance motion, played once when the label mounts: `fade-in`.
-   * No motion under `prefers-reduced-motion`.
+   * Under `prefers-reduced-motion`, a shorter fade.
    * @default 'none'
    */
   animation?: LabelAnimation | undefined;
