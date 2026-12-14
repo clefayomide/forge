@@ -90,7 +90,7 @@ import { Flex, Label, UploadGallery } from '@victorolorunfemi/forge-ui/react';
 
 - `--forge-upload-gallery-tile-size-sm|md|lg` (4, 5, 6rem): the tiles' size
 - `--forge-upload-gallery-inset` (`--forge-space-1`): the remove button's gap from the corner
-- `--forge-input` (the add tile's dashed border), `--forge-ring` and `--forge-accent` (hover and drag-over), `--forge-border` and `--forge-muted` (tiles), `--forge-destructive` (invalid, rejected message)
+- `--forge-input` (the add tile's dashed border), `--forge-ring` and `--forge-accent` (hover, press and drag-over), `--forge-border` and `--forge-muted` (tiles), `--forge-destructive` (invalid, rejected message)
 
 ## Do and don't
 

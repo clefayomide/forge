@@ -102,7 +102,7 @@ Inside a Base UI Field (use `Field.Description` there instead of `description`):
 
 - `--forge-upload-dropzone-padding-sm|md|lg` (`--forge-space-4|6|8`): the area's padding per size
 - `--forge-upload-dropzone-icon-size` (`--forge-space-6`): the upload icon
-- `--forge-input` (dashed border, 3:1 like Input), `--forge-ring` and `--forge-accent` (hover and drag-over), `--forge-border` (file rows), `--forge-muted-foreground` (icons, sizes, description), `--forge-destructive` (invalid, rejected message)
+- `--forge-input` (dashed border, 3:1 like Input), `--forge-ring` and `--forge-accent` (hover, press and drag-over), `--forge-border` (file rows), `--forge-muted-foreground` (icons, sizes, description), `--forge-destructive` (invalid, rejected message)
 
 ## Do and don't
 

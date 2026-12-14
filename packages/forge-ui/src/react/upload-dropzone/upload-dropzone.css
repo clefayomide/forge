@@ -39,11 +39,15 @@
     color: var(--forge-foreground);
     text-align: center;
     cursor: pointer;
+    /* Our own press feedback replaces the browser's tap highlight, and taps
+       don't wait for a double-tap zoom. */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
     transition-property: background-color, border-color;
     transition-duration: var(--forge-duration-fast);
     transition-timing-function: var(--forge-ease-out);
 
-    &:hover,
+    &:active,
     &[data-dragging] {
       border-color: var(--forge-ring);
       background-color: var(--forge-accent);
@@ -81,7 +85,20 @@
   .forge-upload-dropzone-file .forge-button.forge-upload-remove {
     color: var(--forge-muted-foreground);
 
-    &:hover:not([data-disabled]) {
+    &:active:not([data-disabled]) {
+      color: var(--forge-foreground);
+    }
+  }
+
+  @media (hover: hover) {
+    .forge-upload-dropzone-area:hover {
+      border-color: var(--forge-ring);
+      background-color: var(--forge-accent);
+      color: var(--forge-accent-foreground);
+    }
+
+    .forge-upload-dropzone-file
+      .forge-button.forge-upload-remove:hover:not([data-disabled]) {
       color: var(--forge-foreground);
     }
   }
