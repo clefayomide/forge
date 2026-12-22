@@ -7,7 +7,7 @@ export type FieldAnimation = (typeof FIELD_ANIMATIONS)[number];
 export interface FieldRootProps extends Omit<BaseField.Root.Props, 'ref'> {
   /**
    * Opt-in motion for the error message as it appears: `fade-in` or
-   * `slide-down`. No motion under `prefers-reduced-motion`.
+   * `slide-down`. Under `prefers-reduced-motion`, a short fade without movement.
    * @default 'none'
    */
   animation?: FieldAnimation | undefined;

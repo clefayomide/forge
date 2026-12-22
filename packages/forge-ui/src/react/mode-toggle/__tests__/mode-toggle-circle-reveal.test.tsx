@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import {
   breakMatchMedia,
   mockSystemTheme,
+  recordThemeSwitches,
   resetThemeEnvironment,
 } from '../../../../tooling/theme/index.ts';
 
@@ -75,7 +76,7 @@ describe('mode toggle circle reveal', () => {
 
     await user.click(button('Dark'));
 
-    expect(root.hasAttribute(REVEAL_ATTRIBUTE)).toBe(true);
+    expect(root.getAttribute(REVEAL_ATTRIBUTE)).toBe('circle-reveal');
     expect(revealProperty('x')).toBe('120px');
     expect(revealProperty('y')).toBe('35px');
     expect(Number.parseFloat(revealProperty('radius'))).toBeCloseTo(
@@ -119,7 +120,7 @@ describe('mode toggle circle reveal', () => {
     expect(root.hasAttribute(REVEAL_ATTRIBUTE)).toBe(false);
   });
 
-  it('switches at once under reduced motion', async () => {
+  it('keeps the view transition under reduced motion, where the CSS fades instead', async () => {
     const user = userEvent.setup();
     mockSystemTheme(false);
     preferReducedMotion();
@@ -128,8 +129,21 @@ describe('mode toggle circle reveal', () => {
 
     await user.click(button('Dark'));
 
-    expect(transition.start).not.toHaveBeenCalled();
+    expect(transition.start).toHaveBeenCalledTimes(1);
+    expect(root.getAttribute(REVEAL_ATTRIBUTE)).toBe('circle-reveal');
     expect(isDark()).toBe(true);
+  });
+
+  it('switches the class with transitions off, so the new snapshot is settled', async () => {
+    const user = userEvent.setup();
+    mockSystemTheme(false);
+    mockViewTransition();
+    renderModeToggle({ animation: 'circle-reveal' });
+    const switches = recordThemeSwitches();
+
+    await user.click(button('Dark'));
+
+    expect(switches()).toEqual(['switching on', 'dark', 'switching off']);
   });
 
   it('switches at once when starting the transition throws', async () => {
@@ -163,7 +177,7 @@ describe('mode toggle circle reveal', () => {
     mockViewTransition();
     const apply = vi.fn();
 
-    revealTheme('dark', undefined, apply);
+    revealTheme('circle-reveal', 'dark', undefined, apply);
 
     expect(apply).toHaveBeenCalledTimes(1);
     expect(revealProperty('x')).toBe(`${window.innerWidth / 2}px`);
@@ -174,7 +188,7 @@ describe('mode toggle circle reveal', () => {
     breakMatchMedia();
     const transition = mockViewTransition();
 
-    revealTheme('system', undefined, () => undefined);
+    revealTheme('circle-reveal', 'system', undefined, () => undefined);
 
     expect(transition.start).toHaveBeenCalledTimes(1);
     expect(isDark()).toBe(false);

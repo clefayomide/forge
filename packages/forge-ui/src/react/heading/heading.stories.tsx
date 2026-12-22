@@ -93,7 +93,7 @@ export const LongTitle: Story = {
   ),
 };
 
-/** Entrance motion plays once on mount; Replay remounts the headings. Under reduced motion they appear without movement. */
+/** Entrance motion plays once on mount; Replay remounts the headings. Under reduced motion they fade in briefly, without movement or blur. */
 export const Animations: Story = {
   render: function Render(args) {
     const [run, setRun] = useState(0);

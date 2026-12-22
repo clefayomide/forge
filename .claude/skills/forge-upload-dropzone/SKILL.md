@@ -32,7 +32,7 @@ working; it takes the focus, the ref and the other props.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `animation` | `"none" \| "fade-in" \| "slide-up"` | `none` | Opt-in motion for files as they appear: `fade-in` or `slide-up`. No motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "fade-in" \| "slide-up"` | `none` | Opt-in motion for files as they appear: `fade-in` or `slide-up`. Under `prefers-reduced-motion`, a short fade without movement. |
 | `className` | `string` |  | Classes for the root. Other props, and the ref, go to the file input. |
 | `description` | `string` |  | A hint under the prompt, such as "PDF or CSV, up to 5 MB". It's also the input's description for screen readers, unless `aria-describedby` is given. |
 | `labels` | `Partial<UploadDropzoneLabels>` |  | The drop area's and list's text, for translation. Defaults to English. |
@@ -96,7 +96,7 @@ Inside a Base UI Field (use `Field.Description` there instead of `description`):
 
 ## Animations
 
-`animation` is each file's entrance in the list: `fade-in` or `slide-up`. Removed under `prefers-reduced-motion: reduce`.
+`animation` is each file's entrance in the list: `fade-in` or `slide-up`. Under `prefers-reduced-motion: reduce` it becomes a short fade, with no movement.
 
 ## Tokens used
 

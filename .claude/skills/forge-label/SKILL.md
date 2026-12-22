@@ -30,7 +30,7 @@ double-clicking it doesn't select its text.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `animation` | `"none" \| "fade-in"` | `none` | Opt-in entrance motion, played once when the label mounts: `fade-in`. No motion under `prefers-reduced-motion`. |
+| `animation` | `"none" \| "fade-in"` | `none` | Opt-in entrance motion, played once when the label mounts: `fade-in`. Under `prefers-reduced-motion`, a shorter fade. |
 | `className` | `string \| ((state: LabelState) => string)` |  | CSS class applied to the element, or a function that returns a class based on the component's state. |
 | `disabled` | `boolean` | `false` | Shows the label as disabled, to match a disabled control. It only changes the styling: disable the control itself as well. |
 | `render` | `RenderProp<LabelState>` |  | Replaces the `<label>`. Keep a `<label>` (the default) for form controls; a label for something that isn't a form control, such as a group, can render a `<span />` that the group names with `aria-labelledby`. |
@@ -85,7 +85,7 @@ A hint below the control, linked with `aria-describedby`:
 - Double-clicking the label doesn't select its text, so repeated clicks on a checkbox's label don't highlight it. Double-clicking inside a wrapped input still selects the input's text.
 - `disabled` only dims the label. Disable the control itself too, or it stays usable.
 - Don't rely on colour or an asterisk alone to show a field is required: put `required` on the control and say "(required)" or "(optional)" in the text.
-- The entrance animation is removed under `prefers-reduced-motion: reduce`.
+- Under `prefers-reduced-motion: reduce`, the entrance becomes a shorter fade.
 
 ## Animations
 

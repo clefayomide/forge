@@ -63,18 +63,21 @@
       both;
   }
 
-  /* Reduced motion: the heading is simply there. */
+  /* Reduced motion: a short fade instead of movement or blur. */
   @media (prefers-reduced-motion: reduce) {
     .forge-heading[data-animation='fade-in'] {
-      animation: none;
+      animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out)
+        both;
     }
 
     .forge-heading[data-animation='slide-up'] {
-      animation: none;
+      animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out)
+        both;
     }
 
     .forge-heading[data-animation='blur-in'] {
-      animation: none;
+      animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out)
+        both;
     }
   }
 }

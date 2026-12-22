@@ -9,15 +9,12 @@ import {
   useSyncExternalStore,
 } from 'react';
 
+import { setDarkClass } from '../../internal/dark-class/index.ts';
 import {
   getSystemTheme,
   subscribeToSystemTheme,
 } from '../../internal/system-theme/index.ts';
-import {
-  DARK_CLASS,
-  resolveThemeConfig,
-  THEMES,
-} from '../../internal/theme/index.ts';
+import { resolveThemeConfig, THEMES } from '../../internal/theme/index.ts';
 
 import { createThemeStore, getServerSnapshot } from './theme-store.ts';
 import type { ThemeProviderProps, UseThemeResult } from './types.ts';
@@ -32,7 +29,10 @@ const useBrowserLayoutEffect =
 /**
  * Holds the light, dark or system theme for the app: saves the user's choice
  * in localStorage, follows the operating system for `system`, keeps tabs in
- * sync, and sets the `dark` class on `<html>`. Renders no element.
+ * sync, and sets the `dark` class on `<html>`. Renders no element. CSS
+ * transitions are off for the moment the theme changes (unless
+ * `disableTransitionOnChange` is `false`), so the whole page switches
+ * together.
  *
  * During server rendering and hydration the theme is `undefined`, so the
  * server and browser render the same markup. Pair it with `getThemeScript`
@@ -42,6 +42,7 @@ export function ThemeProvider({
   children,
   storageKey,
   defaultTheme,
+  disableTransitionOnChange = true,
 }: ThemeProviderProps) {
   const config = resolveThemeConfig({ storageKey, defaultTheme });
   const key = config.storageKey;
@@ -67,11 +68,8 @@ export function ThemeProvider({
   useBrowserLayoutEffect(() => {
     if (resolvedTheme === undefined) return;
 
-    document.documentElement.classList.toggle(
-      DARK_CLASS,
-      resolvedTheme === 'dark',
-    );
-  }, [resolvedTheme]);
+    setDarkClass(resolvedTheme === 'dark', disableTransitionOnChange);
+  }, [resolvedTheme, disableTransitionOnChange]);
 
   const value = useMemo<UseThemeResult>(
     () => ({ theme, resolvedTheme, setTheme: store.setTheme, themes: THEMES }),

@@ -101,9 +101,10 @@ export const TranslatedLabels: Story = {
 };
 
 /**
- * Choose a theme in each row. `spin` turns the chosen icon; `circle-reveal`
- * grows the new theme from the button, where the browser supports view
- * transitions. Under reduced motion the theme switches without movement.
+ * Choose a theme in each row. `spin` turns the chosen icon; `fade`
+ * cross-fades the page into the new theme; `circle-reveal` grows it from the
+ * button (both where the browser supports view transitions). Under reduced
+ * motion `spin` stops and `circle-reveal` fades.
  */
 export const Animations: Story = {
   render: (args) => (

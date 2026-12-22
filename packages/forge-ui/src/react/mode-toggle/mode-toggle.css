@@ -145,8 +145,10 @@
   }
 
   /*
-   * circle-reveal runs on the page's view transition, not on the group, so
-   * it is scoped to <html> while ModeToggle has set the reveal attribute.
+   * fade and circle-reveal run on the page's view transition, not on the
+   * group, so they are scoped to <html> while ModeToggle has set the reveal
+   * attribute (to the animation's name). The old page stays still and the
+   * new one is drawn over it.
    */
   :root[data-forge-mode-reveal]::view-transition-old(root),
   :root[data-forge-mode-reveal]::view-transition-new(root) {
@@ -154,7 +156,11 @@
     mix-blend-mode: normal;
   }
 
-  :root[data-forge-mode-reveal]::view-transition-new(root) {
+  :root[data-forge-mode-reveal='fade']::view-transition-new(root) {
+    animation: forge-fade-in var(--forge-duration-base) var(--forge-ease-out);
+  }
+
+  :root[data-forge-mode-reveal='circle-reveal']::view-transition-new(root) {
     animation: forge-mode-toggle-reveal var(--forge-mode-toggle-reveal-duration)
       var(--forge-ease-out);
   }
@@ -174,7 +180,8 @@
     }
   }
 
-  /* Reduced motion: the theme still changes, without movement. */
+  /* Reduced motion: the icon stays still, and the circle becomes a fade, so
+     the brightness still changes gently. */
   @media (prefers-reduced-motion: reduce) {
     /* The same selector as the spin rule, so this one wins. */
     .forge-mode-toggle[data-animation='spin']
@@ -183,8 +190,8 @@
       animation: none;
     }
 
-    :root[data-forge-mode-reveal]::view-transition-new(root) {
-      animation: none;
+    :root[data-forge-mode-reveal='circle-reveal']::view-transition-new(root) {
+      animation: forge-fade-in var(--forge-duration-base) var(--forge-ease-out);
     }
   }
 }
