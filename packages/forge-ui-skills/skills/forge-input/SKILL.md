@@ -104,7 +104,7 @@ const [query, setQuery] = useState('');
 ## Accessibility
 
 - Every Input needs a label: a `Label` with `htmlFor`, a `Field.Label`, or `aria-label` when its purpose is shown another way (a search icon). A placeholder is not a label.
-- Mark a wrong value with `aria-invalid` and point `aria-describedby` at the error text; the border alone isn't enough.
+- Mark a wrong value with `aria-invalid` and point `aria-describedby` at the error text; the border alone isn't enough. In forced colours, where the red is lost, the invalid border gets thicker.
 - Use `readOnly`, not `disabled`, for a value people should read or copy: disabled inputs are skipped by Tab and dimmed.
 - Set `type` and `autoComplete` so phones show the right keyboard and browsers can fill the value.
 - The focus ring is never removed; it turns destructive when the input is invalid.
@@ -123,7 +123,7 @@ const [query, setQuery] = useState('');
 - `--forge-input-height-sm|md|lg`, `--forge-input-padding-sm|md|lg`: sizes (heights match Button's)
 - `--forge-input-file-gap`, `--forge-input-file-font-weight`: the file picker's button
 - `--forge-input-shake-offset`, `--forge-input-glow-size`, `--forge-input-glow-strength`: the animations
-- `--forge-input` (border), `--forge-background`, `--forge-foreground`, `--forge-muted-foreground` (placeholder), `--forge-ring`, `--forge-destructive` (invalid), `--forge-opacity-disabled`
+- `--forge-input` (border), `--forge-background`, `--forge-foreground`, `--forge-muted-foreground` (placeholder), `--forge-ring`, `--forge-destructive` (invalid), `--forge-border-width-strong` (invalid, in forced colours), `--forge-opacity-disabled`
 
 ## Do and don't
 

@@ -78,7 +78,7 @@ import { Flex, Label, UploadGallery } from '@victorolorunfemi/forge-ui/react';
 ## Accessibility
 
 - Label it like any Input: `Label` with `htmlFor`, `Field.Label`, or `aria-label`.
-- The input is the control: it takes Tab, and Enter or Space opens the chooser. The add tile is hidden from screen readers and only forwards clicks; the input's focus ring and invalid border show on it.
+- The input is the control: it takes Tab, and Enter or Space opens the chooser. The add tile is hidden from screen readers and only forwards clicks; the input's focus ring and invalid border show on it. In forced colours the invalid border is thicker, and the tile's dashed border turns solid and thicker while images are over it.
 - Each thumbnail is an image named by its file, with a remove button named "Remove <file name>". After a removal, focus moves to the next image, or back to the input.
 - The rejected message is a polite live region, so it's announced.
 

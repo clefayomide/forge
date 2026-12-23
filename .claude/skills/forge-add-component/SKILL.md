@@ -76,7 +76,8 @@ Import types with `import type`, re-export them with `export type`, and import t
 - Focus ring: `--forge-ring-width` of `--forge-ring` with `--forge-ring-offset`. Never remove it.
 - Transitions use `--forge-duration-base` and `--forge-ease-out`. Under `prefers-reduced-motion: reduce`, motion becomes a short opacity fade (`forge-fade-in` at `--forge-duration-fast`) or nothing: entrances fade rather than pop in, and anything that only moves (a shake, a spin) stops.
 - Add `@import '../react/<name>/<name>.css';` to `src/styles/index.css`. Components never import CSS themselves.
-- Check light and dark mode.
+- Contrast preferences: colours come from tokens, so `prefers-contrast: more` (stronger `--forge-border`, 7:1 `--forge-muted-foreground`) applies by itself; add a rule only when a state relies on a subtle difference (ModeToggle's pressed edge). In `@media (forced-colors: active)`, give every state shown only by colour (pressed, dragging, invalid) another cue: a thicker or solid border (`--forge-border-width-strong`), or system colours (`Highlight`, `HighlightText`) with `forced-color-adjust: none`, since browsers force author system colours too. `sources-forced-colors.test.ts` enforces both.
+- Check light and dark mode, and once with DevTools › Rendering emulating `forced-colors: active` and `prefers-contrast: more`.
 
 ### Feel (from the `apple-design` skill)
 

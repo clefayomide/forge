@@ -104,6 +104,8 @@ Every colour token is redefined under the `dark` class, so components follow it 
 - Space with the spacing scale, `--forge-space-1` (0.25rem) to `--forge-space-8` (2rem) in 0.25rem steps: `gap: var(--forge-space-3);`, not `gap: 12px;`. The Spacing page in Storybook shows every step.
 - Change a token for the whole app from unlayered CSS: `:root { --forge-radius: 0.25rem; }`. Mode-dependent tokens (colours, shadows) must be overridden in both `:root` and `.dark`.
 - Override one instance with `className`; override every instance with a rule on its `forge-<component>` class.
+- Under `prefers-contrast: more`, Forge raises `--forge-border` (to the input border's 3:1) and `--forge-muted-foreground` (to 7:1). Override those inside your own `@media (prefers-contrast: more)` block, in both `:root` and `.dark`.
+- In forced colours (Windows high contrast) the browser replaces every colour, so a state your own CSS shows only by colour needs another cue there: a thicker or solid border (`--forge-border-width-strong`), or a system colour such as `Highlight` with `forced-color-adjust: none`.
 
 ## Fast tests
 

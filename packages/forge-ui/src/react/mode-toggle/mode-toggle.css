@@ -130,6 +130,29 @@
     }
   }
 
+  /* More contrast: the pressed button is told apart by its fill and text,
+     which sit closer together once muted text darkens, so it gets an edge too. */
+  @media (prefers-contrast: more) {
+    .forge-mode-toggle-item[data-pressed] {
+      box-shadow: inset 0 0 0 1px var(--forge-border);
+    }
+  }
+
+  /* Forced colours replace the pressed fill with the page colour, so the
+     pressed button takes the system highlight instead. Browsers force
+     author system colours too, so this button opts out and sets every
+     colour it shows from the system palette. */
+  @media (forced-colors: active) {
+    /* Also while held down, so the :active fill above doesn't show through. */
+    .forge-mode-toggle-item[data-pressed],
+    .forge-mode-toggle-item[data-pressed]:active:not([data-disabled]) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+      outline-color: Highlight;
+    }
+  }
+
   /* Animations (opt-in through the `animation` prop) */
   .forge-mode-toggle[data-animation='spin']
     .forge-mode-toggle-item[data-pressed][data-chosen]

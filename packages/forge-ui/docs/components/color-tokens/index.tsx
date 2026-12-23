@@ -17,6 +17,7 @@ import type { ContrastPair } from '../../../tooling/tokens/types.ts';
 import type { TokenSourceProps } from './types.ts';
 
 const modes = ['light', 'dark'] as const;
+const contrasts = ['no-preference', 'more'] as const;
 
 const cell: CSSProperties = {
   padding: 'var(--forge-space-2) var(--forge-space-3)',
@@ -95,22 +96,36 @@ export function ColorTokens({
   );
 }
 
-/** Contrast ratio of every checked pair in both modes, as the tests measure it. */
+/**
+ * Contrast ratio of every checked pair in both modes, with and without
+ * `prefers-contrast: more`, as the tests measure it.
+ */
 export function ContrastTable({ tokensCss, pairsJson }: TokenSourceProps) {
   const sheet = parseTokenSheet(tokensCss);
-  const manifest = (JSON.parse(pairsJson) as { pairs: ContrastPair[] }).pairs;
+  const manifest = JSON.parse(pairsJson) as {
+    pairs: ContrastPair[];
+    contrastMore: ContrastPair[];
+  };
 
-  const rows = modes.flatMap((mode) => {
-    const tokens = resolveMode(sheet, mode);
-    const page = tokens.get('--forge-background') ?? '';
+  const rows = modes.flatMap((theme) =>
+    contrasts.flatMap((contrast) => {
+      const tokens = resolveMode(sheet, theme, contrast);
+      const page = tokens.get('--forge-background') ?? '';
+      const mode = contrast === 'more' ? `${theme}, more contrast` : theme;
+      const pairs = [
+        ...discoverPairs(tokens),
+        ...manifest.pairs,
+        ...(contrast === 'more' ? manifest.contrastMore : []),
+      ];
 
-    return [...discoverPairs(tokens), ...manifest].map((pair) => {
-      const fg = tokens.get(pair.foreground) ?? '';
-      const bg = tokens.get(pair.background) ?? '';
+      return pairs.map((pair) => {
+        const fg = tokens.get(pair.foreground) ?? '';
+        const bg = tokens.get(pair.background) ?? '';
 
-      return { mode, pair, fg, bg, ratio: worstContrast(fg, bg, page) };
-    });
-  });
+        return { mode, pair, fg, bg, ratio: worstContrast(fg, bg, page) };
+      });
+    }),
+  );
 
   return (
     <table style={{ borderCollapse: 'collapse', width: '100%' }}>
@@ -125,7 +140,7 @@ export function ContrastTable({ tokensCss, pairsJson }: TokenSourceProps) {
       </thead>
       <tbody>
         {rows.map(({ mode, pair, fg, bg, ratio }) => (
-          <tr key={`${mode}-${pair.foreground}-${pair.background}`}>
+          <tr key={`${mode}-${pair.foreground}-${pair.background}-${pair.min}`}>
             <td style={cell}>{mode}</td>
             <td style={cell}>
               <span

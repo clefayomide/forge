@@ -1,5 +1,5 @@
 {
-  "$comment": "Contrast pairs the --x / --x-foreground convention cannot discover. Checked in light and dark mode. min: 4.5 for text, 3 for UI and graphics.",
+  "$comment": "Contrast pairs the --x / --x-foreground convention cannot discover. Checked in light and dark mode, with and without prefers-contrast: more. min: 4.5 for text, 3 for UI and graphics. contrastMore pairs are checked only under prefers-contrast: more (7 for text, 3 for hairlines).",
   "pairs": [
     {
       "foreground": "--forge-foreground",
@@ -39,6 +39,38 @@
     {
       "foreground": "--forge-warning",
       "background": "--forge-background",
+      "min": 3
+    }
+  ],
+  "contrastMore": [
+    {
+      "foreground": "--forge-muted-foreground",
+      "background": "--forge-background",
+      "min": 7
+    },
+    {
+      "foreground": "--forge-muted-foreground",
+      "background": "--forge-card",
+      "min": 7
+    },
+    {
+      "foreground": "--forge-muted-foreground",
+      "background": "--forge-popover",
+      "min": 7
+    },
+    {
+      "foreground": "--forge-muted-foreground",
+      "background": "--forge-muted",
+      "min": 7
+    },
+    {
+      "foreground": "--forge-border",
+      "background": "--forge-background",
+      "min": 3
+    },
+    {
+      "foreground": "--forge-border",
+      "background": "--forge-card",
       "min": 3
     }
   ]

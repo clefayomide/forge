@@ -88,7 +88,7 @@ const [note, setNote] = useState('');
 
 - Label it like any Input: `Label` with `htmlFor`, `Field.Label`, or `aria-label`. A placeholder is not a label.
 - Enter adds a line; it never submits the form.
-- Set `aria-invalid` when the value is wrong and describe the error with `aria-describedby`; inside a Field, validation sets both.
+- Set `aria-invalid` when the value is wrong and describe the error with `aria-describedby`; inside a Field, validation sets both. In forced colours the invalid border gets thicker, as the red is lost.
 - `disabled` removes it from the tab order; `readOnly` keeps it focusable and selectable.
 - Say the limit in the label or description when you set `maxLength`; the browser just stops accepting input.
 

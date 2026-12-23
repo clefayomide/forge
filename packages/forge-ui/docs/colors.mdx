@@ -31,8 +31,16 @@ The pairs checked:
 - **Text:** every `--forge-x` / `--forge-x-foreground` pair, which the tests find automatically. Must reach 4.5:1.
 - **Declared pairs:** text pairs listed in `contrast-pairs.json`, also 4.5:1.
 - **UI colours:** `ring`, `destructive`, `success` and `warning` against the background. Must reach 3:1.
+- **More contrast:** under `prefers-contrast: more`, every pair above is checked again, plus `contrastMore` in `contrast-pairs.json`: muted text at 7:1 on the background, card, popover and muted surfaces, and `--forge-border` at 3:1.
 
 <ContrastTable tokensCss={tokensCss} pairsJson={pairsJson} />
+
+## More contrast and forced colours
+
+- **More contrast** (`prefers-contrast: more`, set by "Increase contrast" on macOS and iOS): `--forge-border` becomes `--forge-input`, so hairlines reach 3:1, and `--forge-muted-foreground` darkens in light mode (L 0.5 → 0.44) and lightens in dark mode (L 0.7 → 0.728) to reach 7:1. The overrides sit at the end of `tokens.css`; override them the same way as any token, inside your own `@media (prefers-contrast: more)` block.
+- **Forced colours** (`forced-colors: active`, Windows high contrast): the browser draws everything with a few system colours, so states shown only by colour get another cue. ModeToggle's pressed button takes the system highlight, invalid inputs and upload buttons get a thicker border (`--forge-border-width-strong`), and drop areas turn solid and thicker while files are over them. Focus rings stay visible because they're outlines.
+
+To try them, open Chrome DevTools, then **Rendering** › **Emulate CSS media feature** `prefers-contrast` or `forced-colors`.
 
 ### Adjusted from the starting palette
 

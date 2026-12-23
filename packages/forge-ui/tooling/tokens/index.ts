@@ -1,10 +1,15 @@
 // Token parsing shared by the token tests and the Storybook foundations pages.
 // Browser-safe: callers pass CSS text in; nothing here touches the file system.
 
-import type { ContrastPair, TokenMap, TokenSheet } from './types.ts';
+import type {
+  Contrast,
+  ContrastPair,
+  ModeTokens,
+  TokenMap,
+  TokenSheet,
+} from './types.ts';
 
 const DECLARATION = /(--forge-[a-z0-9-]+)\s*:\s*([^;]+);/g;
-const RULE = /([^{}]+)\{([^{}]*)\}/g;
 const USAGE = /var\(\s*(--forge-[a-z0-9-]+)/g;
 
 export function stripComments(css: string): string {
@@ -23,35 +28,139 @@ function declarations(body: string): Map<string, string> {
   return out;
 }
 
-/** Reads the `:root` and `.dark` blocks of tokens.css (innermost rules only). */
-export function parseTokenSheet(css: string): TokenSheet {
-  const root = new Map<string, string>();
-  const dark = new Map<string, string>();
+interface InnermostRule {
+  readonly selector: string;
+  readonly body: string;
+  /** The at-rule preludes around the rule, outermost first (`@layer forge`, `@media …`). */
+  readonly atRules: readonly string[];
+}
 
-  for (const [, selector, body] of stripComments(css).matchAll(RULE)) {
+/** Rules without nested rules, with the at-rules they sit in. */
+function innermostRules(css: string): InnermostRule[] {
+  const rules: InnermostRule[] = [];
+  const open: { prelude: string; start: number; nested: boolean }[] = [];
+  let preludeStart = 0;
+
+  for (let i = 0; i < css.length; i += 1) {
+    const char = css[i];
+
+    if (char === '{') {
+      const parent = open.at(-1);
+
+      if (parent !== undefined) parent.nested = true;
+
+      open.push({
+        prelude: css.slice(preludeStart, i).trim(),
+        start: i + 1,
+        nested: false,
+      });
+      preludeStart = i + 1;
+    } else if (char === '}') {
+      const rule = open.pop();
+
+      if (rule !== undefined && !rule.nested) {
+        rules.push({
+          selector: rule.prelude,
+          body: css.slice(rule.start, i),
+          atRules: open.map((o) => o.prelude).filter((p) => p.startsWith('@')),
+        });
+      }
+
+      preludeStart = i + 1;
+    } else if (char === ';') {
+      preludeStart = i + 1;
+    }
+  }
+
+  return rules;
+}
+
+const CONTRAST_MORE = /^@media\s*\(\s*prefers-contrast\s*:\s*more\s*\)$/;
+
+/**
+ * Reads the `:root` and `.dark` blocks of tokens.css (innermost rules only):
+ * the base set outside any `@media`, and the overrides inside
+ * `@media (prefers-contrast: more)`. Other media blocks are ignored.
+ */
+export function parseTokenSheet(css: string): TokenSheet {
+  const base = {
+    root: new Map<string, string>(),
+    dark: new Map<string, string>(),
+  };
+  const more = {
+    root: new Map<string, string>(),
+    dark: new Map<string, string>(),
+  };
+
+  for (const { selector, body, atRules } of innermostRules(
+    stripComments(css),
+  )) {
+    const media = atRules.filter((a) => a.startsWith('@media'));
+    const set =
+      media.length === 0
+        ? base
+        : media.length === 1 && CONTRAST_MORE.test(media[0] ?? '')
+          ? more
+          : undefined;
     const target =
-      selector?.trim() === ':root'
-        ? root
-        : selector?.trim() === '.dark'
-          ? dark
+      selector === ':root'
+        ? set?.root
+        : selector === '.dark'
+          ? set?.dark
           : undefined;
 
-    if (target === undefined || body === undefined) continue;
+    if (target === undefined) continue;
 
     for (const [name, value] of declarations(body)) target.set(name, value);
   }
 
-  return { root, dark };
+  return { ...base, contrastMore: more };
 }
 
-/** Light-mode or dark-mode view: dark falls back to `:root` for anything it does not redefine. */
+const ALIAS = /^var\(\s*(--forge-[a-z0-9-]+)\s*\)$/;
+
+/** Replaces values that are only `var(--forge-…)` with what that token resolves to. */
+function resolveAliases(tokens: Map<string, string>): TokenMap {
+  for (const [name, value] of tokens) {
+    let resolved = value;
+    const seen = new Set([name]);
+
+    for (
+      let alias = ALIAS.exec(resolved)?.[1];
+      alias !== undefined && !seen.has(alias) && tokens.has(alias);
+      alias = ALIAS.exec(resolved)?.[1]
+    ) {
+      seen.add(alias);
+      resolved = tokens.get(alias) ?? resolved;
+    }
+
+    tokens.set(name, resolved);
+  }
+
+  return tokens;
+}
+
+/**
+ * The tokens in effect for a mode, in cascade order: `:root`, then `.dark`
+ * in dark mode; with `contrast: 'more'`, the `prefers-contrast: more`
+ * overrides on top (`:root`, then `.dark`). Values that only alias another
+ * token resolve to that token's value in the same mode.
+ */
 export function resolveMode(
   sheet: TokenSheet,
   mode: 'light' | 'dark',
+  contrast: Contrast = 'no-preference',
 ): TokenMap {
-  return mode === 'light'
-    ? sheet.root
-    : new Map([...sheet.root, ...sheet.dark]);
+  const layers: ModeTokens[] =
+    contrast === 'more' ? [sheet, sheet.contrastMore] : [sheet];
+
+  return resolveAliases(
+    new Map(
+      layers.flatMap((layer) =>
+        mode === 'light' ? [...layer.root] : [...layer.root, ...layer.dark],
+      ),
+    ),
+  );
 }
 
 /** Every `--forge-x` / `--forge-x-foreground` pair, required to reach 4.5:1. */

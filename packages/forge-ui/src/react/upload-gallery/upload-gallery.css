@@ -96,6 +96,15 @@
     color: var(--forge-accent-foreground);
   }
 
+  /* Forced colours replace the drag-over fill and border colour, so the
+     border turns solid and thicker while files are over it. */
+  @media (forced-colors: active) {
+    .forge-upload-gallery[data-dragging] .forge-upload-gallery-add {
+      border-style: solid;
+      border-width: var(--forge-border-width-strong);
+    }
+  }
+
   @media (hover: hover) {
     .forge-upload-gallery-add:hover {
       border-color: var(--forge-ring);
