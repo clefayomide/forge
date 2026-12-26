@@ -15,7 +15,7 @@ const usage = `
 Three buttons to choose the light, system or dark theme. Built on Base UI's \`ToggleGroup\` and \`Toggle\`; it reads and sets the theme through \`useTheme\`, so it must be inside a \`ThemeProvider\`.
 
 - **When to use:** in a header, settings page or footer, wherever users change the theme. For one dark-mode on/off button, build a \`ButtonIcon\` with \`useTheme\` instead.
-- **Accessibility:** a group named "Theme", with a named toggle button per theme (\`aria-pressed\` shows the current one). Tab reaches the group, the arrow keys move between buttons, Enter or Space chooses. No button is pressed during server rendering and hydration, because the theme isn't known yet. With more contrast the pressed button gets an edge, and in forced colours it takes the system highlight (try both in DevTools › Rendering).
+- **Accessibility:** a group named "Theme", with a named toggle button per theme (\`aria-pressed\` shows the current one). Tab reaches the group, the arrow keys move between buttons, Enter or Space chooses. No button is pressed during server rendering and hydration, because the theme isn't known yet. With more contrast the pressed button gets an edge, and in forced colours it takes the system highlight (try both in DevTools › Rendering). With \`animation="slide"\` the pressed fill slides between buttons; reduced motion fades it in place.
 - **Do** translate the names with \`labels\` in apps that aren't in English.
 - **Don't** add a visible text label next to each icon; the icons and their names are enough.
 
@@ -103,8 +103,9 @@ export const TranslatedLabels: Story = {
 /**
  * Choose a theme in each row. `spin` turns the chosen icon; `fade`
  * cross-fades the page into the new theme; `circle-reveal` grows it from the
- * button (both where the browser supports view transitions). Under reduced
- * motion `spin` stops and `circle-reveal` fades.
+ * button (both where the browser supports view transitions); `slide` moves
+ * the pressed fill to the button you choose. Under reduced motion `spin`
+ * stops, `circle-reveal` fades and `slide`'s fill fades in place.
  */
 export const Animations: Story = {
   render: (args) => (

@@ -13,6 +13,7 @@ export const MODE_TOGGLE_ANIMATIONS = [
   'spin',
   'fade',
   'circle-reveal',
+  'slide',
 ] as const;
 
 /** English defaults; pass `labels` to translate them. */

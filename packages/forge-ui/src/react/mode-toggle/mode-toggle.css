@@ -1,6 +1,7 @@
 /*
  * ModeToggle. The group (`.forge-mode-toggle`) takes `data-size`,
- * `data-animation` and Base UI's `data-orientation`; each button (`.forge-mode-toggle-item`) gets Base UI's
+ * `data-animation`, `data-value` (the current theme, once known) and Base
+ * UI's `data-orientation`; each button (`.forge-mode-toggle-item`) gets Base UI's
  * `data-pressed` and `data-disabled`, and `data-chosen` once the user picks
  * it. Component tokens are mode-independent and can be overridden on `:root`.
  */
@@ -20,6 +21,12 @@
 
   .forge-mode-toggle {
     --forge-mode-toggle-height: var(--forge-mode-toggle-height-md);
+    /* Each button is square, filling the height inside the padding and
+       border. Set on the group so the slide's thumb can use it too. */
+    --forge-mode-toggle-item-size: calc(
+      var(--forge-mode-toggle-height) - 2 * var(--forge-mode-toggle-padding) -
+        2px
+    );
 
     /* A div is content-box by default; the height includes padding and border. */
     box-sizing: border-box;
@@ -49,12 +56,6 @@
   }
 
   .forge-mode-toggle-item {
-    /* Square, filling the group's height inside its padding and border */
-    --forge-mode-toggle-item-size: calc(
-      var(--forge-mode-toggle-height) - 2 * var(--forge-mode-toggle-padding) -
-        2px
-    );
-
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -168,6 +169,85 @@
   }
 
   /*
+   * slide: one thumb (the group's ::before) sits behind the buttons and
+   * slides to the pressed one, which leaves its own fill to the thumb. The
+   * group's `data-value` (the theme) gives the thumb its index; the buttons
+   * are equal squares, so nothing is measured. A transition starts from where
+   * the thumb is, so a second click mid-slide turns it around smoothly. The
+   * thumb moves by its logical inset, not a transform, so it follows the
+   * writing direction (right to left too) without `:dir()`, which the CSS
+   * build rewrites into a `:lang()` list that misses a `dir` attribute.
+   * In forced colours the thumb would be painted over, so the pressed button
+   * keeps its system highlight instead.
+   */
+  @media (forced-colors: none) {
+    .forge-mode-toggle[data-animation='slide'] {
+      --forge-mode-toggle-index: 0;
+      --forge-mode-toggle-thumb-offset: calc(
+        var(--forge-mode-toggle-padding) + var(--forge-mode-toggle-index) *
+          (var(--forge-mode-toggle-item-size) + var(--forge-mode-toggle-gap))
+      );
+
+      /* The thumb is the first positioned child, so the buttons (also
+         positioned) paint over it without a z-index. */
+      position: relative;
+
+      &[data-value='system'] {
+        --forge-mode-toggle-index: 1;
+      }
+
+      &[data-value='dark'] {
+        --forge-mode-toggle-index: 2;
+      }
+
+      &::before {
+        position: absolute;
+        inset-block-start: var(--forge-mode-toggle-padding);
+        inset-inline-start: var(--forge-mode-toggle-thumb-offset);
+        inline-size: var(--forge-mode-toggle-item-size);
+        block-size: var(--forge-mode-toggle-item-size);
+        border-radius: calc(
+          var(--forge-radius) - var(--forge-mode-toggle-padding)
+        );
+        background-color: var(--forge-accent);
+        content: '';
+        /* Important so ThemeProvider's one-frame theme switch, which turns
+           every transition off while the colours change, doesn't stop the
+           slide that the same click started. Only the position moves; the
+           fill still changes with the theme in one frame. */
+        transition: inset var(--forge-duration-base) var(--forge-ease-out) !important;
+      }
+
+      &[data-orientation='vertical']::before {
+        inset-block-start: var(--forge-mode-toggle-thumb-offset);
+        inset-inline-start: var(--forge-mode-toggle-padding);
+      }
+
+      /* No theme yet (server rendering and hydration): no thumb. */
+      &:not([data-value])::before {
+        content: none;
+      }
+
+      &[data-disabled]::before {
+        opacity: var(--forge-opacity-disabled);
+      }
+    }
+
+    /* The thumb is the pressed fill. Pressing another button darkens its
+       icon at once, rather than flashing a fill the thumb then replaces. */
+    .forge-mode-toggle[data-animation='slide'] .forge-mode-toggle-item {
+      &[data-pressed] {
+        background-color: transparent;
+      }
+
+      &:active:not([data-disabled], [data-pressed]) {
+        background-color: transparent;
+        color: var(--forge-foreground);
+      }
+    }
+  }
+
+  /*
    * fade and circle-reveal run on the page's view transition, not on the
    * group, so they are scoped to <html> while ModeToggle has set the reveal
    * attribute (to the animation's name). The old page stays still and the
@@ -215,6 +295,22 @@
 
     :root[data-forge-mode-reveal='circle-reveal']::view-transition-new(root) {
       animation: forge-fade-in var(--forge-duration-base) var(--forge-ease-out);
+    }
+
+    /* No thumb: slide becomes the plain look. */
+    .forge-mode-toggle[data-animation='slide']::before {
+      display: none;
+    }
+  }
+
+  /* With the thumb gone, the pressed button takes its own fill back, which
+     fades in with its background transition. Only where forced colours are
+     off, like the transparent fill it undoes; in forced colours this would
+     beat the pressed button's system highlight. */
+  @media (prefers-reduced-motion: reduce) and (forced-colors: none) {
+    .forge-mode-toggle[data-animation='slide']
+      .forge-mode-toggle-item[data-pressed] {
+      background-color: var(--forge-accent);
     }
   }
 }

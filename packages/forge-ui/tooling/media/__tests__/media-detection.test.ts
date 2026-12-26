@@ -1,5 +1,10 @@
 // @vitest-environment node
-import { forcedColorProblems, mediaRules, withoutMedia } from '../index.ts';
+import {
+  flatRules,
+  forcedColorProblems,
+  mediaRules,
+  withoutMedia,
+} from '../index.ts';
 
 const css = `
 @layer forge {
@@ -91,6 +96,44 @@ describe('media detection', () => {
       'background: var(--forge-accent) (not a system colour)',
       'border: 2px solid Highlight (forced unless forced-color-adjust: none)',
       'outline: 1px solid #000 (not a system colour)',
+    ]);
+  });
+
+  it('flattens nested rules with their selectors resolved and media kept', () => {
+    const rules = flatRules(`
+@layer forge {
+  .a, .b {
+    color: red;
+    &[data-x] { color: blue; }
+    .c:not(.d, .e) { color: green; }
+  }
+  @media (hover: hover) and (forced-colors: none) {
+    .a { &:hover { color: black; } }
+  }
+}`);
+
+    expect(rules).toEqual([
+      {
+        selector: '.a[data-x], .b[data-x]',
+        declarations: 'color: blue;',
+        media: [],
+      },
+      {
+        selector: '.a .c:not(.d, .e), .b .c:not(.d, .e)',
+        declarations: 'color: green;',
+        media: [],
+      },
+      { selector: '.a, .b', declarations: 'color: red;', media: [] },
+      {
+        selector: '.a:hover',
+        declarations: 'color: black;',
+        media: ['(hover: hover) and (forced-colors: none)'],
+      },
+      {
+        selector: '.a',
+        declarations: '',
+        media: ['(hover: hover) and (forced-colors: none)'],
+      },
     ]);
   });
 });

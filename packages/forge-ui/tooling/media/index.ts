@@ -4,7 +4,7 @@
 import { rawColorsInValue } from '../raw-colors/index.ts';
 import { stripComments } from '../tokens/index.ts';
 
-import type { MediaRule } from './types.ts';
+import type { FlatRule, MediaRule } from './types.ts';
 
 // A flat rule (no nested blocks) inside a media block.
 const FLAT_RULE = /([^{}]+)\{([^{}]*)\}/g;
@@ -142,4 +142,89 @@ export function forcedColorProblems(rule: MediaRule): string[] {
   });
 
   return [...longhands, ...shorthands];
+}
+
+/** Splits a selector list on its top-level commas (not those inside `:not(…)`). */
+function splitSelectors(list: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+
+  for (let i = 0; i < list.length; i += 1) {
+    if (list[i] === '(') depth += 1;
+    if (list[i] === ')') depth -= 1;
+    if (list[i] === ',' && depth === 0) {
+      parts.push(list.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+
+  return [...parts, list.slice(start).trim()];
+}
+
+/** A nested selector resolved against its parent: `&` is the parent, else a descendant. */
+function nest(parent: string, child: string): string {
+  if (parent === '') return child;
+
+  return splitSelectors(parent)
+    .flatMap((p) =>
+      splitSelectors(child).map((c) =>
+        c.includes('&') ? c.replaceAll('&', p) : `${p} ${c}`,
+      ),
+    )
+    .join(', ');
+}
+
+/**
+ * Every style rule with its own declarations (nested rules removed), its
+ * selector with CSS nesting resolved, and the media queries around it.
+ */
+export function flatRules(css: string): FlatRule[] {
+  const text = stripComments(css);
+  const rules: FlatRule[] = [];
+  const open: { prelude: string; start: number }[] = [];
+  let preludeStart = 0;
+
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+
+    if (char === '{') {
+      open.push({
+        prelude: collapse(text.slice(preludeStart, i)),
+        start: i + 1,
+      });
+      preludeStart = i + 1;
+    } else if (char === '}') {
+      const rule = open.pop();
+
+      if (rule !== undefined && !rule.prelude.startsWith('@')) {
+        let own = text.slice(rule.start, i);
+        let previous = '';
+
+        while (own !== previous) {
+          previous = own;
+          own = own.replace(/[^{};]*\{[^{}]*\}/g, '');
+        }
+
+        const ancestors = open.map((o) => o.prelude);
+
+        rules.push({
+          selector: [
+            ...ancestors.filter((p) => !p.startsWith('@')),
+            rule.prelude,
+          ].reduce(nest, ''),
+          declarations: collapse(own),
+          media: ancestors
+            .filter((p) => p.startsWith('@media'))
+            .map((p) => p.slice('@media'.length).trim()),
+        });
+      }
+
+      preludeStart = i + 1;
+    } else if (char === ';') {
+      preludeStart = i + 1;
+    }
+  }
+
+  return rules;
 }

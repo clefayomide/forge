@@ -18,6 +18,8 @@ describe('mode toggle server', () => {
     expect(html).toContain('aria-label="Theme"');
     expect(html.match(/aria-pressed="false"/g)).toHaveLength(3);
     expect(html).not.toContain('data-pressed');
+    // No theme yet, so no value: the slide's thumb stays hidden until hydration.
+    expect(html).not.toContain('data-value');
     expect(error).not.toHaveBeenCalled();
   });
 });
