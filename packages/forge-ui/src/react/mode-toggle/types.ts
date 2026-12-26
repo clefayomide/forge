@@ -32,9 +32,11 @@ export interface ModeToggleProps extends Omit<
   /**
    * Opt-in motion: `spin` turns the icon of the theme just chosen; `fade`
    * cross-fades the page into the new theme; `circle-reveal` reveals the new
-   * theme in a circle growing from the button. `fade` and `circle-reveal`
-   * need view transitions (elsewhere the theme switches at once). Under
-   * `prefers-reduced-motion`, `spin` stops and `circle-reveal` becomes a fade.
+   * theme in a circle growing from the button; `slide` moves the pressed
+   * fill from button to button. `fade` and `circle-reveal` need view
+   * transitions (elsewhere the theme switches at once). Under
+   * `prefers-reduced-motion`, `spin` stops, `circle-reveal` becomes a fade,
+   * and `slide` fades the fill in place.
    * @default 'none'
    */
   animation?: ModeToggleAnimation | undefined;

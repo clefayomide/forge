@@ -55,11 +55,11 @@ describe('mode toggle animations', () => {
     expect(chosen()).toEqual(['Light']);
   });
 
-  it('styles spin on the group, with a reduced-motion rule', () => {
+  it('styles spin and slide on the group, each with a reduced-motion rule', () => {
     const rules = animationRules(css);
 
-    expect(rules.motion).toEqual(['spin']);
-    expect(rules.reducedMotion).toEqual(['spin']);
+    expect(rules.motion).toEqual(['slide', 'spin']);
+    expect(rules.reducedMotion).toEqual(['slide', 'spin']);
   });
 
   it('styles circle-reveal on the page view transition, as a fade under reduced motion', () => {

@@ -1,6 +1,6 @@
 ---
 name: forge-mode-toggle
-description: Use when adding a light, dark and system theme switcher or a dark mode toggle to an app that uses Forge UI - a theme picker in a header, settings page or footer, translating its labels, its size, or animating the theme change (a spinning icon or a circle that reveals the new theme).
+description: Use when adding a light, dark and system theme switcher or a dark mode toggle to an app that uses Forge UI - a theme picker in a header, settings page or footer, translating its labels, its size, or animating the theme change (a spinning icon, a sliding selection or a circle that reveals the new theme).
 ---
 
 # ModeToggle
@@ -31,7 +31,7 @@ theme is known (during server rendering and hydration).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `animation` | `"none" \| "spin" \| "fade" \| "circle-reveal"` | `none` | Opt-in motion: `spin` turns the icon of the theme just chosen; `fade` cross-fades the page into the new theme; `circle-reveal` reveals the new theme in a circle growing from the button. `fade` and `circle-reveal` need view transitions (elsewhere the theme switches at once). Under `prefers-reduced-motion`, `spin` stops and `circle-reveal` becomes a fade. |
+| `animation` | `"none" \| "spin" \| "fade" \| "circle-reveal" \| "slide"` | `none` | Opt-in motion: `spin` turns the icon of the theme just chosen; `fade` cross-fades the page into the new theme; `circle-reveal` reveals the new theme in a circle growing from the button; `slide` moves the pressed fill from button to button. `fade` and `circle-reveal` need view transitions (elsewhere the theme switches at once). Under `prefers-reduced-motion`, `spin` stops, `circle-reveal` becomes a fade, and `slide` fades the fill in place. |
 | `className` | `string \| ((state: ToggleGroupState) => string)` |  | CSS class applied to the element, or a function that returns a class based on the component's state. |
 | `disabled` | `boolean` | `false` | Whether the toggle group should ignore user interaction. |
 | `labels` | `Partial<ModeToggleLabels>` |  | Accessible names, to translate the English defaults ("Theme", "Light", "System", "Dark"). Any you leave out keep their default. |
@@ -70,12 +70,13 @@ Smaller, translated, and with the new theme growing from the button:
 - No button is pressed during server rendering and hydration, because the saved theme isn't known yet; the right one is pressed once hydration finishes. The buttons work during that moment.
 - `system` follows the operating system and keeps following it when it changes.
 - `spin` turns the icon of the theme just chosen (not on page load). `fade` and `circle-reveal` use the browser's View Transitions API: `fade` cross-fades the page into the new theme, and `circle-reveal` grows it in a circle from the button. Where view transitions are missing, the theme switches at once.
-- Under `prefers-reduced-motion`, `spin` stops and `circle-reveal` becomes the `fade`, so the brightness still changes gently rather than in one jump.
+- `slide` moves the pressed fill (a thumb behind the buttons) to the button you choose, and turns around smoothly if you choose again mid-slide. It follows the writing direction and `orientation`, appears once the theme is known (not during server rendering), and in forced colours gives way to the pressed button's system highlight.
+- Under `prefers-reduced-motion`, `spin` stops, `circle-reveal` becomes the `fade`, so the brightness still changes gently rather than in one jump, and `slide`'s fill fades in on the chosen button instead of moving.
 
 ## Composition
 
 - Put it inside `ThemeProvider`; outside one it throws.
-- `className` (a string or a function of the state) styles the group; `render` changes its element. Each button has the class `forge-mode-toggle-item` and Base UI's `data-pressed`.
+- `className` (a string or a function of the state) styles the group; `render` changes its element. Each button has the class `forge-mode-toggle-item` and Base UI's `data-pressed`; the group has `data-value` with the current theme once it's known. With `slide`, the thumb is the group's `::before`; its `transition` is `!important` (so a theme change can't stop it), so an override of it needs `!important` too.
 - In a toolbar, place it with `Flex` like any other control.
 
 ## Accessibility
@@ -91,7 +92,7 @@ Smaller, translated, and with the new theme growing from the button:
 - `--forge-mode-toggle-padding`, `--forge-mode-toggle-gap`: space around and between the buttons
 - `--forge-mode-toggle-spin-angle`: how far `spin` turns the icon
 - `--forge-mode-toggle-reveal-duration`: how long `circle-reveal` takes
-- `--forge-border`, `--forge-background`, `--forge-accent` (pressed), `--forge-muted-foreground` (not pressed), `--forge-ring`
+- `--forge-border`, `--forge-background`, `--forge-accent` (pressed, and `slide`'s thumb), `--forge-muted-foreground` (not pressed), `--forge-ring`
 
 ## Do and don't
 

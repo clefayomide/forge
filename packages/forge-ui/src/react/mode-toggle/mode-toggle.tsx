@@ -67,6 +67,7 @@ export const ModeToggle = forwardRef<HTMLDivElement, ModeToggleProps>(
         value={theme === undefined ? [] : [theme]}
         onValueChange={choose}
         data-size={size}
+        data-value={theme}
         data-animation={animation === 'none' ? undefined : animation}
       >
         {MODE_TOGGLE_OPTIONS.map((option) => {
