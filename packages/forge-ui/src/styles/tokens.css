@@ -9,6 +9,9 @@
  * the contrast test finds them automatically. Other pairs that must meet
  * contrast are listed in `contrast-pairs.json`.
  *
+ * Under `prefers-contrast: more`, a few tokens are raised (see the end of
+ * this file); the contrast test checks that set as well.
+ *
  * Override any token from unlayered CSS, e.g. `:root { --forge-radius: 0; }`.
  */
 @layer forge {
@@ -66,6 +69,8 @@
 
     /* State */
     --forge-opacity-disabled: 0.5;
+    /* A border that has to show a state without colour, as in forced colours */
+    --forge-border-width-strong: 2px;
 
     /* Interaction: the smallest area a pointer or finger can press (WCAG 2.5.8) */
     --forge-target-size-min: 1.5rem;
@@ -154,5 +159,27 @@
       inset 0 1px 0 0 oklch(1 0 0 / 0.05), 0 1px 2px 0 oklch(0 0 0 / 0.4);
     --forge-shadow-md:
       inset 0 1px 0 0 oklch(1 0 0 / 0.06), 0 8px 24px -6px oklch(0 0 0 / 0.5);
+  }
+
+  /*
+   * More contrast, for people who ask their system for it. Hairlines become
+   * as strong as input borders (3:1), and muted text reaches 7:1 on every
+   * surface it sits on. This block stays after `.dark`, and its `.dark`
+   * after its `:root`, so each mode keeps its own value.
+   */
+  @media (prefers-contrast: more) {
+    :root {
+      --forge-border: var(--forge-input);
+      /* L 0.5 -> 0.44: the smallest change reaching 7:1 on --forge-muted */
+      --forge-muted-foreground: oklch(0.44 0.015 260);
+    }
+
+    /* `.dark` repeats every override, so a dark section inside a light
+       page (the class on any element) is raised too. */
+    .dark {
+      --forge-border: var(--forge-input);
+      /* L 0.7 -> 0.728: the smallest change reaching 7:1 on --forge-muted */
+      --forge-muted-foreground: oklch(0.728 0.01 260);
+    }
   }
 }

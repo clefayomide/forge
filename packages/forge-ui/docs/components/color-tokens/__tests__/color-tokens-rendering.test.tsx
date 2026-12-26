@@ -29,8 +29,10 @@ describe('Colors foundations page rendering', () => {
     render(<ContrastTable tokensCss={tokensCss} pairsJson={pairsJson} />);
     const rows = within(screen.getByRole('table')).getAllByRole('row');
 
-    // 8 automatic + 8 declared pairs, in light and dark, plus the header.
-    expect(rows).toHaveLength(33);
+    // 8 automatic + 8 declared pairs in light and dark (32), the same again
+    // under more contrast plus its 6 stricter pairs (44), and the header.
+    expect(rows).toHaveLength(77);
+    expect(screen.getAllByText('light, more contrast').length).toBe(22);
     expect(screen.queryByText(/fails/)).toBeNull();
   });
 });

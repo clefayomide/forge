@@ -90,7 +90,7 @@ Inside a Base UI Field (use `Field.Description` there instead of `description`):
 
 - Label it like any Input: `Label` with `htmlFor`, `Field.Label`, or `aria-label`.
 - The input is the control: it takes Tab, Enter or Space opens the chooser, and it's announced as a file upload. The drop area is hidden from screen readers; `description` reaches them as the input's description (`aria-describedby`), unless you pass your own `aria-describedby`.
-- The input's focus ring and invalid border show on the drop area.
+- The input's focus ring and invalid border show on the drop area. In forced colours, where colour is lost, the invalid border is thicker, and the dashed border turns solid and thicker while files are over it.
 - Each file's remove button is named "Remove <file name>"; after a removal, focus moves to the next file, or back to the input.
 - The rejected message is a polite live region, so it's announced.
 

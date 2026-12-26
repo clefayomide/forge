@@ -89,6 +89,14 @@
     }
   }
 
+  /* Forced colours draw every border in the same system colour, so an
+     invalid input shows a thicker border instead of a red one. */
+  @media (forced-colors: active) {
+    .forge-input:is([data-invalid], [aria-invalid='true']) {
+      border-width: var(--forge-border-width-strong);
+    }
+  }
+
   /* Sizes (md is the default above) */
   .forge-input[data-size='sm'] {
     --forge-input-height: var(--forge-input-height-sm);

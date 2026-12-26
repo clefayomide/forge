@@ -12,6 +12,9 @@ export const sheet = parseTokenSheet(css);
 
 export const manifest = JSON.parse(read('contrast-pairs.json')) as {
   pairs: ContrastPair[];
+  contrastMore: ContrastPair[];
 };
 
 export const modes = ['light', 'dark'] as const;
+
+export const contrasts = ['no-preference', 'more'] as const;

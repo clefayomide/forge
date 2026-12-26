@@ -51,6 +51,15 @@
     }
   }
 
+  /* Forced colours replace the drag-over fill and border colour, so the
+     border turns solid and thicker while files are over it. */
+  @media (forced-colors: active) {
+    .forge-upload-avatar-preview[data-dragging] {
+      border-style: solid;
+      border-width: var(--forge-border-width-strong);
+    }
+  }
+
   /* Disabled: the root shows not-allowed, and the preview gives no press. */
   .forge-upload-root:is([data-disabled], :has(> .forge-upload-input:disabled))
     .forge-upload-avatar-preview {

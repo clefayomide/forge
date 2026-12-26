@@ -56,6 +56,17 @@
     outline-color: var(--forge-destructive);
   }
 
+  /* Forced colours draw every border in the same system colour, so an
+     invalid trigger shows a thicker border instead of a red one. */
+  @media (forced-colors: active) {
+    .forge-upload-root:has(
+        > .forge-upload-input:is([data-invalid], [aria-invalid='true'])
+      )
+      .forge-upload-trigger {
+      border-width: var(--forge-border-width-strong);
+    }
+  }
+
   /* The message for files that weren't added. Always rendered, so screen
      readers announce it when it changes; hidden while empty. */
   .forge-upload-status {

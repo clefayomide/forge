@@ -83,6 +83,7 @@ Smaller, translated, and with the new theme growing from the button:
 - The group is named "Theme" and each button "Light", "System" or "Dark", with `aria-pressed` showing the current one. Translate them with `labels`, or name the group with `aria-label` or `aria-labelledby`.
 - Tab reaches the group; the arrow keys move between buttons; Enter or Space chooses.
 - The icons are decorative; the buttons' names describe them.
+- Under `prefers-contrast: more` the pressed button also gets an edge; in forced colours (Windows high contrast) it takes the system highlight, so the choice stays visible.
 
 ## Tokens used
 

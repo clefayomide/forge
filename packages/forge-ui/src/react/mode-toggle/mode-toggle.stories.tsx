@@ -15,7 +15,7 @@ const usage = `
 Three buttons to choose the light, system or dark theme. Built on Base UI's \`ToggleGroup\` and \`Toggle\`; it reads and sets the theme through \`useTheme\`, so it must be inside a \`ThemeProvider\`.
 
 - **When to use:** in a header, settings page or footer, wherever users change the theme. For one dark-mode on/off button, build a \`ButtonIcon\` with \`useTheme\` instead.
-- **Accessibility:** a group named "Theme", with a named toggle button per theme (\`aria-pressed\` shows the current one). Tab reaches the group, the arrow keys move between buttons, Enter or Space chooses. No button is pressed during server rendering and hydration, because the theme isn't known yet.
+- **Accessibility:** a group named "Theme", with a named toggle button per theme (\`aria-pressed\` shows the current one). Tab reaches the group, the arrow keys move between buttons, Enter or Space chooses. No button is pressed during server rendering and hydration, because the theme isn't known yet. With more contrast the pressed button gets an edge, and in forced colours it takes the system highlight (try both in DevTools › Rendering).
 - **Do** translate the names with \`labels\` in apps that aren't in English.
 - **Don't** add a visible text label next to each icon; the icons and their names are enough.
 

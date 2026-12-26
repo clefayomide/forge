@@ -122,7 +122,7 @@ Limits, with the rejected files kept in state:
 
 - Label it like any Input: `Label` with `htmlFor` (to its `id`), `Field.Label`, or `aria-label`.
 - The input is the control: it takes Tab, Enter or Space opens the chooser, and screen readers announce it as a file upload with its label. The Button is hidden from screen readers and Tab; it only forwards clicks.
-- The input's focus ring and invalid border show on the Button.
+- The input's focus ring and invalid border show on the Button; in forced colours the invalid border is thicker instead of red.
 - Each remove button is named "Remove <file name>". After a removal, focus moves to the next chip, or back to the input when none are left.
 - `disabled`, a `<fieldset disabled>` or a disabled Field dims the whole row and stops it.
 - The message for rejected files is a polite live region (`role="status"`), so it's announced.

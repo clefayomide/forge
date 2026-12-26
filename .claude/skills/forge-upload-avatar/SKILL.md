@@ -87,6 +87,7 @@ A square logo, translated:
 - Label it like any Input: `Label` with `htmlFor`, `Field.Label`, or `aria-label`.
 - The input is the control: it takes Tab, Enter or Space opens the chooser, and it's announced as a file upload with the chosen file's name. The preview and the Choose/Change button are hidden from screen readers and Tab; they only forward clicks.
 - Remove is a real button. After it, focus returns to the input.
+- The input's focus ring and invalid border show on the Choose/Change button. In forced colours, where colour is lost, the invalid border is thicker, and the preview's border thickens while an image is over it.
 - The rejected message is a polite live region, so it's announced.
 
 ## Animations
